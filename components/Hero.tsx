@@ -52,14 +52,14 @@ function ArrowRightIcon() {
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_42%,#FBE4EE_0%,#FDF3F7_50%,#FFF9FB_100%)] min-h-screen pt-10 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_42%,#FBE4EE_0%,#FDF3F7_50%,#FFF9FB_100%)] h-vw pt-10 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 flex">
       {/* Subtle ambient background glow */}
       <div
         className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[520px] rounded-full bg-[#F9D5E5]/40 blur-3xl"
         aria-hidden="true"
       />
 
-      <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 flex h-vw items-center">
         <div className="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10 lg:gap-0">
           {/* Left Column: Programme Pill + Stacked Serif Headline */}
           <div className="w-full lg:w-[29%] shrink-0 pt-1 lg:pt-2 text-left z-20">
