@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Button from "./ui/Button";
 
 export default function Navbar() {
   return (
@@ -61,12 +62,9 @@ export default function Navbar() {
 
         {/* Enroll CTA */}
         <div className="flex items-center gap-4">
-          <Link
-            href="#enroll"
-            className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-rose-700 hover:bg-rose-800 text-white font-medium text-sm shadow-sm transition-all duration-200"
-          >
+          <Button href="#enroll" variant="primary" shape="pill" size="md">
             Enroll Now
-          </Link>
+          </Button>
         </div>
       </div>
     </header>
