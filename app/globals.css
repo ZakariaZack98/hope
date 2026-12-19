@@ -1,3 +1,56 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Base document & smooth scroll (respects reduced motion) */
+@layer base {
+  html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Enable full-page vertical scroll-snap on desktop/laptop only for pages using .snap-page */
+  @media (min-width: 1024px) {
+    html:has(.snap-page) {
+      scroll-snap-type: y mandatory;
+    }
+  }
+}
+
+/* Reusable snap section for homepage & future sections */
+.snap-section {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+}
+
+@media (min-width: 1024px) {
+  .snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+@media (max-width: 1023px) {
+  .snap-section {
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+    height: auto;
+    min-height: 0;
+  }
+}
+
+/* Disable mandatory snap on ultra-short viewports (e.g. heavily zoomed / landscape split screen) */
+@media (min-width: 1024px) and (max-height: 560px) {
+  html:has(.snap-page) {
+    scroll-snap-type: y proximity;
+  }
+}

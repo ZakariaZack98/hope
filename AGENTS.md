@@ -15,3 +15,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# Project Rules (12-Week Fertility Literacy Program)
+- Stack: Next.js (App Router, TypeScript), Tailwind CSS, Motion (`motion/react`).
+- Context Hygiene: Always query Graphify to locate symbols/files before reading full files. Never scan entire directories.
+- Architecture: Keep pages as Server Components. Push `"use client"` to the smallest leaf component that needs browser state or Motion animations.
+- Styling: Use Tailwind utility classes only. Prefer CSS transitions for simple hover states; use Motion only for choreography, scroll reveals, or layout animations.
+- Accessibility: Always respect `prefers-reduced-motion` and keep semantic HTML (`<nav>`, `<header>`, `<main>`).
