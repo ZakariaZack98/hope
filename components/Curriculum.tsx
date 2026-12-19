@@ -1,3 +1,5 @@
+"use client";
+
 // -------------------------------------------------------------------------------
 // HOPE Curriculum Section
 // -------------------------------------------------------------------------------
@@ -17,9 +19,44 @@
 // Responsive: lg:grid-cols-3 for desktop 3-column grid, single column on mobile.
 // ============================================================================
 import React from "react";
+import { motion, MotionConfig } from "motion/react";
 import SnapSection from "./SnapSection";
 import CurriculumCard from "./CurriculumCard";
 import Button from "./ui/Button";
+
+// Text reveal matching the Hero slogan style: fade + slide-up, staggered per line
+const textReveal = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.5 },
+  transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] as const },
+};
+
+const textRevealDelay = (delay: number) => ({
+  ...textReveal,
+  transition: { ...textReveal.transition, delay },
+});
+
+// Card reveal, staggered per card index
+const cardReveal = (index: number) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: {
+    duration: 0.5,
+    delay: 0.15 + index * 0.15,
+    ease: [0.25, 0.46, 0.45, 0.94] as const,
+  },
+});
+
+// Bottom CTA / certificate area: appears after the last card finishes
+// (last card starts at 0.45s + 0.5s duration ≈ 0.95s)
+const bottomReveal = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.3 },
+  transition: { duration: 0.55, delay: 1.0, ease: [0.25, 0.46, 0.45, 0.94] as const },
+};
 
 function BookStethoscopeIcon() {
   return (
@@ -63,6 +100,7 @@ function ArrowRightIcon() {
 
 export default function Curriculum() {
   return (
+    <MotionConfig reducedMotion="user">
     <SnapSection
       id="journey"
       className="bg-[radial-gradient(ellipse_at_50%_35%,#FFF0F5_0%,#FDF3F7_50%,#FFF9FB_100%)] py-16 sm:py-20 lg:pt-[72px] lg:pb-6 xl:pt-20 xl:pb-8 overflow-x-clip"
@@ -83,38 +121,54 @@ export default function Curriculum() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 lg:mb-5 xl:mb-8">
           {/* Pill Badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0F5] border border-[#F2C4D8] text-[#8E1245] font-semibold text-[11px] xl:text-xs tracking-[0.05em] uppercase mb-2.5 xl:mb-3 shadow-[0_2px_8px_rgba(147,18,72,0.06)]">
+          <motion.div
+            {...textRevealDelay(0)}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0F5] border border-[#F2C4D8] text-[#8E1245] font-semibold text-[11px] xl:text-xs tracking-[0.05em] uppercase mb-2.5 xl:mb-3 shadow-[0_2px_8px_rgba(147,18,72,0.06)]"
+          >
             <span aria-hidden="true">🌸</span>
             <span>THE 12-WEEK JOURNEY</span>
-          </div>
+          </motion.div>
 
-          <h2 className="font-serif font-bold text-[32px] sm:text-[40px] lg:text-[34px] xl:text-[42px] 2xl:text-[48px] text-[#1F1A24] tracking-[-0.02em] leading-[1.08] mb-2">
-            The 12-Week Curriculum <span className="text-[#8E1245]">at a Glance</span>
-          </h2>
+          <motion.h2
+            className="font-serif font-bold text-[32px] sm:text-[40px] lg:text-[34px] xl:text-[42px] 2xl:text-[48px] text-[#1F1A24] tracking-[-0.02em] leading-[1.08] mb-2"
+            {...textRevealDelay(0.1)}
+          >
+            <motion.span className="inline-block" {...textRevealDelay(0.1)}>
+              The 12-Week Curriculum
+            </motion.span>{" "}
+            <motion.span className="inline-block text-[#8E1245]" {...textRevealDelay(0.2)}>
+              at a Glance
+            </motion.span>
+          </motion.h2>
 
-          <p className="text-[14px] sm:text-[15px] lg:text-[14px] xl:text-[15.5px] text-[#5C4B53] leading-[1.5]">
+          <motion.p
+            {...textRevealDelay(0.3)}
+            className="text-[14px] sm:text-[15px] lg:text-[14px] xl:text-[15.5px] text-[#5C4B53] leading-[1.5]"
+          >
             A simplified overview of how girls learn, practice, and serve.{" "}
             <br className="hidden sm:inline" />
             Doctor-led, age-appropriate, and designed around school schedules.
-          </p>
+          </motion.p>
         </div>
 
         {/* 3 Curriculum Cards with Connecting Arrows */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-4 xl:gap-6 items-stretch justify-items-center relative mb-8 lg:mb-5 xl:mb-8">
           {/* Card 1 */}
-          <CurriculumCard
-            phase="PHASE 01: HEALTH FOUNDATIONS"
-            weeks="Weeks 1–4"
-            title="Learn Body & Health Basics"
-            bullets={[
-              "2 Online Doctor-Led Classes",
-              "1 In-Person Practical Lab (Basic First Aid)",
-              "Key topics: Body literacy, menstrual hygiene, emergency response.",
-            ]}
-            bottomTag="✨ Parent Orientation in Week 1"
-            theme="coral"
-            icon={<BookStethoscopeIcon />}
-          />
+          <motion.div {...cardReveal(0)} className="w-full flex justify-center">
+            <CurriculumCard
+              phase="PHASE 01: HEALTH FOUNDATIONS"
+              weeks="Weeks 1–4"
+              title="Learn Body & Health Basics"
+              bullets={[
+                "2 Online Doctor-Led Classes",
+                "1 In-Person Practical Lab (Basic First Aid)",
+                "Key topics: Body literacy, menstrual hygiene, emergency response.",
+              ]}
+              bottomTag="✨ Parent Orientation in Week 1"
+              theme="coral"
+              icon={<BookStethoscopeIcon />}
+            />
+          </motion.div>
 
           {/* Arrow 1 -> 2 (Desktop only) */}
           <div className="hidden lg:flex items-center justify-center text-[#E25859]/65 pointer-events-none absolute top-1/2 -translate-y-1/2 left-[calc(33.333%-10px)] z-10">
@@ -122,19 +176,21 @@ export default function Curriculum() {
           </div>
 
           {/* Card 2 */}
-          <CurriculumCard
-            phase="PHASE 02: PRACTICAL SKILLS"
-            weeks="Weeks 5–8"
-            title="Practice Life-Saving Care"
-            bullets={[
-              "2 Online Doctor-Led Classes",
-              "2 In-Person Practical Labs (CPR & Vital Signs)",
-              "Key topics: Emergency CPR, blood pressure, nutrition & mental wellbeing.",
-            ]}
-            bottomTag="🩺 Hands-on training on manikins"
-            theme="teal"
-            icon={<MedicalKitIcon />}
-          />
+          <motion.div {...cardReveal(1)} className="w-full flex justify-center">
+            <CurriculumCard
+              phase="PHASE 02: PRACTICAL SKILLS"
+              weeks="Weeks 5–8"
+              title="Practice Life-Saving Care"
+              bullets={[
+                "2 Online Doctor-Led Classes",
+                "2 In-Person Practical Labs (CPR & Vital Signs)",
+                "Key topics: Emergency CPR, blood pressure, nutrition & mental wellbeing.",
+              ]}
+              bottomTag="🩺 Hands-on training on manikins"
+              theme="teal"
+              icon={<MedicalKitIcon />}
+            />
+          </motion.div>
 
           {/* Arrow 2 -> 3 (Desktop only) */}
           <div className="hidden lg:flex items-center justify-center text-[#2A857D]/65 pointer-events-none absolute top-1/2 -translate-y-1/2 right-[calc(33.333%-10px)] z-10">
@@ -142,23 +198,28 @@ export default function Curriculum() {
           </div>
 
           {/* Card 3 */}
-          <CurriculumCard
-            phase="PHASE 03: COMMUNITY SERVICE"
-            weeks="Weeks 9–12"
-            title="Serve & Graduate"
-            bullets={[
-              "2 Online Classes + 4 Medical Camp Shifts",
-              "Supervised non-clinical volunteering in Dhaka",
-              "Final Skills Assessment & Graduation",
-            ]}
-            bottomTag="🎓 QR-Verified Certificate Awarded"
-            theme="burgundy"
-            icon={<GraduationCapIcon />}
-          />
+          <motion.div {...cardReveal(2)} className="w-full flex justify-center">
+            <CurriculumCard
+              phase="PHASE 03: COMMUNITY SERVICE"
+              weeks="Weeks 9–12"
+              title="Serve & Graduate"
+              bullets={[
+                "2 Online Classes + 4 Medical Camp Shifts",
+                "Supervised non-clinical volunteering in Dhaka",
+                "Final Skills Assessment & Graduation",
+              ]}
+              bottomTag="🎓 QR-Verified Certificate Awarded"
+              theme="burgundy"
+              icon={<GraduationCapIcon />}
+            />
+          </motion.div>
         </div>
 
         {/* Bottom CTA & Certificate / Student Preview Area */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-6 pt-3 xl:pt-4 border-t border-[#F2DCE5]/60 max-w-6xl mx-auto">
+        <motion.div
+          {...bottomReveal}
+          className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-6 pt-3 xl:pt-4 border-t border-[#F2DCE5]/60 max-w-6xl mx-auto"
+        >
           {/* Left / Center CTA */}
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
             <Button
@@ -209,8 +270,9 @@ export default function Curriculum() {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </SnapSection>
+    </MotionConfig>
   );
 }
