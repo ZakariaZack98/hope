@@ -235,7 +235,10 @@ export default function Curriculum() {
             <div className="flex flex-col sm:flex-row items-center gap-4 xl:gap-6">
               <div className="text-center sm:text-right">
                 <a
-                  href="#download-pdf"
+                  href="https://asianfertilityfoundation.org/wp-content/uploads/2026/12/HOPE_AFF_12_Week_Curriculum.pdf"
+                  download="HOPE_AFF_12_Week_Curriculum.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold text-[#931248] hover:text-[#7A0E3B] transition-colors underline underline-offset-4"
                 >
                   <span>Download Curriculum Overview (PDF)</span>
