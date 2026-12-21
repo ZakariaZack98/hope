@@ -23,6 +23,13 @@ export const SECTION_THEMES: SectionTheme[] = [
     orbTransformClass: "translate-x-0 translate-y-0 scale-100",
   },
   {
+    id: "programme",
+    gradientClass:
+      "bg-[radial-gradient(ellipse_at_50%_40%,#FDEBF1_0%,#FEF6F9_54%,#FFFBFD_100%)]",
+    orbColorClass: "bg-[#F7D2E1]/42",
+    orbTransformClass: "translate-x-[6%] -translate-y-[4%] scale-105",
+  },
+  {
     id: "journey",
     gradientClass:
       "bg-[radial-gradient(ellipse_at_50%_35%,#F5DCEB_0%,#FAF0F6_52%,#FFF8FB_100%)]",
