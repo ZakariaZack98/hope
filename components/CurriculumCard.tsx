@@ -13,28 +13,31 @@ export interface CurriculumCardProps {
 
 const THEME_STYLES = {
   coral: {
-    badgeBg: "bg-[#E25859] text-white",
-    iconBg: "bg-[#FFE8E8] text-[#D43B3C]",
-    borderHover: "hover:border-[#E25859]",
-    tagBg: "bg-[#FFF4F4] text-[#7A2223] border border-[#FAD4D4]",
-    phaseColor: "text-[#D43B3C]",
-    headerBg: "bg-[#FFF9F9]",
+    cardBorder: "border-[#E6B0B0] hover:border-[#D98C8C]",
+    headerBg: "bg-[#F4DBDB]",
+    badgeBg: "bg-[#C26A6C] text-white",
+    iconBg: "bg-[#F2A5A5] text-[#2C1A1B]",
+    phaseColor: "text-[#B85759]",
+    bulletDot: "bg-[#C26A6C]",
+    tagBg: "bg-[#F8EBEB] text-[#4F2D2F]",
   },
   teal: {
-    badgeBg: "bg-[#2A857D] text-white",
-    iconBg: "bg-[#E0F4F2] text-[#1D7971]",
-    borderHover: "hover:border-[#2A857D]",
-    tagBg: "bg-[#F0FAF9] text-[#134D48] border border-[#C5EDE8]",
-    phaseColor: "text-[#1D7971]",
-    headerBg: "bg-[#F7FCFC]",
+    cardBorder: "border-[#7BAAB0] hover:border-[#4F8B91]",
+    headerBg: "bg-[#D7EAEB]",
+    badgeBg: "bg-[#4A868B] text-white",
+    iconBg: "bg-[#9DCAD0] text-[#152B2E]",
+    phaseColor: "text-[#3D797E]",
+    bulletDot: "bg-[#4A868B]",
+    tagBg: "bg-[#E4F2F3] text-[#214347]",
   },
   burgundy: {
-    badgeBg: "bg-[#931248] text-white",
-    iconBg: "bg-[#FCE7F0] text-[#931248]",
-    borderHover: "hover:border-[#931248]",
-    tagBg: "bg-[#FFF4F7] text-[#5C0A2D] border border-[#F2D0DF]",
-    phaseColor: "text-[#931248]",
-    headerBg: "bg-[#FAFAFB]",
+    cardBorder: "border-[#D09CB3] hover:border-[#A85A7C]",
+    headerBg: "bg-[#ECD7E1]",
+    badgeBg: "bg-[#8E3C60] text-white",
+    iconBg: "bg-[#C97B9D] text-[#2B121D]",
+    phaseColor: "text-[#8A355A]",
+    bulletDot: "bg-[#8E3C60]",
+    tagBg: "bg-[#F3E6EC] text-[#4A2234]",
   },
 };
 
@@ -51,43 +54,58 @@ export default function CurriculumCard({
 
   return (
     <div
-      className={`relative bg-white rounded-[24px] border border-[#F2DCE5] shadow-[0_16px_40px_rgba(147,18,72,0.08)] p-5 sm:p-6 lg:p-4 xl:p-5 2xl:p-6 flex flex-col justify-between transition-all duration-300 ${styles.borderHover} w-full h-full max-w-[380px] lg:max-w-[400px]`}
+      className={`curriculum-card relative bg-white rounded-[18px] border-[3px] overflow-hidden shadow-[0_12px_32px_rgba(147,18,72,0.07)] flex flex-col transition-all duration-300 ${styles.cardBorder} w-full h-full max-w-[380px] lg:max-w-[420px]`}
     >
-      <div>
-        {/* Top Header: Phase Label & Weeks Badge */}
-        <div className="flex items-center justify-between gap-2 mb-3 xl:mb-4">
-          <span className={`text-[10.5px] sm:text-[11px] xl:text-[12px] font-bold tracking-[0.06em] uppercase ${styles.phaseColor}`}>
-            {phase}
-          </span>
-          <span className={`shrink-0 px-2.5 py-0.5 xl:px-3 xl:py-1 rounded-full text-[11px] xl:text-xs font-semibold shadow-xs ${styles.badgeBg}`}>
-            {weeks}
-          </span>
-        </div>
+      {/* Solid edge-to-edge colored top header band */}
+      <div className={`curriculum-card-band relative w-full h-[52px] xl:h-[58px] shrink-0 ${styles.headerBg}`}>
+        <span
+          className={`absolute top-2.5 right-3 xl:top-3 xl:right-3.5 px-2.5 py-0.5 xl:px-3 xl:py-1 rounded-full text-[11px] xl:text-[11.5px] font-semibold shadow-xs ${styles.badgeBg}`}
+        >
+          {weeks}
+        </span>
+      </div>
 
-        {/* Icon & Title Area */}
-        <div className="flex flex-col items-center text-center mb-3 xl:mb-5">
-          <div className={`w-12 h-12 xl:w-14 xl:h-14 rounded-full flex items-center justify-center mb-2.5 xl:mb-3 shadow-xs ${styles.iconBg}`}>
-            {icon}
-          </div>
-          <h3 className="font-serif font-bold text-[20px] sm:text-[22px] lg:text-[18px] xl:text-[21px] 2xl:text-[23px] text-[#1F1A24] tracking-[-0.01em] leading-tight">
-            {title}
-          </h3>
+      {/* Centered icon circle straddling the header/body seam halfway */}
+      <div className="curriculum-card-icon-wrap relative z-10 flex justify-center -mt-7 xl:-mt-8 shrink-0">
+        <div
+          className={`curriculum-card-icon w-14 h-14 xl:w-16 xl:h-16 rounded-full flex items-center justify-center shadow-xs ${styles.iconBg}`}
+        >
+          {icon}
         </div>
+      </div>
 
-        {/* Bullet Points */}
-        <ul className="space-y-1.5 xl:space-y-2.5 mb-3.5 xl:mb-5 text-left">
+      {/* Left-aligned card body */}
+      <div className="curriculum-card-body flex flex-col flex-1 px-5 pt-3 pb-4 xl:px-6 xl:pt-4 xl:pb-5 text-left">
+        <span
+          className={`curriculum-card-phase text-[10.5px] xl:text-[11px] font-bold tracking-[0.04em] uppercase mb-1 ${styles.phaseColor}`}
+        >
+          {phase}
+        </span>
+
+        <h3 className="curriculum-card-title font-sans font-bold text-[19px] sm:text-[20px] lg:text-[18px] xl:text-[20.5px] text-[#1F1A24] tracking-[-0.01em] leading-tight mb-3 xl:mb-3.5">
+          {title}
+        </h3>
+
+        <ul className="curriculum-card-list space-y-1.5 xl:space-y-2 mb-4 xl:mb-5">
           {bullets.map((bullet, idx) => (
-            <li key={idx} className="flex items-start text-[13px] xl:text-[13.5px] text-[#4A3B44] leading-[1.45]">
-              <span className={`inline-block w-1.5 h-1.5 rounded-full mt-1.5 mr-2 shrink-0 ${theme === "coral" ? "bg-[#E25859]" : theme === "teal" ? "bg-[#2A857D]" : "bg-[#931248]"}`} />
+            <li
+              key={idx}
+              className="flex items-start text-[12.5px] xl:text-[13.5px] text-[#352A31] leading-[1.45]"
+            >
+              <span
+                className={`inline-block w-1.5 h-1.5 rounded-full mt-[7px] mr-2 shrink-0 ${styles.bulletDot}`}
+              />
               <span>{bullet}</span>
             </li>
           ))}
         </ul>
-      </div>
 
-      {/* Bottom Tag / Pill */}
-      <div className={`mt-auto rounded-xl px-3 py-2 xl:px-4 xl:py-2.5 text-center text-[12px] xl:text-[13px] font-medium flex items-center justify-center gap-2 ${styles.tagBg}`}>
-        <span>{bottomTag}</span>
+        {/* Compact inline pill tag */}
+        <div
+          className={`curriculum-card-tag mt-auto self-start inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] xl:text-[12px] font-medium ${styles.tagBg}`}
+        >
+          <span>{bottomTag}</span>
+        </div>
       </div>
     </div>
   );

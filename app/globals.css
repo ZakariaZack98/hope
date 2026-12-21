@@ -54,3 +54,77 @@
     scroll-snap-type: y proximity;
   }
 }
+
+/* Lock snapped desktop sections cleanly to viewport height without transform-induced scrollbars */
+@media (min-width: 1024px) and (min-height: 561px) {
+  .snap-section {
+    height: 100dvh;
+    overflow: clip;
+  }
+}
+
+/* Compact vertical rhythm for wide-but-short laptops (e.g. 1280x720, 1366x768, 1536x864@125%) */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .curriculum-section {
+    padding-top: 4rem !important;
+    padding-bottom: 1rem !important;
+  }
+  .curriculum-header {
+    margin-bottom: 1rem !important;
+  }
+  .curriculum-badge {
+    margin-bottom: 0.375rem !important;
+  }
+  .curriculum-title {
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem) !important;
+    margin-bottom: 0.25rem !important;
+  }
+  .curriculum-subtitle {
+    font-size: 0.875rem !important;
+    line-height: 1.4 !important;
+  }
+  .curriculum-grid {
+    margin-bottom: 1rem !important;
+    gap: 1rem !important;
+  }
+  .curriculum-card {
+    padding: 0 !important;
+  }
+  .curriculum-card-band {
+    height: 2.75rem !important;
+  }
+  .curriculum-card-icon-wrap {
+    margin-top: -1.5rem !important;
+  }
+  .curriculum-card-icon {
+    width: 3rem !important;
+    height: 3rem !important;
+  }
+  .curriculum-card-body {
+    padding: 0.5rem 1.125rem 0.875rem !important;
+  }
+  .curriculum-card-phase {
+    margin-bottom: 0.125rem !important;
+  }
+  .curriculum-card-title {
+    font-size: 1.0625rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  .curriculum-card-list {
+    margin-bottom: 0.625rem !important;
+  }
+  .curriculum-card-list > li + li {
+    margin-top: 0.25rem !important;
+  }
+  .curriculum-card-list li {
+    font-size: 0.78125rem !important;
+    line-height: 1.38 !important;
+  }
+  .curriculum-card-tag {
+    padding: 0.25rem 0.625rem !important;
+    font-size: 0.6875rem !important;
+  }
+  .curriculum-footer {
+    padding-top: 0.75rem !important;
+  }
+}
