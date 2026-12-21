@@ -1,18 +1,26 @@
-import React from "react";
+"use client";
+
+import React, { createContext, useContext } from "react";
+import { useStage } from "./SectionStage";
+
+const SectionActiveContext = createContext<boolean>(true);
+
+export function useSectionActive() {
+  return useContext(SectionActiveContext);
+}
 
 export interface SnapSectionProps {
-  id?: string;
+  id: string;
   as?: "section" | "footer";
   className?: string;
   children: React.ReactNode;
 }
 
 /**
- * Full-viewport scroll-snap section on desktop/laptop (lg+) and
- * standard flowing section on mobile/tablet.
+ * Full-viewport section on desktop/laptop (lg+) controlled by SectionStage,
+ * and standard flowing section on mobile/tablet (< 1024px).
  *
- * Uses `min-h-dvh` + `overflow-x-clip` instead of fixed `h-screen overflow-hidden`
- * so content is never clipped on shorter laptop screens.
+ * Server Components can freely render inside `<SnapSection>` as children.
  */
 export default function SnapSection({
   id,
@@ -20,14 +28,30 @@ export default function SnapSection({
   className = "",
   children,
 }: SnapSectionProps) {
+  const stage = useStage();
+  const isDesktop = stage?.isDesktop ?? false;
+  const isActive = stage ? stage.activeId === id : true;
+  const isVisible = !isDesktop || (isActive && stage?.phase !== "gap");
+
   const Tag = as;
 
   return (
-    <Tag
-      id={id}
-      className={`snap-section flex flex-col justify-center ${className}`}
-    >
-      {children}
-    </Tag>
+    <SectionActiveContext.Provider value={isActive}>
+      <Tag
+        id={id}
+        aria-hidden={isDesktop && !isActive ? true : undefined}
+        className={`flex flex-col justify-center overflow-x-clip ${
+          isDesktop
+            ? `absolute inset-0 h-[100dvh] w-full overflow-clip ${
+                isVisible
+                  ? "visible pointer-events-auto z-10"
+                  : "invisible pointer-events-none z-0"
+              }`
+            : "relative w-full"
+        } ${className}`}
+      >
+        {children}
+      </Tag>
+    </SectionActiveContext.Provider>
   );
 }
