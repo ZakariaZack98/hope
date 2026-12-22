@@ -166,4 +166,33 @@
   .safeguarding-cta {
     margin-top: clamp(1rem, 2.5vh, 1.75rem) !important;
   }
+  /* Orientation section balanced fit for <= 820px laptops */
+  .orientation-section {
+    padding-top: 4.5rem !important;
+    padding-bottom: 1rem !important;
+  }
+  .orientation-header {
+    margin-bottom: 1rem !important;
+  }
+  .orientation-title {
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem) !important;
+    margin-bottom: 0.375rem !important;
+  }
+  .orientation-subtitle {
+    font-size: 0.875rem !important;
+  }
+  .orientation-grid {
+    gap: 1.25rem !important;
+    margin-bottom: 0.875rem !important;
+  }
+  .orientation-card {
+    padding: 1.25rem 1.5rem !important;
+  }
+  .orientation-card-title {
+    font-size: 1.375rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .orientation-doctor-circle {
+    width: 6.75rem !important;
+  }
 }
