@@ -24,32 +24,32 @@ export default function FeesAndSeats() {
   return (
     <SnapSection
       id="fees-and-seats"
-      className="fees-section bg-transparent py-16 sm:py-20 lg:py-24 flex flex-col justify-center"
+      className="fees-section bg-transparent py-12 sm:py-16 lg:py-8 flex flex-col justify-center"
     >
-      <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <StaggerItem order={0} preset="fadeUp" className="inline-block mb-4">
-            <Pill variant="badge" size="md" icon={<span className="text-[#D89A58] mr-1">✦</span>}>
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 lg:mb-8">
+          <StaggerItem order={0} preset="fadeUp" className="inline-block mb-2.5">
+            <Pill variant="badge" size="sm" icon={<span className="text-[#D89A58] mr-1">✦</span>}>
               Accessible Education &amp; Impact
             </Pill>
           </StaggerItem>
 
           <StaggerItem order={1} preset="fadeUp">
-            <h2 className="font-serif font-bold text-[32px] sm:text-[42px] lg:text-[48px] text-[#2B1B24] tracking-[-0.02em] leading-[1.15] mb-4">
+            <h2 className="font-serif font-bold text-[30px] sm:text-[38px] lg:text-[42px] text-[#2B1B24] tracking-[-0.02em] leading-[1.12] mb-2.5">
               Accessible fees &amp; continuing benefits.
             </h2>
           </StaggerItem>
 
           <StaggerItem order={2} preset="fadeUp">
-            <p className="text-[15px] sm:text-[17px] text-[#5A4550] leading-relaxed">
+            <p className="text-[14px] sm:text-[16px] lg:text-[15px] text-[#5A4550] leading-relaxed">
               HOPE is a social-impact initiative. Cost is never a barrier—every batch reserves sponsored seats alongside standard enrolment.
             </p>
           </StaggerItem>
         </div>
 
         {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch mb-8 lg:mb-8">
           <StaggerItem order={3} preset="fadeLeft" className="flex">
             <div className="w-full">
               <PricingCard
@@ -87,8 +87,8 @@ export default function FeesAndSeats() {
 
         {/* Financial Assistance Banner */}
         <StaggerItem order={5} preset="fadeUp" className="flex justify-center">
-          <div className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#FFF9FB] border border-[#E5B8C8] shadow-[0_4px_16px_rgba(142,18,69,0.06)] text-[13.5px] sm:text-[14.5px] text-[#4A323D] font-medium text-center">
-            <span aria-hidden="true" className="text-base">💡</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFF9FB] border border-[#E5B8C8] shadow-[0_4px_16px_rgba(142,18,69,0.06)] text-[13px] sm:text-[14px] text-[#4A323D] font-medium text-center">
+            <span aria-hidden="true" className="text-sm">💡</span>
             <span>Financial assistance is always available. No student is ever turned away due to financial difficulty.</span>
           </div>
         </StaggerItem>
