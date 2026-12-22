@@ -100,7 +100,7 @@ export default function StaggerItem({
   const transition = isEntering
     ? isSpring
       ? {
-          type: "spring",
+          type: "spring" as const,
           damping: 12,
           stiffness: 150,
           delay: order * 0.14,

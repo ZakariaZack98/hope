@@ -292,13 +292,13 @@ function SafeguardingCard({ pillar }: { pillar: PillarData }) {
     ? {
         duration: 0.3,
         delay: config.delay,
-        ease: [0.22, 1, 0.36, 1],
+        ease: [0.22, 1, 0.36, 1] as const,
       }
     : isExiting
       ? {
           duration: 0.25,
           delay: 0,
-          ease: [0.4, 0, 0.85, 0.25],
+          ease: [0.4, 0, 0.85, 0.25] as const,
         }
       : { duration: 0.01 };
 
