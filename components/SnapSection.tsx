@@ -40,9 +40,9 @@ export default function SnapSection({
       <Tag
         id={id}
         aria-hidden={isDesktop && !isActive ? true : undefined}
-        className={`flex flex-col justify-center overflow-x-clip ${
+        className={`flex flex-col justify-start lg:justify-center overflow-x-clip ${
           isDesktop
-            ? `absolute inset-0 h-[100dvh] w-full overflow-clip ${
+            ? `absolute inset-0 min-h-[100dvh] w-full overflow-y-auto lg:overflow-hidden ${
                 isVisible
                   ? "visible pointer-events-auto z-10"
                   : "invisible pointer-events-none z-0"

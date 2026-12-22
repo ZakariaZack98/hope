@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useStage } from "./SectionStage";
 import { useSectionActive } from "./SnapSection";
 
-export type StaggerPreset = "fadeUp" | "fadeDown" | "fadeScale" | "flipIn";
+export type StaggerPreset = "fadeUp" | "fadeDown" | "fadeScale" | "flipIn" | "fadeLeft" | "fadeRight" | "pop";
 
 export interface StaggerItemProps {
   /** Entry sequence order (0, 1, 2...) */
@@ -49,6 +49,21 @@ const PRESET_STATES: Record<
     enter: { opacity: 1, rotateY: 0, scale: 1 },
     exit: { opacity: 0, rotateY: -58, scale: 0.94 },
   },
+  fadeLeft: {
+    hidden: { opacity: 0, x: -50 },
+    enter: { opacity: 1, x: 0 },
+    exit: { opacity: 0, x: 20 },
+  },
+  fadeRight: {
+    hidden: { opacity: 0, x: 50 },
+    enter: { opacity: 1, x: 0 },
+    exit: { opacity: 0, x: -20 },
+  },
+  pop: {
+    hidden: { opacity: 0, scale: 0.5 },
+    enter: { opacity: 1, scale: 1 },
+    exit: { opacity: 0, scale: 0.5 },
+  },
 };
 
 /**
@@ -81,12 +96,20 @@ export default function StaggerItem({
       ? states.exit
       : states.hidden;
 
+  const isSpring = preset === "pop";
   const transition = isEntering
-    ? {
-        duration: preset === "flipIn" ? 0.9 : 0.78,
-        delay: order * 0.14,
-        ease: EASE_ENTER,
-      }
+    ? isSpring
+      ? {
+          type: "spring",
+          damping: 12,
+          stiffness: 150,
+          delay: order * 0.14,
+        }
+      : {
+          duration: preset === "flipIn" ? 0.9 : 0.78,
+          delay: order * 0.14,
+          ease: EASE_ENTER,
+        }
     : isExiting
       ? {
           duration: 0.34,

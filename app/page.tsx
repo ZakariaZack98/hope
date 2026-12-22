@@ -1,21 +1,18 @@
 import Hero from "@/components/Hero";
 import Programme from "@/components/Programme";
 import Curriculum from "@/components/Curriculum";
+import Safeguarding from "@/components/Safeguarding";
 import SectionStage from "@/components/SectionStage";
-import LoadingScreen from "@/components/LoadingScreen";
 
-const HOMEPAGE_SECTIONS = ["hero", "programme", "journey"];
+const HOMEPAGE_SECTIONS = ["hero", "programme", "journey", "safeguarding"];
 
 export default function Home() {
   return (
-    <>
-      <LoadingScreen />
-      <SectionStage sectionIds={HOMEPAGE_SECTIONS}>
-        <Hero />
-        <Programme />
-        <Curriculum />
-      </SectionStage>
-    </>
+    <SectionStage sectionIds={HOMEPAGE_SECTIONS}>
+      <Hero />
+      <Programme />
+      <Curriculum />
+      <Safeguarding />
+    </SectionStage>
   );
 }
-

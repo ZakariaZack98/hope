@@ -127,4 +127,43 @@
   .curriculum-footer {
     padding-top: 0.75rem !important;
   }
+  /* Safeguarding section: fill viewport naturally on <= 820px laptops without squeezing */
+  .safeguarding-section {
+    padding-top: 4.5rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+  .safeguarding-col {
+    gap: clamp(2.25rem, 6vh, 3.5rem) !important;
+  }
+  .safeguarding-card {
+    padding: 1.75rem 1.375rem 1.25rem !important;
+  }
+  .safeguarding-card-title {
+    font-size: clamp(1.1rem, 1.4vw, 1.25rem) !important;
+    padding-bottom: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  .safeguarding-card-desc {
+    font-size: 0.8125rem !important;
+    line-height: 1.45 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .safeguarding-card-pill {
+    padding: 0.3rem 0.75rem !important;
+    font-size: 0.71875rem !important;
+  }
+  .safeguarding-card-illu {
+    width: clamp(7.75rem, 11vw, 9.25rem) !important;
+  }
+  .safeguarding-stat {
+    width: 3.75rem !important;
+    height: 3.75rem !important;
+    top: -1.375rem !important;
+  }
+  .safeguarding-title {
+    font-size: clamp(1.65rem, 2.2vw, 2rem) !important;
+  }
+  .safeguarding-cta {
+    margin-top: clamp(1rem, 2.5vh, 1.75rem) !important;
+  }
 }

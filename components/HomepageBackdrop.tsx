@@ -59,6 +59,19 @@ export const SECTION_THEMES: SectionTheme[] = [
       transformClass: "translate-x-[30vw] translate-y-[30vh] scale-[0.80]",
     },
   },
+  {
+    id: "safeguarding",
+    gradientClass:
+      "bg-[radial-gradient(ellipse_at_50%_46%,#FCE8EF_0%,#FDF4F7_56%,#FFFAFC_100%)]",
+    primaryBlob: {
+      colorClass: "bg-[#C85A7F]/28",
+      transformClass: "translate-x-[26vw] -translate-y-[18vh] scale-[0.95]",
+    },
+    secondaryBlob: {
+      colorClass: "bg-[#931248]/22",
+      transformClass: "-translate-x-[28vw] translate-y-[22vh] scale-[1.05]",
+    },
+  },
 ];
 
 export interface HomepageBackdropProps {
