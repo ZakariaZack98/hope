@@ -24,9 +24,9 @@ export default function FeesAndSeats() {
   return (
     <SnapSection
       id="fees-and-seats"
-      className="fees-section bg-transparent py-12 sm:py-16 lg:py-8 flex flex-col justify-center"
+      className="fees-section bg-transparent py-12 sm:py-16 lg:pt-[88px] lg:pb-6 xl:pt-24 xl:pb-8 flex flex-col justify-center"
     >
-      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 w-full pt-6 lg:pt-2">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 lg:mb-8">
           <StaggerItem order={0} preset="fadeUp" className="inline-block mb-2.5">
