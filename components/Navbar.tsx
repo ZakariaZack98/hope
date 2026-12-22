@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Button from "./ui/Button";
+import NavbarNav from "./NavbarNav";
 
 export default function Navbar() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-100/50 shadow-xs">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white/85 backdrop-blur-md border-b border-slate-100/50 shadow-xs">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
@@ -33,32 +34,7 @@ export default function Navbar() {
         </Link>
 
         {/* Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-          <Link
-            href="#programme"
-            className="hover:text-slate-900 transition-colors"
-          >
-            Programme
-          </Link>
-          <Link
-            href="#journey"
-            className="hover:text-slate-900 transition-colors"
-          >
-            12-Week Journey
-          </Link>
-          <Link
-            href="#safeguarding"
-            className="hover:text-slate-900 transition-colors"
-          >
-            Safeguarding
-          </Link>
-          <Link
-            href="#fees"
-            className="hover:text-slate-900 transition-colors"
-          >
-            Fees & Seats
-          </Link>
-        </nav>
+        <NavbarNav />
 
         {/* Enroll CTA */}
         <div className="flex items-center gap-4">
