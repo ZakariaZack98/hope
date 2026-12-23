@@ -536,7 +536,7 @@ export default function Safeguarding() {
         >
           <a
             href="#safeguarding-policy"
-            className="inline-flex w-full md:w-auto min-h-[48px] md:min-h-0 items-center justify-center gap-2 rounded-full bg-[#9E2452] hover:bg-[#821B42] text-white px-6 py-2.5 xl:px-7 xl:py-3 text-[13.5px] xl:text-[14.5px] font-semibold shadow-[0_10px_28px_rgba(147,18,72,0.28)] transition-colors duration-200"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#9E2452] hover:bg-[#821B42] text-white px-5 py-2.5 md:px-7 md:py-2.5 lg:px-6 lg:py-3 xl:px-8 xl:py-3.5 text-[13.5px] sm:text-base md:text-[15px] lg:text-base xl:text-lg font-semibold shadow-[0_10px_28px_rgba(147,18,72,0.28)] transition-colors duration-200"
           >
             <span>Read our policy in details</span>
             <ArrowRightIcon />

@@ -91,7 +91,7 @@ export default function PricingCard({
           href={ctaHref}
           variant={ctaVariant}
           size="sm"
-          className={`w-full justify-center min-h-[48px] lg:min-h-0 text-[13.5px] md:text-[14px] lg:text-[13px] ${
+          className={`w-full justify-center min-h-[40px] sm:min-h-[44px] lg:min-h-0 text-[13.5px] md:text-[14px] lg:text-[13px] ${
             ctaVariant === "outline-burgundy"
               ? "bg-[#FCEEF3] hover:bg-[#F8DFE8] border-[#E5B8C8] text-[#6E1538]"
               : ""
