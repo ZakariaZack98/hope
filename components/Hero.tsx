@@ -19,9 +19,11 @@
 // Responsive: lg:pt-[72px] lg:pb-8 on desktop, pt-24 pb-16 on mobile
 // ============================================================================
 import Image from "next/image";
+import React, { useState, useEffect } from "react";
 import { motion, MotionConfig } from "motion/react";
 import SnapSection from "./SnapSection";
 import StaggerItem from "./StaggerItem";
+import { useStage } from "./SectionStage";
 import Pill from "./ui/Pill";
 import Button from "./ui/Button";
 
@@ -95,16 +97,24 @@ const floatPillRight = {
 };
 
 export default function Hero() {
+  const stage = useStage();
+  const isDesktop = stage?.isDesktop ?? false;
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <SnapSection
         id="hero"
-        className="bg-transparent pt-24 pb-16 sm:pt-24 sm:pb-20 lg:pt-[72px] lg:pb-8 xl:pt-20 xl:pb-10 overflow-x-clip"
+        className="bg-transparent pt-20 pb-12 sm:pt-24 sm:pb-16 md:min-h-[100svh] md:pt-[76px] md:pb-6 lg:min-h-0 lg:pt-[72px] lg:pb-8 xl:pt-20 xl:pb-10 overflow-x-clip"
       >
         <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-4 xl:gap-6">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-8 md:gap-9 lg:gap-4 xl:gap-6">
             {/* Left Column: Programme Pill + Stacked Serif Headline */}
-            <div className="w-full lg:w-auto shrink-0 text-left z-20">
+            <div className="relative w-full lg:w-auto shrink-0 text-center lg:text-left z-20">
               <StaggerItem order={0} exitOrder={3} preset="fadeDown">
                 <Pill variant="badge" size="md" icon={<BadgeSparkleIcon />}>
                   16-WEEK HEALTH &amp; EMPOWERMENT PROGRAMME
@@ -112,28 +122,34 @@ export default function Hero() {
               </StaggerItem>
 
               <StaggerItem order={1} exitOrder={2} preset="fadeUp">
-                <h1 className="mt-5 sm:mt-6 lg:mt-5 xl:mt-6 font-serif font-bold tracking-[-0.02em] leading-[1.03] text-[40px] sm:text-[50px] lg:text-[46px] xl:text-[56px] 2xl:text-[62px]">
-                  <span className="block text-[#1F1A24]">Learn</span>
-                  <span className="block text-[#931248]">Health.</span>
-                  <span className="block text-[#1F1A24]">Build</span>
-                  <span className="block text-[#931248]">Confidence.</span>
-                  <span className="block text-[#1F1A24]">Inspire</span>
-                  <span className="inline-flex items-center text-[#931248]">
-                    Change.
-                    <HeadlineSparkleIcon />
+                <h1 className="mt-5 sm:mt-6 md:mt-6 lg:mt-5 xl:mt-6 font-serif font-bold tracking-[-0.02em] leading-[1.06] lg:leading-[1.03] text-[36px] sm:text-[44px] md:text-[52px] lg:text-[46px] xl:text-[56px] 2xl:text-[62px]">
+                  <span className="block">
+                    <span className="text-[#1F1A24] lg:block">Learn </span>
+                    <span className="text-[#931248] lg:block">Health.</span>
+                  </span>
+                  <span className="block">
+                    <span className="text-[#1F1A24] lg:block">Build </span>
+                    <span className="text-[#931248] lg:block">Confidence.</span>
+                  </span>
+                  <span className="block">
+                    <span className="text-[#1F1A24] lg:block">Inspire </span>
+                    <span className="inline-flex items-center text-[#931248]">
+                      Change.
+                      <HeadlineSparkleIcon />
+                    </span>
                   </span>
                 </h1>
               </StaggerItem>
             </div>
 
             {/* Center & Right Composition: Anchored Photo + Overlapping Info Card */}
-            <div className="flex flex-col lg:flex-row items-center lg:items-start justify-end relative shrink-0 w-full lg:w-auto">
+            <div className="flex flex-col items-center md:items-center lg:flex-row lg:items-start lg:justify-end relative shrink-0 w-full lg:w-auto">
               {/* Middle Hero Photo Card (anchors capsule blob, tilted frame, and pills) */}
               <StaggerItem
                 order={2}
                 exitOrder={1}
                 preset="fadeScale"
-                className="relative z-20 w-full max-w-[420px] sm:max-w-[460px] lg:max-w-none lg:w-[400px] xl:w-[500px] 2xl:w-[580px] shrink-0"
+                className="relative z-20 md:z-10 lg:z-20 w-full max-w-[420px] sm:max-w-[460px] md:max-w-none md:w-[496px] lg:w-[400px] xl:w-[500px] 2xl:w-[580px] shrink-0"
               >
                 {/* Tilted Capsule / Stadium Blob — anchored behind photo */}
                 <div
@@ -163,7 +179,7 @@ export default function Hero() {
 
                 {/* Left Floating Pill — overlapping upper-left edge like reference */}
                 <motion.div
-                  className="absolute -left-2 sm:-left-9 lg:-left-11 xl:-left-12 top-[17%] z-30"
+                  className="absolute -left-2 sm:-left-9 md:-left-[52px] lg:-left-11 xl:-left-12 top-[17%] z-30"
                   {...floatPill}
                 >
                   <Pill variant="floating" size="md" icon={<span aria-hidden="true">🩺</span>}>
@@ -173,7 +189,7 @@ export default function Hero() {
 
                 {/* Right Floating Pill — aligned on same line, sitting right above info card edge */}
                 <motion.div
-                  className="absolute -right-2 sm:-right-8 lg:-right-10 xl:-right-11 top-[17%] z-30"
+                  className="absolute -right-2 sm:-right-8 md:-right-[52px] lg:-right-10 xl:-right-11 top-[17%] z-30"
                   {...floatPillRight}
                 >
                   <Pill variant="floating" size="md" icon={<span aria-hidden="true">🎒</span>}>
@@ -200,9 +216,17 @@ export default function Hero() {
                 order={3}
                 exitOrder={0}
                 preset="fadeUp"
-                className="relative z-10 w-full max-w-[440px] lg:max-w-none lg:w-[300px] xl:w-[375px] 2xl:w-[420px] mt-6 lg:mt-[76px] xl:mt-[96px] 2xl:mt-[106px] lg:-ml-10 xl:-ml-12 shrink-0"
+                className="relative z-20 lg:z-10 w-[95%] max-w-[399px] sm:max-w-[437px] md:max-w-none md:w-[536px] lg:w-[300px] xl:w-[375px] 2xl:w-[420px] -mt-8 lg:mt-[76px] xl:mt-[96px] 2xl:mt-[106px] lg:-ml-10 xl:-ml-12 shrink-0"
               >
-                <div className="bg-white/92 backdrop-blur-md rounded-[22px] border border-[#EED8E2] shadow-[0_18px_46px_-12px_rgba(147,18,72,0.10)] p-5 sm:p-6 lg:pl-14 lg:pr-5 lg:py-5 xl:pl-16 xl:pr-6 xl:py-6">
+                <div
+                  className={`bg-white/92 backdrop-blur-md rounded-[22px] border border-[#EED8E2] shadow-[0_18px_46px_-12px_rgba(147,18,72,0.10)] p-5 sm:p-6 md:p-6 lg:pl-14 lg:pr-5 lg:py-5 xl:pl-16 xl:pr-6 xl:py-6 ${
+                    !isDesktop
+                      ? `transition-all duration-700 ease-out ${
+                          mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+                        }`
+                      : ""
+                  }`}
+                >
                   <p className="text-[13.5px] xl:text-[14.5px] leading-[1.6] text-[#2D2228]">
                     Empowering girls and building healthier communities in Dhaka.
                     HOPE is a 16-week programme for girls in Class 8–9

@@ -512,11 +512,11 @@ export default function Safeguarding() {
           order={12}
           exitOrder={0}
           preset="fadeUp"
-          className="safeguarding-cta fixed bottom-[5%] left-0 right-0 z-50 flex justify-center pointer-events-none"
+          className="safeguarding-cta relative z-20 mt-8 sm:mt-10 flex justify-center"
         >
           <a
             href="#safeguarding-policy"
-            className="inline-flex items-center gap-2 rounded-full bg-[#9E2452] hover:bg-[#821B42] text-white px-6 py-2.5 xl:px-7 xl:py-3 text-[13.5px] xl:text-[14.5px] font-semibold shadow-[0_10px_28px_rgba(147,18,72,0.28)] transition-colors duration-200 pointer-events-auto"
+            className="inline-flex items-center gap-2 rounded-full bg-[#9E2452] hover:bg-[#821B42] text-white px-6 py-2.5 xl:px-7 xl:py-3 text-[13.5px] xl:text-[14.5px] font-semibold shadow-[0_10px_28px_rgba(147,18,72,0.28)] transition-colors duration-200"
           >
             <span>Read our policy in details</span>
             <ArrowRightIcon />
