@@ -82,11 +82,47 @@ export default function StaggerItem({
   const isActive = useSectionActive();
   const prefersReducedMotion = useReducedMotion();
 
-  if (!stage || !stage.isDesktop || prefersReducedMotion) {
+  if (!stage || prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
   const states = PRESET_STATES[preset];
+  const isSpring = preset === "pop";
+
+  // Smartphone (< 768px): smooth one-time entrance so tall stacked cards stay readable.
+  // Tablet (>= 768px) and Desktop (>= 1024px) both use the exact 3-beat stage below.
+  if (!stage.isStage) {
+    return (
+      <motion.div
+        initial={states.hidden}
+        whileInView={states.enter}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={
+          isSpring
+            ? {
+                type: "spring" as const,
+                damping: 12,
+                stiffness: 150,
+                delay: Math.min(order * 0.07, 0.28),
+              }
+            : {
+                duration: preset === "flipIn" ? 0.68 : 0.55,
+                delay: Math.min(order * 0.07, 0.28),
+                ease: EASE_ENTER,
+              }
+        }
+        style={
+          preset === "flipIn"
+            ? { transformPerspective: 1100, transformStyle: "preserve-3d" }
+            : undefined
+        }
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
   const isEntering = isActive && stage.phase === "enter";
   const isExiting = isActive && stage.phase === "exit";
 
@@ -96,7 +132,6 @@ export default function StaggerItem({
       ? states.exit
       : states.hidden;
 
-  const isSpring = preset === "pop";
   const transition = isEntering
     ? isSpring
       ? {

@@ -16,7 +16,10 @@ export type StagePhase = "enter" | "exit" | "gap";
 interface StageContextValue {
   activeId: string;
   phase: StagePhase;
+  /** True on desktop/laptop (>= 1024px) */
   isDesktop: boolean;
+  /** True when the 3-beat transition stage is active (desktop >= 1024px and tablet >= 768px) */
+  isStage: boolean;
   goTo: (id: string) => void;
 }
 
@@ -51,6 +54,7 @@ export default function SectionStage({
   const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? "hero");
   const [phase, setPhase] = useState<StagePhase>("enter");
   const [isDesktop, setIsDesktop] = useState(false);
+  const [isStage, setIsStage] = useState(false);
 
   const activeIdRef = useRef(activeId);
   const isTransitioningRef = useRef(false);
@@ -63,13 +67,21 @@ export default function SectionStage({
     timersRef.current = [];
   }, []);
 
-  // Track viewport breakpoint (>= 1024px enables stage mode)
+  // Track viewport breakpoints: stage mode on tablet & desktop (>= 768px)
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const update = () => setIsDesktop(mq.matches);
+    const mqDesktop = window.matchMedia("(min-width: 1024px)");
+    const mqStage = window.matchMedia("(min-width: 768px)");
+    const update = () => {
+      setIsDesktop(mqDesktop.matches);
+      setIsStage(mqStage.matches);
+    };
     update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    mqDesktop.addEventListener("change", update);
+    mqStage.addEventListener("change", update);
+    return () => {
+      mqDesktop.removeEventListener("change", update);
+      mqStage.removeEventListener("change", update);
+    };
   }, []);
 
   // Sync initial URL hash (e.g. /#journey) without jumping
@@ -87,7 +99,7 @@ export default function SectionStage({
   const goTo = useCallback(
     (targetId: string) => {
       if (!sectionIds.includes(targetId)) return;
-      if (!isDesktop) {
+      if (!isStage) {
         document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
         return;
       }
@@ -136,7 +148,7 @@ export default function SectionStage({
       }, EXIT_MS);
       timersRef.current.push(t1);
     },
-    [clearTimers, isDesktop, sectionIds]
+    [clearTimers, isStage, sectionIds]
   );
 
   const step = useCallback(
@@ -150,9 +162,9 @@ export default function SectionStage({
     [goTo, sectionIds]
   );
 
-  // Desktop wheel, keyboard, and in-page anchor link listeners
+  // Stage wheel, touch swipe (tablet), keyboard, and in-page anchor link listeners
   useEffect(() => {
-    if (!isDesktop) return;
+    if (!isStage) return;
 
     const canScrollInternally = (direction: 1 | -1) => {
       const el = document.getElementById(activeIdRef.current);
@@ -170,6 +182,43 @@ export default function SectionStage({
       if (canScrollInternally(direction)) return;
       e.preventDefault();
       step(direction);
+    };
+
+    // Touch swipe support for tablets (only transitions when swipe starts at edge)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let startedAtTop = true;
+    let startedAtBottom = true;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      const touch = e.touches[0];
+      if (!touch) return;
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      startedAtTop = !canScrollInternally(-1);
+      startedAtBottom = !canScrollInternally(1);
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      const el = document.getElementById(activeIdRef.current);
+      if (el && el.dataset.scrollable === "true") return;
+      // Prevent native pull/rubber-band on locked stage sections on tablets
+      e.preventDefault();
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      const touch = e.changedTouches[0];
+      if (!touch) return;
+      const deltaX = touch.clientX - touchStartX;
+      const deltaY = touchStartY - touch.clientY;
+      if (Math.abs(deltaX) > Math.abs(deltaY)) return;
+      if (Math.abs(deltaY) < 40) return;
+
+      if (deltaY > 0 && startedAtBottom) {
+        step(1);
+      } else if (deltaY < 0 && startedAtTop) {
+        step(-1);
+      }
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -214,26 +263,32 @@ export default function SectionStage({
     };
 
     window.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: false });
+    window.addEventListener("touchend", handleTouchEnd, { passive: true });
     window.addEventListener("keydown", handleKeyDown);
     document.addEventListener("click", handleClick);
 
     return () => {
       window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("touchend", handleTouchEnd);
       window.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("click", handleClick);
     };
-  }, [goTo, isDesktop, sectionIds, step]);
+  }, [goTo, isStage, sectionIds, step]);
 
   const contextValue = useMemo(
-    () => ({ activeId, phase, isDesktop, goTo }),
-    [activeId, phase, isDesktop, goTo]
+    () => ({ activeId, phase, isDesktop, isStage, goTo }),
+    [activeId, phase, isDesktop, isStage, goTo]
   );
 
   return (
     <StageContext.Provider value={contextValue}>
       <main
         className={`relative isolate ${
-          isDesktop ? "h-[100dvh] overflow-hidden" : "flex flex-col"
+          isStage ? "h-[100dvh] overflow-hidden" : "flex flex-col"
         }`}
       >
         <HomepageBackdrop activeId={activeId} />

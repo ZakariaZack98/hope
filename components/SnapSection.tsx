@@ -32,9 +32,9 @@ export default function SnapSection({
   children,
 }: SnapSectionProps) {
   const stage = useStage();
-  const isDesktop = stage?.isDesktop ?? false;
+  const isStage = stage?.isStage ?? false;
   const isActive = stage ? stage.activeId === id : true;
-  const isVisible = !isDesktop || (isActive && stage?.phase !== "gap");
+  const isVisible = !isStage || (isActive && stage?.phase !== "gap");
 
   const Tag = as;
 
@@ -43,11 +43,11 @@ export default function SnapSection({
       <Tag
         id={id}
         data-scrollable={scrollable ? "true" : undefined}
-        aria-hidden={isDesktop && !isActive ? true : undefined}
+        aria-hidden={isStage && !isActive ? true : undefined}
         className={`flex flex-col ${
           scrollable ? "justify-start" : "justify-center"
         } overflow-x-clip ${
-          isDesktop
+          isStage
             ? `absolute inset-0 h-[100dvh] w-full ${
                 scrollable ? "overflow-y-auto overflow-x-clip" : "overflow-clip"
               } ${

@@ -206,7 +206,7 @@ function SafeguardingCard({ pillar }: { pillar: PillarData }) {
   const isEntering = isActive && stage?.phase === "enter";
   const isExiting = isActive && stage?.phase === "exit";
 
-  const shouldAnimate = stage?.isDesktop && !prefersReducedMotion;
+  const shouldAnimate = stage?.isStage && !prefersReducedMotion;
 
   const content = (
     <div className={`relative w-full h-full ${ORDER_CLASSES[pillar.id] ?? ""}`}>
@@ -459,8 +459,8 @@ export default function Safeguarding() {
               ))}
             </div>
 
-            {/* Center Hub (renders first on mobile, dead center on desktop) */}
-            <div className="safeguarding-hub order-1 md:col-span-2 lg:col-span-1 lg:order-2 flex flex-col items-center justify-center text-center px-2 py-0 md:py-1 lg:py-4 relative">
+            {/* Center Hub (renders first on mobile/tablet, dead center on desktop) */}
+            <div className="safeguarding-hub order-first md:col-span-2 lg:col-span-1 lg:order-2 flex flex-col items-center justify-center text-center px-2 py-0 md:py-1 lg:py-4 relative">
               {/* Flanking golden sparkles */}
               <StaggerItem
                 order={1}
