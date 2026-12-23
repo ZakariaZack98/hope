@@ -10,7 +10,7 @@ import StaggerItem from "./StaggerItem";
 function HeartHandsEmblem() {
   return (
     <svg
-      className="w-12 h-12 xl:w-14 xl:h-14 mx-auto mb-2 text-[#8E204E] shrink-0"
+      className="w-10 h-10 md:w-12 md:h-12 xl:w-14 xl:h-14 mx-auto mb-1 md:mb-2 text-[#8E204E] shrink-0"
       viewBox="0 0 64 64"
       fill="none"
       aria-hidden="true"
@@ -189,6 +189,13 @@ const ANIMATION_CONFIGS: Record<string, { x: number; y: number; delay: number }>
   transparency: { x: -300, y: -140, delay: 0.96 },
 };
 
+const ORDER_CLASSES: Record<string, string> = {
+  consent: "order-2 lg:order-none",
+  privacy: "order-3 lg:order-none",
+  supervision: "order-4 lg:order-none",
+  transparency: "order-5 lg:order-none",
+};
+
 function SafeguardingCard({ pillar }: { pillar: PillarData }) {
   const isLeft = pillar.side === "left";
   const stage = useStage();
@@ -202,11 +209,11 @@ function SafeguardingCard({ pillar }: { pillar: PillarData }) {
   const shouldAnimate = stage?.isDesktop && !prefersReducedMotion;
 
   const content = (
-    <div className="relative w-full">
+    <div className={`relative w-full h-full ${ORDER_CLASSES[pillar.id] ?? ""}`}>
       {/* Top corner ribbon tab */}
       <div
-        className={`absolute -top-3 z-20 inline-flex items-center px-3.5 py-1 rounded-full bg-[#C85A7F] text-white text-[10px] xl:text-[10.5px] font-bold tracking-[0.06em] uppercase shadow-[0_4px_12px_rgba(147,18,72,0.22)] ${
-          isLeft ? "left-4 lg:left-5" : "right-4 lg:right-5"
+        className={`absolute -top-2.5 md:-top-3 z-20 inline-flex items-center px-2.5 py-0.5 md:px-3.5 md:py-1 rounded-full bg-[#C85A7F] text-white text-[8.5px] md:text-[10px] xl:text-[10.5px] font-bold tracking-[0.06em] uppercase shadow-[0_4px_12px_rgba(147,18,72,0.22)] ${
+          isLeft ? "left-3 md:left-4 lg:left-5" : "left-3 md:left-4 lg:left-auto lg:right-5"
         }`}
       >
         {pillar.ribbonLabel}
@@ -214,26 +221,26 @@ function SafeguardingCard({ pillar }: { pillar: PillarData }) {
 
       {/* Circular stat badge straddling top edge */}
       <div
-        className={`safeguarding-stat absolute -top-5 xl:-top-6 z-20 w-[56px] h-[56px] xl:w-[66px] xl:h-[66px] rounded-full bg-[#FCF1F5] border-2 border-[#C85A7F] shadow-[0_6px_16px_rgba(147,18,72,0.12)] flex flex-col items-center justify-center text-center leading-none shrink-0 ${
+        className={`safeguarding-stat absolute -top-4 md:-top-5 xl:-top-6 z-20 w-[46px] h-[46px] md:w-[54px] md:h-[54px] lg:w-[56px] lg:h-[56px] xl:w-[66px] xl:h-[66px] rounded-full bg-[#FCF1F5] border-2 border-[#C85A7F] shadow-[0_6px_16px_rgba(147,18,72,0.12)] flex flex-col items-center justify-center text-center leading-none shrink-0 ${
           isLeft
-            ? "right-5 lg:right-[10%]"
-            : "left-5 lg:left-[10%]"
+            ? "right-3 md:right-4 lg:right-[10%]"
+            : "right-3 md:right-4 lg:right-auto lg:left-[10%]"
         }`}
       >
-        <span className="text-[13px] xl:text-[15px] font-extrabold text-[#5D1333] tracking-tight">
+        <span className="text-[11px] md:text-[13px] xl:text-[15px] font-extrabold text-[#5D1333] tracking-tight">
           {pillar.statValue}
         </span>
-        <span className="text-[7px] xl:text-[8px] font-bold text-[#8A355A] tracking-[0.05em] uppercase mt-0.5">
+        <span className="text-[6px] md:text-[7px] xl:text-[8px] font-bold text-[#8A355A] tracking-[0.05em] uppercase mt-0.5">
           {pillar.statSub}
         </span>
       </div>
 
       {/* Asymmetric D-shaped card (standard rounded card on mobile, mirrored dome on lg+) */}
       <article
-        className={`safeguarding-card relative bg-[#FFFEFE]/95 backdrop-blur-sm border-2 border-[#E5B8C8] shadow-[0_14px_34px_-12px_rgba(147,18,72,0.14)] px-5 pt-7 pb-5 xl:px-6 xl:pt-8 xl:pb-5 flex flex-col sm:flex-row items-center gap-4 lg:gap-3 xl:gap-4 transition-colors duration-300 hover:border-[#C85A7F] ${
+        className={`safeguarding-card relative h-full lg:h-auto bg-[#FFFEFE]/95 backdrop-blur-sm border-2 border-[#E5B8C8] shadow-[0_14px_34px_-12px_rgba(147,18,72,0.14)] px-3.5 pt-[38px] pb-2.5 md:px-4 md:pt-[64px] md:pb-4 lg:px-5 lg:pt-7 lg:pb-5 xl:px-6 xl:pt-8 xl:pb-5 flex flex-row items-center gap-2.5 md:gap-3 lg:gap-3 xl:gap-4 transition-colors duration-300 hover:border-[#C85A7F] ${
           isLeft
-            ? "rounded-[22px] lg:rounded-l-[22px] lg:rounded-r-[160px]"
-            : "rounded-[22px] lg:rounded-r-[22px] lg:rounded-l-[160px] sm:flex-row-reverse lg:flex-row-reverse"
+            ? "rounded-[16px] md:rounded-[20px] lg:rounded-l-[22px] lg:rounded-r-[160px]"
+            : "rounded-[16px] md:rounded-[20px] lg:rounded-r-[22px] lg:rounded-l-[160px] md:flex-row-reverse lg:flex-row-reverse"
         }`}
       >
         {/* Text column */}
@@ -242,15 +249,15 @@ function SafeguardingCard({ pillar }: { pillar: PillarData }) {
             isLeft ? "lg:pr-1" : "lg:pl-1"
           }`}
         >
-          <h3 className="safeguarding-card-title font-serif font-bold text-[19px] sm:text-[20px] lg:text-[17px] xl:text-[20px] text-[#5D1333] leading-[1.15] pb-2 mb-2 border-b border-[#F1D8E2]">
+          <h3 className="safeguarding-card-title font-serif font-bold text-[14.5px] md:text-[17px] lg:text-[17px] xl:text-[20px] text-[#5D1333] leading-[1.15] pb-1 md:pb-1.5 mb-0 lg:pb-2 lg:mb-2 border-b border-[#F1D8E2] absolute top-[16px] left-3.5 right-3.5 pr-12 md:top-7 md:left-4 md:right-4 md:pr-0 lg:static">
             {pillar.title}
           </h3>
 
-          <p className="safeguarding-card-desc text-[13px] lg:text-[12px] xl:text-[13px] text-[#352A31] leading-[1.48] mb-3">
+          <p className="safeguarding-card-desc text-[10.5px] md:text-[11.5px] lg:text-[12px] xl:text-[13px] text-[#352A31] leading-[1.32] md:leading-[1.38] lg:leading-[1.48] mb-1.5 md:mb-2.5 lg:mb-3">
             {pillar.description}
           </p>
 
-          <span className="safeguarding-card-pill self-start inline-flex items-center gap-1.5 rounded-full bg-[#F8E9EF] border border-[#ECCBD8] text-[#5C1F38] px-3 py-1 text-[11px] xl:text-[11.5px] font-semibold">
+          <span className="safeguarding-card-pill self-start inline-flex items-center gap-1 md:gap-1.5 whitespace-nowrap rounded-full bg-[#F8E9EF] border border-[#ECCBD8] text-[#5C1F38] px-2 py-0.5 md:px-2.5 md:py-0.5 lg:px-3 lg:py-1 text-[9.5px] md:text-[10.5px] lg:text-[11px] xl:text-[11.5px] font-semibold">
             <span aria-hidden="true">{pillar.pillEmoji}</span>
             <span>{pillar.pillText}</span>
           </span>
@@ -258,7 +265,7 @@ function SafeguardingCard({ pillar }: { pillar: PillarData }) {
 
         {/* Illustration column */}
         <div
-          className={`safeguarding-card-illu relative w-[150px] sm:w-[140px] lg:w-[126px] xl:w-[154px] aspect-[5/4] shrink-0 overflow-hidden rounded-2xl ${
+          className={`safeguarding-card-illu relative w-[78px] md:w-[104px] lg:w-[126px] xl:w-[154px] aspect-[5/4] shrink-0 overflow-hidden rounded-xl md:rounded-2xl ${
             isLeft ? "lg:mr-1" : "lg:ml-1"
           }`}
         >
@@ -317,9 +324,9 @@ export default function Safeguarding() {
   return (
     <SnapSection
       id="safeguarding"
-      className="safeguarding-section bg-transparent py-16 sm:py-20 lg:py-24 flex flex-col justify-center"
+      className="safeguarding-section bg-transparent min-h-[100svh] pt-[62px] pb-3 md:pt-[72px] md:pb-5 lg:min-h-0 lg:py-24 flex flex-col justify-center overflow-x-clip"
     >
-      <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="relative max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 w-full">
         {/* Main Hub-and-Spoke Layout (stacked cleanly on mobile) */}
         <div className="relative">
           {/* Desktop SVG Connector Layer: true 1:1 circular orbital ring, spokes & nodes */}
@@ -429,17 +436,31 @@ export default function Safeguarding() {
             </div>
           </StaggerItem>
 
-          {/* 3-Column Grid on Desktop, Vertical Stack on Mobile */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_minmax(220px,280px)_1fr] xl:grid-cols-[1fr_minmax(250px,320px)_1fr] gap-8 lg:gap-4 xl:gap-6 items-center">
+          {/* Tablet Decorative Dashed Circular Ring Accent (md only) */}
+          <div
+            className="pointer-events-none hidden md:flex lg:hidden items-center justify-center absolute inset-x-0 bottom-0 top-[210px] z-0"
+            aria-hidden="true"
+          >
+            <div className="w-[280px] h-[280px] rounded-full border-2 border-dashed border-[#DFB3C4]/80" />
+          </div>
+
+          {/* Mobile Vertical Center Dashed Connector Rail (< md) */}
+          <div
+            className="pointer-events-none block md:hidden absolute left-1/2 -translate-x-1/2 top-[148px] bottom-4 w-0 border-l-2 border-dashed border-[#DFB3C4]/90 z-0"
+            aria-hidden="true"
+          />
+
+          {/* 2x2 Grid on Mobile/Tablet, 3-Column on Desktop */}
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_minmax(220px,280px)_1fr] xl:grid-cols-[1fr_minmax(250px,320px)_1fr] gap-y-5 md:gap-x-6 md:gap-y-10 lg:gap-4 xl:gap-6 items-stretch lg:items-center">
             {/* Left Column: Cards 01 & 03 */}
-            <div className="safeguarding-col flex flex-col gap-9 lg:gap-9 xl:gap-11 order-2 lg:order-1">
+            <div className="safeguarding-col contents lg:flex lg:flex-col lg:gap-9 xl:gap-11 lg:order-1">
               {LEFT_PILLARS.map((pillar) => (
                 <SafeguardingCard key={pillar.id} pillar={pillar} />
               ))}
             </div>
 
             {/* Center Hub (renders first on mobile, dead center on desktop) */}
-            <div className="safeguarding-hub order-1 lg:order-2 flex flex-col items-center justify-center text-center px-2 py-2 lg:py-4 relative">
+            <div className="safeguarding-hub order-1 md:col-span-2 lg:col-span-1 lg:order-2 flex flex-col items-center justify-center text-center px-2 py-0 md:py-1 lg:py-4 relative">
               {/* Flanking golden sparkles */}
               <StaggerItem
                 order={1}
@@ -476,11 +497,10 @@ export default function Safeguarding() {
 
               <StaggerItem order={0} exitOrder={4} preset="pop">
                 <HeartHandsEmblem />
-                <h2 className="safeguarding-title font-serif font-bold text-[30px] sm:text-[34px] lg:text-[26px] xl:text-[32px] 2xl:text-[34px] text-[#5D1333] tracking-[-0.02em] leading-[1.12]">
+                <h2 className="safeguarding-title font-serif font-bold text-[25px] sm:text-[32px] md:text-[34px] lg:text-[26px] xl:text-[32px] 2xl:text-[34px] text-[#5D1333] tracking-[-0.02em] leading-[1.1] md:leading-[1.12]">
                   Child safeguarding,
                   <br />
-                  privacy &amp;
-                  <br />
+                  privacy &amp; <br className="hidden lg:inline" />
                   parent trust
                 </h2>
               </StaggerItem>
@@ -490,16 +510,16 @@ export default function Safeguarding() {
                 order={1}
                 exitOrder={3}
                 preset="fadeScale"
-                className="mt-3 flex items-center justify-center gap-2"
+                className="mt-1.5 md:mt-2 lg:mt-3 flex items-center justify-center gap-1.5 md:gap-2"
               >
-                <FivePointStar className="w-5 h-5 opacity-85" />
-                <FivePointStar className="w-7 h-7" />
-                <FivePointStar className="w-5 h-5 opacity-85" />
+                <FivePointStar className="w-4 h-4 md:w-5 md:h-5 opacity-85" />
+                <FivePointStar className="w-5 h-5 md:w-7 md:h-7" />
+                <FivePointStar className="w-4 h-4 md:w-5 md:h-5 opacity-85" />
               </StaggerItem>
             </div>
 
             {/* Right Column: Cards 02 & 04 */}
-            <div className="safeguarding-col flex flex-col gap-9 lg:gap-9 xl:gap-11 order-3">
+            <div className="safeguarding-col contents lg:flex lg:flex-col lg:gap-9 xl:gap-11 lg:order-3">
               {RIGHT_PILLARS.map((pillar) => (
                 <SafeguardingCard key={pillar.id} pillar={pillar} />
               ))}
@@ -512,11 +532,11 @@ export default function Safeguarding() {
           order={12}
           exitOrder={0}
           preset="fadeUp"
-          className="safeguarding-cta relative z-20 mt-8 sm:mt-10 flex justify-center"
+          className="safeguarding-cta relative z-20 mt-4 md:mt-7 lg:mt-10 flex justify-center"
         >
           <a
             href="#safeguarding-policy"
-            className="inline-flex items-center gap-2 rounded-full bg-[#9E2452] hover:bg-[#821B42] text-white px-6 py-2.5 xl:px-7 xl:py-3 text-[13.5px] xl:text-[14.5px] font-semibold shadow-[0_10px_28px_rgba(147,18,72,0.28)] transition-colors duration-200"
+            className="inline-flex w-full md:w-auto min-h-[48px] md:min-h-0 items-center justify-center gap-2 rounded-full bg-[#9E2452] hover:bg-[#821B42] text-white px-6 py-2.5 xl:px-7 xl:py-3 text-[13.5px] xl:text-[14.5px] font-semibold shadow-[0_10px_28px_rgba(147,18,72,0.28)] transition-colors duration-200"
           >
             <span>Read our policy in details</span>
             <ArrowRightIcon />

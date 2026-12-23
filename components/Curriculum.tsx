@@ -104,25 +104,26 @@ export default function Curriculum() {
     <MotionConfig reducedMotion="user">
     <SnapSection
       id="journey"
-      className="curriculum-section bg-transparent py-16 sm:py-20 lg:pt-[72px] lg:pb-6 xl:pt-20 xl:pb-8"
+      className="curriculum-section bg-transparent min-h-[100svh] pt-[64px] pb-3 sm:py-16 md:pt-[72px] md:pb-5 lg:min-h-0 lg:pt-[72px] lg:pb-6 xl:pt-20 xl:pb-8"
     >
-      <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="relative max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 w-full">
         {/* Section Header */}
-        <div className="curriculum-header text-center max-w-3xl mx-auto mb-8 sm:mb-10 lg:mb-5 xl:mb-8">
+        <div className="curriculum-header text-center max-w-3xl mx-auto mb-3.5 sm:mb-6 lg:mb-5 xl:mb-8">
           {/* Pill Badge */}
           <StaggerItem order={0} exitOrder={3} preset="fadeDown">
-            <div className="curriculum-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0F5] border border-[#F2C4D8] text-[#8E1245] font-semibold text-[11px] xl:text-xs tracking-[0.05em] uppercase mb-2.5 xl:mb-3 shadow-[0_2px_8px_rgba(147,18,72,0.06)]">
+            <div className="curriculum-badge inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#FFF0F5] border border-[#F2C4D8] text-[#8E1245] font-semibold text-[9.5px] sm:text-[11px] xl:text-xs tracking-[0.05em] uppercase mb-1.5 sm:mb-2.5 xl:mb-3 shadow-[0_2px_8px_rgba(147,18,72,0.06)]">
               <span aria-hidden="true">🌸</span>
               <span>THE 16-WEEK JOURNEY</span>
             </div>
           </StaggerItem>
 
           <StaggerItem order={1} exitOrder={2} preset="fadeUp">
-            <h2 className="curriculum-title font-serif font-bold text-[32px] sm:text-[40px] lg:text-[34px] xl:text-[42px] 2xl:text-[48px] text-[#1F1A24] tracking-[-0.02em] leading-[1.08] mb-2">
-              The 16-Week Curriculum <span className="text-[#8E1245]">at a Glance</span>
+            <h2 className="curriculum-title font-serif font-bold text-[26px] sm:text-[38px] md:text-[36px] lg:text-[34px] xl:text-[42px] 2xl:text-[48px] text-[#1F1A24] tracking-[-0.02em] leading-[1.08] mb-1.5 sm:mb-2">
+              The 16-Week Curriculum <br className="sm:hidden" />
+              <span className="text-[#8E1245]">at a Glance</span>
             </h2>
 
-            <p className="curriculum-subtitle text-[14px] sm:text-[15px] lg:text-[14px] xl:text-[15.5px] text-[#5C4B53] leading-[1.5]">
+            <p className="curriculum-subtitle text-[11.5px] sm:text-[15px] md:text-[13.5px] lg:text-[14px] xl:text-[15.5px] text-[#5C4B53] leading-[1.35] sm:leading-[1.5] md:leading-[1.42] lg:leading-[1.5] max-w-[330px] mx-auto sm:max-w-none">
               12 online theory classes, 4 offline practical trainings, and compulsory camp service.{" "}
               <br className="hidden sm:inline" />
               Educate and refer, never diagnose.
@@ -131,7 +132,91 @@ export default function Curriculum() {
         </div>
 
         {/* 3 Curriculum Cards with Connecting Arrows */}
-        <div className="curriculum-grid grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-4 xl:gap-6 items-stretch justify-items-center relative mb-8 lg:mb-5 xl:mb-8">
+        <div className="curriculum-grid grid grid-cols-1 lg:grid-cols-3 gap-3 md:gap-5 lg:gap-4 xl:gap-6 items-stretch justify-items-center relative mb-3.5 md:mb-5 lg:mb-5 xl:mb-8 pl-[28px] md:max-w-[660px] md:mx-auto md:pl-[48px] lg:max-w-none lg:mx-0 lg:pl-0">
+          {/* Mobile & Tablet Vertical Connector Rail: continuous colored lines, dots, right arrows & downward chevrons (< lg) */}
+          <div
+            className="pointer-events-none flex lg:hidden absolute left-0 top-0 bottom-0 w-[28px] md:w-[48px] flex-col z-10"
+            aria-hidden="true"
+          >
+            {/* Segment 1: Coral (Card 1 dot → horizontal to Card 1, continuous vertical down to Card 2 top) */}
+            <div className="relative flex-1">
+              {/* Horizontal line into Card 1 */}
+              <span className="absolute left-[10px] md:left-[18px] right-0 top-1/2 -translate-y-1/2 h-[2px] bg-[#E69495]" />
+              {/* Continuous vertical line from Card 1 dot down to Card 2 top edge */}
+              <span className="absolute left-[10px] md:left-[18px] -translate-x-1/2 top-1/2 -bottom-3 md:-bottom-5 w-[2px] bg-[#E69495]" />
+              {/* Downward chevron positioned on the vertical line just above Card 2 */}
+              <svg
+                className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#C26A6C] absolute left-[10px] md:left-[18px] -translate-x-1/2 -bottom-[4px] md:-bottom-[6px]"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M2.5 4L6 8L9.5 4" />
+              </svg>
+              {/* Coral dot */}
+              <span className="absolute left-[10px] md:left-[18px] top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-[#E69495] ring-[3px] md:ring-4 ring-[#F4DBDB]/70" />
+            </div>
+
+            {/* Segment 2: Teal (continuous vertical from Card 2 top → dot → horizontal arrow to Card 2 → continuous vertical down to Card 3 top) */}
+            <div className="relative flex-1 mt-3 md:mt-5">
+              {/* Continuous vertical line from Card 2 top edge to dot */}
+              <span className="absolute left-[10px] md:left-[18px] -translate-x-1/2 top-0 bottom-1/2 w-[2px] bg-[#7BAAB0]" />
+              {/* Continuous vertical line from dot down to Card 3 top edge */}
+              <span className="absolute left-[10px] md:left-[18px] -translate-x-1/2 top-1/2 -bottom-3 md:-bottom-5 w-[2px] bg-[#7BAAB0]" />
+              {/* Horizontal line + right arrowhead into Card 2 */}
+              <span className="absolute left-[10px] md:left-[18px] right-[2px] md:right-[3px] top-1/2 -translate-y-1/2 h-[2px] bg-[#7BAAB0]" />
+              <svg
+                className="w-2.5 h-2.5 md:w-3 md:h-3 text-[#4A868B] absolute right-[1px] md:right-[2px] top-1/2 -translate-y-1/2"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M4.5 2.5L8.5 6L4.5 9.5" />
+              </svg>
+              {/* Downward chevron positioned on the vertical line just above Card 3 */}
+              <svg
+                className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#4A868B] absolute left-[10px] md:left-[18px] -translate-x-1/2 -bottom-[4px] md:-bottom-[6px]"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M2.5 4L6 8L9.5 4" />
+              </svg>
+              {/* Teal dot */}
+              <span className="absolute left-[10px] md:left-[18px] top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-[#7BAAB0] ring-[3px] md:ring-4 ring-[#D7EAEB]/80" />
+            </div>
+
+            {/* Segment 3: Burgundy (continuous vertical from Card 3 top → dot → horizontal arrow to Card 3) */}
+            <div className="relative flex-1 mt-3 md:mt-5">
+              {/* Continuous vertical line from Card 3 top edge to dot */}
+              <span className="absolute left-[10px] md:left-[18px] -translate-x-1/2 top-0 bottom-1/2 w-[2px] bg-[#C97B9D]" />
+              {/* Horizontal line + right arrowhead into Card 3 */}
+              <span className="absolute left-[10px] md:left-[18px] right-[2px] md:right-[3px] top-1/2 -translate-y-1/2 h-[2px] bg-[#C97B9D]" />
+              <svg
+                className="w-2.5 h-2.5 md:w-3 md:h-3 text-[#8E3C60] absolute right-[1px] md:right-[2px] top-1/2 -translate-y-1/2"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M4.5 2.5L8.5 6L4.5 9.5" />
+              </svg>
+              {/* Burgundy dot */}
+              <span className="absolute left-[10px] md:left-[18px] top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-[#C97B9D] ring-[3px] md:ring-4 ring-[#ECD7E1]/80" />
+            </div>
+          </div>
+
           {/* Card 1 */}
           <StaggerItem
             order={2}
@@ -221,7 +306,7 @@ export default function Curriculum() {
 
         {/* Bottom CTA & Certificate / Student Preview Area */}
         <StaggerItem order={5} exitOrder={0} preset="fadeUp">
-          <div className="curriculum-footer flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-6 pt-3 xl:pt-4 border-t border-[#F2DCE5]/60 max-w-6xl mx-auto">
+          <div className="curriculum-footer flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-4 lg:gap-6 pt-2 md:pt-3 xl:pt-4 border-t border-[#F2DCE5]/60 max-w-6xl mx-auto">
             {/* Left / Center CTA */}
             <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
               <Button
@@ -231,17 +316,17 @@ export default function Curriculum() {
                 shape="pill"
                 icon={<ArrowRightIcon />}
                 iconPosition="right"
-                className="bg-[#931248] hover:bg-[#7A0E3B] shadow-[0_10px_28px_rgba(147,18,72,0.26)] text-sm sm:text-base xl:text-lg px-6 py-3 xl:px-8 xl:py-3.5"
+                className="bg-[#931248] hover:bg-[#7A0E3B] shadow-[0_10px_28px_rgba(147,18,72,0.26)] text-[13.5px] sm:text-base md:text-[15px] lg:text-base xl:text-lg px-5 py-2.5 md:px-7 md:py-2.5 lg:px-6 lg:py-3 xl:px-8 xl:py-3.5"
               >
                 Explore Full 16-Week Curriculum
               </Button>
-              <p className="text-[12.5px] sm:text-[13.5px] text-[#6E5B65] mt-2 max-w-md">
+              <p className="text-[11px] sm:text-[13px] md:text-[13.5px] text-[#6E5B65] leading-[1.35] mt-1.5 md:mt-2 max-w-[300px] sm:max-w-md">
                 View detailed lesson slides, safety protocols, and weekly session schedule on our dedicated curriculum page.
               </p>
             </div>
 
             {/* Right: Certificate Preview & PDF Download Link */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 xl:gap-6">
+            <div className="hidden lg:flex flex-col sm:flex-row items-center gap-4 xl:gap-6">
               <div className="text-center sm:text-right">
                 <a
                   href="https://asianfertilityfoundation.org/wp-content/uploads/2026/12/HOPE_AFF_12_Week_Curriculum.pdf"

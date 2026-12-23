@@ -1,0 +1,5 @@
+# Exclude agent skill definitions and internal tool plans from the project knowledge graph
+.agents/
+.kilo/
+skills-lock.json
+public/responsive-referrence/

@@ -24,11 +24,11 @@ export default function FeesAndSeats() {
   return (
     <SnapSection
       id="fees-and-seats"
-      className="fees-section bg-transparent py-12 sm:py-16 lg:pt-[88px] lg:pb-6 xl:pt-24 xl:pb-8 flex flex-col justify-center"
+      className="fees-section bg-transparent min-h-[100svh] pt-[62px] pb-3 sm:py-16 md:pt-[70px] md:pb-4 lg:min-h-0 lg:pt-[88px] lg:pb-6 xl:pt-24 xl:pb-8 flex flex-col justify-center overflow-x-clip"
     >
-      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 w-full pt-6 lg:pt-2">
+      <div className="relative max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 w-full pt-0 lg:pt-2">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 lg:mb-8">
+        <div className="text-center max-w-2xl mx-auto mb-3 sm:mb-8 md:mb-5 lg:mb-8">
           <StaggerItem order={0} preset="fadeUp" className="inline-block mb-2.5">
             <Pill variant="badge" size="sm" icon={<span className="text-[#D89A58] mr-1">✦</span>}>
               Accessible Education &amp; Impact
@@ -36,20 +36,21 @@ export default function FeesAndSeats() {
           </StaggerItem>
 
           <StaggerItem order={1} preset="fadeUp">
-            <h2 className="font-serif font-bold text-[30px] sm:text-[38px] lg:text-[42px] text-[#2B1B24] tracking-[-0.02em] leading-[1.12] mb-2.5">
-              Accessible fees &amp; continuing benefits.
+            <h2 className="font-serif font-bold text-[30px] sm:text-[36px] md:text-[36px] lg:text-[42px] text-[#2B1B24] tracking-[-0.02em] leading-[1.1] lg:leading-[1.12] mb-1 sm:mb-2.5 md:mb-1.5 lg:mb-2.5">
+              Accessible fees &amp; <br className="sm:hidden" />
+              continuing benefits.
             </h2>
           </StaggerItem>
 
           <StaggerItem order={2} preset="fadeUp">
-            <p className="text-[14px] sm:text-[16px] lg:text-[15px] text-[#5A4550] leading-relaxed">
+            <p className="text-[11.5px] sm:text-[15px] md:text-[14px] lg:text-[15px] text-[#5A4550] leading-[1.35] sm:leading-relaxed md:leading-[1.4] lg:leading-relaxed md:max-w-[560px] md:mx-auto lg:max-w-none">
               HOPE is a social-impact initiative. Cost is never a barrier—every batch reserves sponsored seats alongside standard enrolment.
             </p>
           </StaggerItem>
         </div>
 
         {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch mb-8 lg:mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-6 md:gap-4 lg:gap-8 items-stretch mb-2.5 sm:mb-8 md:mb-5 lg:mb-8 md:max-w-[660px] md:mx-auto lg:max-w-none lg:mx-0">
           <StaggerItem order={3} preset="fadeLeft" className="flex">
             <div className="w-full">
               <PricingCard
@@ -87,7 +88,7 @@ export default function FeesAndSeats() {
 
         {/* Financial Assistance Banner */}
         <StaggerItem order={5} preset="fadeUp" className="flex justify-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFF9FB] border border-[#E5B8C8] shadow-[0_4px_16px_rgba(142,18,69,0.06)] text-[13px] sm:text-[14px] text-[#4A323D] font-medium text-center">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2.5 md:py-2 lg:py-2.5 rounded-2xl sm:rounded-full md:rounded-xl lg:rounded-full bg-[#FFF9FB] border border-[#E5B8C8] shadow-[0_4px_16px_rgba(142,18,69,0.06)] text-[10.5px] sm:text-[13px] md:text-[12.5px] lg:text-[14px] leading-[1.3] text-[#4A323D] font-medium text-center">
             <span aria-hidden="true" className="text-sm">💡</span>
             <span>Financial assistance is always available. No student is ever turned away due to financial difficulty.</span>
           </div>
