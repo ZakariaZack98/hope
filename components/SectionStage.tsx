@@ -18,7 +18,9 @@ interface StageContextValue {
   phase: StagePhase;
   /** True on desktop/laptop (>= 1024px) */
   isDesktop: boolean;
-  /** True when the 3-beat transition stage is active (desktop >= 1024px and tablet >= 768px) */
+  /** True on smartphone (< 768px) */
+  isMobile: boolean;
+  /** True when the 3-beat transition stage is active (all devices) */
   isStage: boolean;
   goTo: (id: string) => void;
 }
@@ -54,33 +56,37 @@ export default function SectionStage({
   const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? "hero");
   const [phase, setPhase] = useState<StagePhase>("enter");
   const [isDesktop, setIsDesktop] = useState(false);
-  const [isStage, setIsStage] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  // Stage mode is active across PC, tablet, and smartphone
+  const isStage = true;
 
   const activeIdRef = useRef(activeId);
+  const isMobileRef = useRef(isMobile);
   const isTransitioningRef = useRef(false);
   const timersRef = useRef<number[]>([]);
 
   activeIdRef.current = activeId;
+  isMobileRef.current = isMobile;
 
   const clearTimers = useCallback(() => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
     timersRef.current = [];
   }, []);
 
-  // Track viewport breakpoints: stage mode on tablet & desktop (>= 768px)
+  // Track breakpoints for context consumers (desktop >= 1024px, mobile < 768px)
   useEffect(() => {
     const mqDesktop = window.matchMedia("(min-width: 1024px)");
-    const mqStage = window.matchMedia("(min-width: 768px)");
+    const mqMobile = window.matchMedia("(max-width: 767px)");
     const update = () => {
       setIsDesktop(mqDesktop.matches);
-      setIsStage(mqStage.matches);
+      setIsMobile(mqMobile.matches);
     };
     update();
     mqDesktop.addEventListener("change", update);
-    mqStage.addEventListener("change", update);
+    mqMobile.addEventListener("change", update);
     return () => {
       mqDesktop.removeEventListener("change", update);
-      mqStage.removeEventListener("change", update);
+      mqMobile.removeEventListener("change", update);
     };
   }, []);
 
@@ -168,7 +174,12 @@ export default function SectionStage({
 
     const canScrollInternally = (direction: 1 | -1) => {
       const el = document.getElementById(activeIdRef.current);
-      if (!el || el.dataset.scrollable !== "true") return false;
+      if (!el) return false;
+      // On desktop & tablet, ONLY explicitly scrollable sections (e.g. Orientation + Footer) scroll internally.
+      // On smartphones, allow internal scroll if stacked cards exceed viewport height.
+      const allowInternalScroll =
+        el.dataset.scrollable === "true" || isMobileRef.current;
+      if (!allowInternalScroll) return false;
       if (el.scrollHeight <= el.clientHeight + 2) return false;
       if (direction === 1) {
         return el.scrollTop + el.clientHeight < el.scrollHeight - 2;
@@ -184,7 +195,7 @@ export default function SectionStage({
       step(direction);
     };
 
-    // Touch swipe support for tablets (only transitions when swipe starts at edge)
+    // Touch swipe support for tablets & smartphones (transitions when swipe starts at edge)
     let touchStartX = 0;
     let touchStartY = 0;
     let startedAtTop = true;
@@ -201,8 +212,11 @@ export default function SectionStage({
 
     const handleTouchMove = (e: TouchEvent) => {
       const el = document.getElementById(activeIdRef.current);
-      if (el && el.dataset.scrollable === "true") return;
-      // Prevent native pull/rubber-band on locked stage sections on tablets
+      if (!el) return;
+      const allowInternalScroll =
+        el.dataset.scrollable === "true" || isMobileRef.current;
+      if (allowInternalScroll && el.scrollHeight > el.clientHeight + 2) return;
+      // Prevent native pull/rubber-band on non-scrollable stage sections
       e.preventDefault();
     };
 
@@ -280,8 +294,8 @@ export default function SectionStage({
   }, [goTo, isStage, sectionIds, step]);
 
   const contextValue = useMemo(
-    () => ({ activeId, phase, isDesktop, isStage, goTo }),
-    [activeId, phase, isDesktop, isStage, goTo]
+    () => ({ activeId, phase, isDesktop, isMobile, isStage, goTo }),
+    [activeId, phase, isDesktop, isMobile, isStage, goTo]
   );
 
   return (

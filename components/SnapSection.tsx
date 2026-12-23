@@ -33,8 +33,12 @@ export default function SnapSection({
 }: SnapSectionProps) {
   const stage = useStage();
   const isStage = stage?.isStage ?? false;
+  const isMobile = stage?.isMobile ?? false;
   const isActive = stage ? stage.activeId === id : true;
   const isVisible = !isStage || (isActive && stage?.phase !== "gap");
+
+  // Only allow internal vertical scroll on non-scrollable sections on narrow smartphones (< 768px)
+  const allowScroll = scrollable || isMobile;
 
   const Tag = as;
 
@@ -45,11 +49,13 @@ export default function SnapSection({
         data-scrollable={scrollable ? "true" : undefined}
         aria-hidden={isStage && !isActive ? true : undefined}
         className={`flex flex-col ${
-          scrollable ? "justify-start" : "justify-center"
+          allowScroll ? "justify-start" : "justify-center"
         } overflow-x-clip ${
           isStage
             ? `absolute inset-0 h-[100dvh] w-full ${
-                scrollable ? "overflow-y-auto overflow-x-clip" : "overflow-clip"
+                allowScroll
+                  ? "overflow-y-auto overflow-x-clip overscroll-y-contain"
+                  : "overflow-clip"
               } ${
                 isVisible
                   ? "visible pointer-events-auto z-10"
