@@ -78,6 +78,7 @@ export default function SectionStage({
     if (hashId && sectionIds.includes(hashId)) {
       setActiveId(hashId);
       setPhase("enter");
+      window.dispatchEvent(new CustomEvent("stagechange", { detail: hashId }));
     }
   }, [sectionIds]);
 
@@ -97,6 +98,7 @@ export default function SectionStage({
       ).matches;
 
       window.history.replaceState(null, "", `#${targetId}`);
+      window.dispatchEvent(new CustomEvent("stagechange", { detail: targetId }));
 
       if (prefersReducedMotion) {
         setActiveId(targetId);
@@ -111,6 +113,12 @@ export default function SectionStage({
       setPhase("exit");
 
       const t1 = window.setTimeout(() => {
+        // Reset scroll offset on any scrollable section (e.g. Orientation + Footer)
+        const leavingEl = document.getElementById(activeIdRef.current);
+        if (leavingEl && leavingEl.scrollTop > 0) {
+          leavingEl.scrollTop = 0;
+        }
+
         // Beat 2: switch to empty canvas gap & morph backdrop smoothly
         setPhase("gap");
         setActiveId(targetId);
@@ -146,10 +154,22 @@ export default function SectionStage({
   useEffect(() => {
     if (!isDesktop) return;
 
+    const canScrollInternally = (direction: 1 | -1) => {
+      const el = document.getElementById(activeIdRef.current);
+      if (!el || el.dataset.scrollable !== "true") return false;
+      if (el.scrollHeight <= el.clientHeight + 2) return false;
+      if (direction === 1) {
+        return el.scrollTop + el.clientHeight < el.scrollHeight - 2;
+      }
+      return el.scrollTop > 2;
+    };
+
     const handleWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaY) < 12) return;
+      const direction: 1 | -1 = e.deltaY > 0 ? 1 : -1;
+      if (canScrollInternally(direction)) return;
       e.preventDefault();
-      step(e.deltaY > 0 ? 1 : -1);
+      step(direction);
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -165,9 +185,11 @@ export default function SectionStage({
       }
 
       if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+        if (canScrollInternally(1)) return;
         e.preventDefault();
         step(1);
       } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+        if (canScrollInternally(-1)) return;
         e.preventDefault();
         step(-1);
       } else if (e.key === "Home") {

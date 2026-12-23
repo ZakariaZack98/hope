@@ -107,7 +107,7 @@ export default function Hero() {
             <div className="w-full lg:w-auto shrink-0 text-left z-20">
               <StaggerItem order={0} exitOrder={3} preset="fadeDown">
                 <Pill variant="badge" size="md" icon={<BadgeSparkleIcon />}>
-                  12-WEEK HEALTH &amp; EMPOWERMENT PROGRAMME
+                  16-WEEK HEALTH &amp; EMPOWERMENT PROGRAMME
                 </Pill>
               </StaggerItem>
 
@@ -177,7 +177,7 @@ export default function Hero() {
                   {...floatPillRight}
                 >
                   <Pill variant="floating" size="md" icon={<span aria-hidden="true">🎒</span>}>
-                    Classes 8–12
+                    Class 8–9
                   </Pill>
                 </motion.div>
 
@@ -205,15 +205,15 @@ export default function Hero() {
                 <div className="bg-white/92 backdrop-blur-md rounded-[22px] border border-[#EED8E2] shadow-[0_18px_46px_-12px_rgba(147,18,72,0.10)] p-5 sm:p-6 lg:pl-14 lg:pr-5 lg:py-5 xl:pl-16 xl:pr-6 xl:py-6">
                   <p className="text-[13.5px] xl:text-[14.5px] leading-[1.6] text-[#2D2228]">
                     Empowering girls and building healthier communities in Dhaka.
-                    HOPE is a 12-week programme for girls in Classes 8–12
-                    combining female doctor-led classes, mentorship, and practical
-                    health education.
+                    HOPE is a 16-week programme for girls in Class 8–9
+                    combining doctor-led online classes, hands-on trainings, and
+                    free medical camp volunteering.
                   </p>
 
                   {/* Inner Meta & CTA Box */}
                   <div className="mt-4 rounded-xl border border-[#EFE0E7] bg-[#FBF6F8] p-3 xl:p-3.5">
                     <p className="text-[11px] xl:text-[11.5px] text-[#5C4B53] font-medium mb-2.5">
-                      Classes 8–12 &bull; Dhaka &bull; Female Doctor-Led
+                      Class 8–9 &bull; 15 Girls/Batch &bull; Doctor-Led
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
                       <Button

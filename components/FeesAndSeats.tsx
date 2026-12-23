@@ -7,15 +7,15 @@ import PricingCard, { PricingFeature } from "./PricingCard";
 import Pill from "./ui/Pill";
 
 const STANDARD_FEATURES: PricingFeature[] = [
-  { icon: "🩺", text: "6 live online sessions with female doctors" },
-  { icon: "🩹", text: "4 hands-on practical training sessions & kits" },
-  { icon: "🏥", text: "4+ supervised AFF medical camp shifts" },
-  { icon: "📜", text: "QR-verified Ambassador Certificate" },
+  { icon: "🩺", text: "12 online doctor-led theory classes (45 min)" },
+  { icon: "🩹", text: "4 offline practical trainings (groups of 5)" },
+  { icon: "🏥", text: "At least 1 compulsory AFF free medical camp" },
+  { icon: "📜", text: "Health Ambassador Certificate" },
 ];
 
 const SPONSORED_FEATURES: PricingFeature[] = [
   { icon: "💎", text: "100% covered fee & kits for eligible students" },
-  { icon: "🩺", text: "Free consultations with participating AFF doctors" },
+  { icon: "🩺", text: "Free gynaecologist consultation (lifetime for Ambassadors)" },
   { icon: "🎓", text: "Priority access to AFF workshops & Annual Summit" },
   { icon: "🌟", text: "Peer mentorship & future school club leadership" },
 ];
@@ -54,7 +54,7 @@ export default function FeesAndSeats() {
             <div className="w-full">
               <PricingCard
                 badgeText="STANDARD ENROLMENT"
-                title="Complete 12-Week Programme"
+                title="Complete 16-Week Programme"
                 price="BDT 1,000"
                 priceSub="One-time program fee · All-inclusive"
                 features={STANDARD_FEATURES}
@@ -73,7 +73,7 @@ export default function FeesAndSeats() {
                 badgeText="SPONSORED & LIFETIME BENEFITS"
                 title="Sponsored Seats & Ambassador Network"
                 price="FREE"
-                priceSub="1–2 sponsored seats per batch of 10"
+                priceSub="Sponsored seats per batch of 15"
                 features={SPONSORED_FEATURES}
                 imageSrc="/pricing_section/pricing2.avif"
                 imageAlt="Sponsored seats ambassador network illustration"

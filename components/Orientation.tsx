@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import SnapSection from "./SnapSection";
 import StaggerItem from "./StaggerItem";
+import Footer from "./Footer";
 
 function SparkleIcon() {
   return (
@@ -80,7 +81,7 @@ const DOCTORS: DoctorProfile[] = [
 
 const SESSION_HIGHLIGHTS = [
   { emoji: "🩺", text: "Meet the leading female doctors & coordinators" },
-  { emoji: "📂", text: "Preview all 12-week slides, handouts & practical kits" },
+  { emoji: "📂", text: "Preview all 16-week chapters, slides & practical kits" },
   { emoji: "🛡️", text: "Q&A on safeguarding, privacy & camp supervision" },
   { emoji: "📋", text: "Learn how to support your daughter’s journey" },
 ];
@@ -89,9 +90,11 @@ export default function Orientation() {
   return (
     <SnapSection
       id="orientation"
-      className="orientation-section bg-transparent py-16 sm:py-20 lg:pt-[72px] lg:pb-6 xl:pt-20 xl:pb-8"
+      scrollable
+      className="bg-transparent"
     >
-      <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="orientation-section min-h-[100dvh] flex flex-col justify-center py-16 sm:py-20 lg:pt-[72px] lg:pb-8 xl:pt-20 xl:pb-10">
+        <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Centered Header */}
         <div className="orientation-header text-center max-w-4xl mx-auto mb-7 lg:mb-6 xl:mb-8">
           <StaggerItem order={0} exitOrder={4} preset="fadeDown">
@@ -108,7 +111,7 @@ export default function Orientation() {
             </h2>
 
             <p className="orientation-subtitle text-[14px] sm:text-[15.5px] lg:text-[15px] xl:text-[16.5px] text-[#3D3138] leading-[1.5] max-w-2xl mx-auto">
-              Preview the 12-week curriculum, review our safeguarding protocols, and meet our leading physicians in an open, welcoming session.
+              Preview the 16-week curriculum, review our safeguarding protocols, and meet our doctors in an open, welcoming session.
             </p>
           </StaggerItem>
         </div>
@@ -237,6 +240,10 @@ export default function Orientation() {
           </div>
         </StaggerItem>
       </div>
+      </div>
+
+      {/* Extended scrollable Footer (no scroll-snap jump) */}
+      <Footer />
     </SnapSection>
   );
 }

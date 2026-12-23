@@ -126,8 +126,8 @@ const JOURNEY_PARTS: JourneyPart[] = [
     title: "1. Learn",
     icons: "🩺 📖 💻",
     description:
-      "Six live 45-minute female doctor-led sessions on body literacy, mental wellbeing, and leadership.",
-    tags: ["Classes 8–9 & 10–12", "Anonymous Q&A", "Parent Preview"],
+      "Twelve 45-minute doctor-led online theory classes covering body literacy, nutrition, mental wellbeing, and safety.",
+    tags: ["Class 8–9", "Anonymous Q&A", "Free Gynae Consult"],
     illustration: <LearnMiniIllustration />,
     offsetClass: "lg:mt-16 lg:mb-0 xl:mt-20 xl:mb-0",
     enterOrder: 2,
@@ -139,8 +139,8 @@ const JOURNEY_PARTS: JourneyPart[] = [
     title: "2. Practise",
     icons: "🧰 💓",
     description:
-      "Four supervised small-group sessions in Dhaka covering first aid, CPR, and health screening.",
-    tags: ["CPR Training Manikins", "Zero Invasive Procedures", "Supervised in Dhaka"],
+      "Four offline, doctor-supervised practical trainings in groups of five covering first aid, CPR, BP, and glucose awareness.",
+    tags: ["Groups of 5", "Zero Invasive Procedures", "Doctor-Supervised"],
     illustration: <PractiseMiniIllustration />,
     offsetClass: "lg:mt-8 lg:mb-8 xl:mt-10 xl:mb-10",
     enterOrder: 3,
@@ -152,8 +152,8 @@ const JOURNEY_PARTS: JourneyPart[] = [
     title: "3. Serve",
     icons: "👋 📋 🏥",
     description:
-      "Non-clinical volunteer shifts at AFF medical camps supporting welcome desks and guidance.",
-    tags: ["Welcome Desks & Leaflets", "1:5 Supervisor Ratio", "AFF Medical Camps"],
+      "At least one compulsory AFF free medical camp shift supporting registration, guidance, and handwashing demos.",
+    tags: ["Welcome Desks & Leaflets", "1:5 Supervisor Ratio", "Free Medical Camp"],
     illustration: <ServeMiniIllustration />,
     offsetClass: "lg:mt-0 lg:mb-16 xl:mt-0 xl:mb-20",
     enterOrder: 4,
@@ -173,7 +173,7 @@ export default function Programme() {
           <StaggerItem order={0} exitOrder={4} preset="fadeDown">
             <div className="programme-badge inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FDF2F6] border border-[#ECCBD8] text-[#4E1B30] font-semibold text-[11px] xl:text-xs tracking-[0.06em] uppercase mb-3 shadow-[0_2px_8px_rgba(147,18,72,0.06)]">
               <SparkleIcon />
-              <span>THE 12-WEEK EXPERIENCE</span>
+              <span>THE 16-WEEK EXPERIENCE</span>
             </div>
           </StaggerItem>
 
@@ -183,7 +183,7 @@ export default function Programme() {
             </h2>
 
             <p className="programme-subtitle text-[14px] sm:text-[15.5px] lg:text-[15px] xl:text-[17px] text-[#3B2E35] leading-[1.5]">
-              Alternate-week online classes with hands-on practical sessions in between.
+              One 45-minute online class per week, 4 offline practical trainings, and real community service.
             </p>
           </StaggerItem>
         </div>

@@ -113,19 +113,19 @@ export default function Curriculum() {
           <StaggerItem order={0} exitOrder={3} preset="fadeDown">
             <div className="curriculum-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0F5] border border-[#F2C4D8] text-[#8E1245] font-semibold text-[11px] xl:text-xs tracking-[0.05em] uppercase mb-2.5 xl:mb-3 shadow-[0_2px_8px_rgba(147,18,72,0.06)]">
               <span aria-hidden="true">🌸</span>
-              <span>THE 12-WEEK JOURNEY</span>
+              <span>THE 16-WEEK JOURNEY</span>
             </div>
           </StaggerItem>
 
           <StaggerItem order={1} exitOrder={2} preset="fadeUp">
             <h2 className="curriculum-title font-serif font-bold text-[32px] sm:text-[40px] lg:text-[34px] xl:text-[42px] 2xl:text-[48px] text-[#1F1A24] tracking-[-0.02em] leading-[1.08] mb-2">
-              The 12-Week Curriculum <span className="text-[#8E1245]">at a Glance</span>
+              The 16-Week Curriculum <span className="text-[#8E1245]">at a Glance</span>
             </h2>
 
             <p className="curriculum-subtitle text-[14px] sm:text-[15px] lg:text-[14px] xl:text-[15.5px] text-[#5C4B53] leading-[1.5]">
-              A simplified overview of how girls learn, practice, and serve.{" "}
+              12 online theory classes, 4 offline practical trainings, and compulsory camp service.{" "}
               <br className="hidden sm:inline" />
-              Doctor-led, age-appropriate, and designed around school schedules.
+              Educate and refer, never diagnose.
             </p>
           </StaggerItem>
         </div>
@@ -141,14 +141,14 @@ export default function Curriculum() {
           >
             <CurriculumCard
               phase="PHASE 01: HEALTH FOUNDATIONS"
-              weeks="Weeks 1–4"
+              weeks="Classes 1–4"
               title="Learn Body & Health Basics"
               bullets={[
-                "2 Online Doctor-Led Classes",
-                "1 In-Person Practical Lab (Basic First Aid)",
-                "Key topics: Body literacy, menstrual hygiene, emergency response.",
+                "Classes 1–4: Ethics, puberty, menstrual health & nutrition",
+                "Practical 1: Basic First Aid (cuts, burns, sprain & bites)",
+                "45-min weekly doctor-led classes with myth checks",
               ]}
-              bottomTag="✨ Parent Orientation in Week 1"
+              bottomTag="✨ Written Consent & Parent Orientation"
               theme="coral"
               icon={<BookStethoscopeIcon />}
             />
@@ -173,14 +173,14 @@ export default function Curriculum() {
           >
             <CurriculumCard
               phase="PHASE 02: PRACTICAL SKILLS"
-              weeks="Weeks 5–8"
+              weeks="Classes 5–8"
               title="Practice Life-Saving Care"
               bullets={[
-                "2 Online Doctor-Led Classes",
-                "2 In-Person Practical Labs (CPR & Vital Signs)",
-                "Key topics: Emergency CPR, blood pressure, nutrition & mental wellbeing.",
+                "Classes 5–8: Bones, hygiene, vaccines, diabetes & stress",
+                "Practicals 2–3: CPR, choking & BP measurement",
+                "Hands-on groups of 5 supervised by a doctor",
               ]}
-              bottomTag="🩺 Hands-on training on manikins"
+              bottomTag="🩺 Free Gynaecologist Consult Included"
               theme="teal"
               icon={<MedicalKitIcon />}
             />
@@ -205,14 +205,14 @@ export default function Curriculum() {
           >
             <CurriculumCard
               phase="PHASE 03: COMMUNITY SERVICE"
-              weeks="Weeks 9–12"
+              weeks="Classes 9–12"
               title="Serve & Graduate"
               bullets={[
-                "2 Online Classes + 4 Medical Camp Shifts",
-                "Supervised non-clinical volunteering in Dhaka",
-                "Final Skills Assessment & Graduation",
+                "Classes 9–12: Digital wellness, safety & Ambassador pledge",
+                "Practical 4 (observe only) + ≥1 AFF Free Medical Camp",
+                "10/12 classes, all 4 practicals & ≥60% final quiz",
               ]}
-              bottomTag="🎓 QR-Verified Certificate Awarded"
+              bottomTag="🎓 Health Ambassador Certificate"
               theme="burgundy"
               icon={<GraduationCapIcon />}
             />
@@ -233,7 +233,7 @@ export default function Curriculum() {
                 iconPosition="right"
                 className="bg-[#931248] hover:bg-[#7A0E3B] shadow-[0_10px_28px_rgba(147,18,72,0.26)] text-sm sm:text-base xl:text-lg px-6 py-3 xl:px-8 xl:py-3.5"
               >
-                Explore Full 12-Week Curriculum
+                Explore Full 16-Week Curriculum
               </Button>
               <p className="text-[12.5px] sm:text-[13.5px] text-[#6E5B65] mt-2 max-w-md">
                 View detailed lesson slides, safety protocols, and weekly session schedule on our dedicated curriculum page.

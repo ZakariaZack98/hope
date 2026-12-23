@@ -13,6 +13,8 @@ export interface SnapSectionProps {
   id: string;
   as?: "section" | "footer";
   className?: string;
+  /** Allow internal vertical scrolling on desktop (e.g. Orientation + Footer) */
+  scrollable?: boolean;
   children: React.ReactNode;
 }
 
@@ -26,6 +28,7 @@ export default function SnapSection({
   id,
   as = "section",
   className = "",
+  scrollable = false,
   children,
 }: SnapSectionProps) {
   const stage = useStage();
@@ -39,10 +42,15 @@ export default function SnapSection({
     <SectionActiveContext.Provider value={isActive}>
       <Tag
         id={id}
+        data-scrollable={scrollable ? "true" : undefined}
         aria-hidden={isDesktop && !isActive ? true : undefined}
-        className={`flex flex-col justify-start lg:justify-center overflow-x-clip ${
+        className={`flex flex-col ${
+          scrollable ? "justify-start" : "justify-center"
+        } overflow-x-clip ${
           isDesktop
-            ? `absolute inset-0 min-h-[100dvh] w-full overflow-y-auto lg:overflow-hidden ${
+            ? `absolute inset-0 h-[100dvh] w-full ${
+                scrollable ? "overflow-y-auto overflow-x-clip" : "overflow-clip"
+              } ${
                 isVisible
                   ? "visible pointer-events-auto z-10"
                   : "invisible pointer-events-none z-0"

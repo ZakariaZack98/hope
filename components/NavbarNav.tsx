@@ -12,35 +12,36 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { id: "programme", label: "Programme", href: "#programme" },
-  { id: "journey", label: "12-Week Journey", href: "#journey" },
+  { id: "journey", label: "16-Week Journey", href: "#journey" },
   { id: "safeguarding", label: "Safeguarding", href: "#safeguarding" },
   { id: "fees-and-seats", label: "Fees & Seats", href: "#fees-and-seats" },
 ];
 
 export default function NavbarNav() {
-  const [activeId, setActiveId] = useState<string>("");
+  const [activeId, setActiveId] = useState<string>(() => {
+    if (typeof window !== "undefined") {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (hash && NAV_ITEMS.some((item) => item.id === hash)) {
+        return hash;
+      }
+    }
+    return NAV_ITEMS[0].id;
+  });
 
   useEffect(() => {
-    const updateActiveFromHash = () => {
+    const updateActive = () => {
       const hash = window.location.hash.replace(/^#/, "");
-      if (hash) {
+      if (hash && NAV_ITEMS.some((item) => item.id === hash)) {
         setActiveId(hash);
+        return;
       }
-    };
 
-    updateActiveFromHash();
-    window.addEventListener("hashchange", updateActiveFromHash);
-
-    // Also support mobile scroll observer
-    const handleScroll = () => {
-      if (window.innerWidth >= 1024) return;
-      const scrollPosition = window.scrollY + 150;
+      // Check which section is currently in viewport
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
         if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
             setActiveId(item.id);
             return;
           }
@@ -48,12 +49,27 @@ export default function NavbarNav() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    updateActive();
+
+    const handleStageChange = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail && NAV_ITEMS.some((item) => item.id === detail)) {
+        setActiveId(detail);
+      } else {
+        updateActive();
+      }
+    };
+
+    window.addEventListener("hashchange", updateActive);
+    window.addEventListener("popstate", updateActive);
+    window.addEventListener("stagechange", handleStageChange);
+    window.addEventListener("scroll", updateActive, { passive: true });
 
     return () => {
-      window.removeEventListener("hashchange", updateActiveFromHash);
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("hashchange", updateActive);
+      window.removeEventListener("popstate", updateActive);
+      window.removeEventListener("stagechange", handleStageChange);
+      window.removeEventListener("scroll", updateActive);
     };
   }, []);
 
@@ -74,7 +90,7 @@ export default function NavbarNav() {
             {isActive && (
               <motion.div
                 layoutId="navbar-active-indicator"
-                className="absolute bottom-0 left-1/4 w-1/2 h-[2.5px] bg-[#8E1245] rounded-full"
+                className="absolute -bottom-[3px] left-0 w-full h-[2.5px] bg-[#8E1245] rounded-full"
                 transition={{
                   type: "spring" as const,
                   stiffness: 380,

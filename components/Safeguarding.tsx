@@ -121,7 +121,7 @@ const LEFT_PILLARS: PillarData[] = [
     statSub: "REQUIRED",
     title: "Written Consent & Safe Travel",
     description:
-      "Required written consent before enrolment, accompanied by pre-arranged safe travel with verified return times.",
+      "Written parent or guardian consent and the girl's own agreement before enrolment, plus pre-arranged safe travel.",
     pillText: "Mandatory Sign-off",
     pillEmoji: "🔒",
     imageSrc: "/safeguarding_section/Written_consent_738x599.avif",
@@ -135,10 +135,10 @@ const LEFT_PILLARS: PillarData[] = [
     ribbonLabel: "03 / SUPERVISION",
     statValue: "1:5",
     statSub: "RATIO",
-    title: "All-Female Staff & 1:5 Ratio",
+    title: "Trained Doctors & 1:5 Ratio",
     description:
-      "All sessions led by qualified female doctors, maintaining a strict 1:5 supervisor ratio with at least two adults present.",
-    pillText: "All-Female Instructors",
+      "Supervised in groups of 5 by trained doctors, with a named female focal person for concerns. Helplines: 999, 109, 1098.",
+    pillText: "Female Focal Person",
     pillEmoji: "👩🏻‍⚕️",
     imageSrc: "/safeguarding_section/Female_staffs_678x548.avif",
     imageAlt: "Qualified female doctors supervising students",
@@ -156,7 +156,7 @@ const RIGHT_PILLARS: PillarData[] = [
     statSub: "RECORDED",
     title: "Unrecorded, Private Classes",
     description:
-      "Private classes sent only to registered parents, strictly unrecorded with moderated chat and optional camera.",
+      "Online classes are never recorded without consent, with zero private one-to-one online contact between adults and participants.",
     pillText: "Gated & Monitored",
     pillEmoji: "🛡️",
     imageSrc: "/safeguarding_section/Unrecorded_738x605.avif",
