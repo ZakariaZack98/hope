@@ -227,7 +227,7 @@ export default function Hero() {
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
                       <Button
-                        href="#programme"
+                        href="/about"
                         variant="outline-burgundy"
                         shape="rounded"
                         size="sm"
