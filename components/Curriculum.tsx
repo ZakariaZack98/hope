@@ -310,7 +310,7 @@ export default function Curriculum() {
             {/* Left / Center CTA */}
             <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
               <Button
-                href="#curriculum-details"
+                href="/curriculum"
                 variant="primary"
                 size="md"
                 shape="pill"
