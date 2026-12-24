@@ -329,7 +329,7 @@ export default function Curriculum() {
             <div className="hidden lg:flex flex-col sm:flex-row items-center gap-4 xl:gap-6">
               <div className="text-center sm:text-right">
                 <a
-                  href="https://asianfertilityfoundation.org/wp-content/uploads/2026/12/HOPE_AFF_12_Week_Curriculum.pdf"
+                  href="https://asianfertilityfoundation.org/wp-content/uploads/2026/12/HOPE-by-AFF-—-Full-Curriculum-Overview.pdf"
                   download="HOPE_AFF_12_Week_Curriculum.pdf"
                   target="_blank"
                   rel="noopener noreferrer"

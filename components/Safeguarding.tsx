@@ -535,7 +535,7 @@ export default function Safeguarding() {
           className="safeguarding-cta relative z-20 mt-4 md:mt-7 lg:mt-10 flex justify-center"
         >
           <a
-            href="#safeguarding-policy"
+            href="/policy"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-[#9E2452] hover:bg-[#821B42] text-white px-5 py-2.5 md:px-7 md:py-2.5 lg:px-6 lg:py-3 xl:px-8 xl:py-3.5 text-[13.5px] sm:text-base md:text-[15px] lg:text-base xl:text-lg font-semibold shadow-[0_10px_28px_rgba(147,18,72,0.28)] transition-colors duration-200"
           >
             <span>Read our policy in details</span>
