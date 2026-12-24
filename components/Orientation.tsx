@@ -91,14 +91,14 @@ export default function Orientation() {
     <SnapSection
       id="orientation"
       scrollable
-      className="bg-transparent"
+      className="bg-transparent scroll-padding-top lg:scroll-padding-top-24"
     >
-      <div className="orientation-section min-h-[100svh] lg:min-h-[100dvh] flex flex-col justify-center pt-[60px] pb-3 sm:py-16 md:pt-[70px] md:pb-4 lg:pt-[72px] lg:pb-8 xl:pt-20 xl:pb-10">
+      <div className="orientation-section min-h-[100svh] lg:min-h-[100dvh] flex flex-col justify-center pt-[80px] pb-3 sm:py-16 md:pt-[90px] md:pb-4 lg:pt-[96px] lg:pb-8 xl:pt-[100px] xl:pb-10">
         <div className="relative max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 w-full">
         {/* Centered Header */}
         <div className="orientation-header text-center max-w-4xl mx-auto mb-2.5 sm:mb-6 md:mb-5 lg:mb-6 xl:mb-8">
           <StaggerItem order={0} exitOrder={4} preset="fadeDown">
-            <div className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-[#FCEAF0] border border-[#ECCBD8] text-[#5C1F38] font-semibold text-[9.5px] sm:text-[11px] xl:text-xs tracking-[0.06em] uppercase mb-1.5 sm:mb-3 md:mb-2 lg:mb-3 shadow-[0_2px_8px_rgba(147,18,72,0.06)]">
+            <div className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-[#FCEAF0] border border-[#ECCBD8] text-[#5C1F38] font-semibold text-[9.5px] sm:text-[11px] xl:text-xs tracking-[0.06em] uppercase mb-1.5 sm:mb-3 md:mb-2 lg:mb-3 shadow-[0_2px_8px_rgba(147,18,72,0.06)] mt-[50px]">
               <SparkleIcon />
               <span>MOTHERS&apos; ORIENTATION</span>
               <SparkleIcon />

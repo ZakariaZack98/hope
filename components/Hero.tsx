@@ -19,7 +19,7 @@
 // Responsive: lg:pt-[72px] lg:pb-8 on desktop, pt-24 pb-16 on mobile
 // ============================================================================
 import Image from "next/image";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { motion, MotionConfig } from "motion/react";
 import SnapSection from "./SnapSection";
 import StaggerItem from "./StaggerItem";
@@ -98,18 +98,12 @@ const floatPillRight = {
 
 export default function Hero() {
   const stage = useStage();
-  const isDesktop = stage?.isDesktop ?? false;
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <SnapSection
         id="hero"
-        className="bg-transparent pt-20 pb-12 sm:pt-24 sm:pb-16 md:min-h-[100svh] md:pt-[76px] md:pb-6 lg:min-h-0 lg:pt-[72px] lg:pb-8 xl:pt-20 xl:pb-10 overflow-x-clip"
+        className="bg-transparent pt-16 pb-8 sm:pt-20 sm:pb-12 md:min-h-[90svh] md:pt-[72px] md:pb-6 lg:min-h-0 lg:pt-[64px] lg:pb-6 xl:pt-16 xl:pb-8 overflow-x-clip"
       >
         <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8 md:gap-9 lg:gap-4 xl:gap-6">
@@ -211,22 +205,14 @@ export default function Hero() {
                 </div>
               </StaggerItem>
 
-              {/* Right Overlapping Info Card — tucked beneath photo's right edge */}
+              {/* Right Overlapping Info Card — frosted glass classes live directly on StaggerItem so opacity never isolates backdrop-blur */}
               <StaggerItem
                 order={3}
                 exitOrder={0}
                 preset="fadeUp"
-                className="relative z-20 lg:z-10 w-[95%] max-w-[399px] sm:max-w-[437px] md:max-w-none md:w-[536px] lg:w-[300px] xl:w-[375px] 2xl:w-[420px] -mt-8 lg:mt-[76px] xl:mt-[96px] 2xl:mt-[106px] lg:-ml-10 xl:-ml-12 shrink-0"
+                className="relative z-20 lg:z-10 w-[95%] max-w-[399px] sm:max-w-[437px] md:max-w-none md:w-[536px] lg:w-[300px] xl:w-[375px] 2xl:w-[420px] -mt-8 lg:mt-[76px] xl:mt-[96px] 2xl:mt-[106px] lg:-ml-10 xl:-ml-12 shrink-0 rounded-[22px] bg-white/30 backdrop-blur-md backdrop-saturate-150 border border-white/60 shadow-[0_18px_46px_-12px_rgba(147,18,72,0.12)]"
               >
-                <div
-                  className={`bg-white/92 backdrop-blur-md rounded-[22px] border border-[#EED8E2] shadow-[0_18px_46px_-12px_rgba(147,18,72,0.10)] p-5 sm:p-6 md:p-6 lg:pl-14 lg:pr-5 lg:py-5 xl:pl-16 xl:pr-6 xl:py-6 ${
-                    !isDesktop
-                      ? `transition-all duration-700 ease-out ${
-                          mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-                        }`
-                      : ""
-                  }`}
-                >
+                <div className="p-5 sm:p-6 md:p-6 lg:pl-14 lg:pr-5 lg:py-5 xl:pl-16 xl:pr-6 xl:py-6">
                   <p className="text-[13.5px] xl:text-[14.5px] leading-[1.6] text-[#2D2228]">
                     Empowering girls and building healthier communities in Dhaka.
                     HOPE is a 16-week programme for girls in Class 8–9

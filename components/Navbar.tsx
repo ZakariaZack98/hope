@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Button from "./ui/Button";
 import NavbarNav from "./NavbarNav";
+import NavbarShell from "./NavbarShell";
 
 export default function Navbar() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white/85 backdrop-blur-md border-b border-slate-100/50 shadow-xs">
+    <NavbarShell>
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
@@ -28,7 +29,7 @@ export default function Navbar() {
               />
             </svg>
           </div>
-          <span className="text-xl font-bold tracking-tight text-slate-900">
+          <span className="navbar-brand-text text-xl font-bold tracking-tight text-slate-900 transition-colors duration-300">
             HOPE
           </span>
         </Link>
@@ -43,6 +44,6 @@ export default function Navbar() {
           </Button>
         </div>
       </div>
-    </header>
+    </NavbarShell>
   );
 }

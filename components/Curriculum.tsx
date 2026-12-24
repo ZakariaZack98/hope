@@ -104,7 +104,7 @@ export default function Curriculum() {
     <MotionConfig reducedMotion="user">
     <SnapSection
       id="journey"
-      className="curriculum-section bg-transparent min-h-[100svh] pt-[64px] pb-3 sm:py-16 md:pt-[72px] md:pb-5 lg:min-h-0 lg:pt-[72px] lg:pb-6 xl:pt-20 xl:pb-8"
+      className="curriculum-section bg-transparent min-h-[100svh] h-screen pt-[64px] pb-3 sm:py-16 md:pt-[72px] md:pb-5 lg:min-h-0 lg:pt-[72px] lg:pb-6 xl:pt-20 xl:pb-8"
     >
       <div className="relative max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 w-full">
         {/* Section Header */}
@@ -132,7 +132,7 @@ export default function Curriculum() {
         </div>
 
         {/* 3 Curriculum Cards with Connecting Arrows */}
-        <div className="curriculum-grid grid grid-cols-1 lg:grid-cols-3 gap-3 md:gap-5 lg:gap-4 xl:gap-6 items-stretch justify-items-center relative mb-3.5 md:mb-5 lg:mb-5 xl:mb-8 pl-[28px] md:max-w-[660px] md:mx-auto md:pl-[48px] lg:max-w-none lg:mx-0 lg:pl-0">
+        <div className="curriculum-grid grid grid-cols-1 lg:grid-cols-3 gap-3 md:gap-5 lg:gap-4 xl:gap-6 items-center justify-items-center relative mb-3.5 md:mb-5 lg:mb-5 xl:mb-8 pl-[28px] md:max-w-[660px] md:mx-auto md:pl-[48px] lg:max-w-none lg:mx-0 lg:pl-0">
           {/* Mobile & Tablet Vertical Connector Rail: continuous colored lines, dots, right arrows & downward chevrons (< lg) */}
           <div
             className="pointer-events-none flex lg:hidden absolute left-0 top-0 bottom-0 w-[28px] md:w-[48px] flex-col z-10"

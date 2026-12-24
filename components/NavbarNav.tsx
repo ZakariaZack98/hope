@@ -74,13 +74,14 @@ export default function NavbarNav() {
   }, []);
 
   return (
-    <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-600">
+    <nav className="navbar-nav-links hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-600 transition-colors duration-300">
       {NAV_ITEMS.map((item) => {
         const isActive = activeId === item.id;
         return (
           <Link
             key={item.id}
             href={item.href}
+            data-active={isActive ? "true" : undefined}
             onClick={() => setActiveId(item.id)}
             className={`relative py-1 transition-colors ${
               isActive ? "text-slate-900 font-semibold" : "hover:text-slate-900"
@@ -90,7 +91,7 @@ export default function NavbarNav() {
             {isActive && (
               <motion.div
                 layoutId="navbar-active-indicator"
-                className="absolute -bottom-[3px] left-0 w-full h-[2.5px] bg-[#8E1245] rounded-full"
+                className="navbar-nav-indicator absolute -bottom-[3px] left-0 w-full h-[2.5px] bg-[#8E1245] rounded-full transition-colors duration-300"
                 transition={{
                   type: "spring" as const,
                   stiffness: 380,

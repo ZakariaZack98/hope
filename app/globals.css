@@ -2,6 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Crisp high-contrast text when navbar shifts to dark plum over the Footer */
+header[data-theme="dark"] .navbar-brand-text {
+  color: #fff5f8;
+}
+header[data-theme="dark"] .navbar-nav-links {
+  color: #e8d2dc;
+}
+header[data-theme="dark"] .navbar-nav-links a[data-active="true"],
+header[data-theme="dark"] .navbar-nav-links a:hover {
+  color: #ffffff;
+}
+header[data-theme="dark"] .navbar-nav-indicator {
+  background-color: #e5a0bd;
+}
+
 /* Base document & smooth scroll (respects reduced motion) */
 @layer base {
   html {

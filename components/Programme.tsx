@@ -170,15 +170,16 @@ export default function Programme() {
       <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Section Header */}
         <div className="programme-header text-center max-w-3xl mx-auto mb-4 sm:mb-8 md:mb-8 lg:mb-6 xl:mb-8">
-          <StaggerItem order={0} exitOrder={4} preset="fadeDown">
-            <div className="programme-badge inline-flex items-center gap-1.5 px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#FDF2F6] border border-[#ECCBD8] text-[#4E1B30] font-semibold text-[10px] sm:text-[11px] xl:text-xs tracking-[0.06em] uppercase mb-2 sm:mb-3 shadow-[0_2px_8px_rgba(147,18,72,0.06)]">
-              <SparkleIcon />
-              <span>THE 16-WEEK EXPERIENCE</span>
-            </div>
-          </StaggerItem>
+<StaggerItem order={0} exitOrder={4} preset="fadeDown">
+              <div className="programme-badge hidden sm:inline-flex items-center gap-1.5 px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#FDF2F6] border border-[#ECCBD8] text-[#4E1B30] font-semibold text-[10px] sm:text-[11px] xl:text-xs tracking-[0.06em] uppercase mb-2 sm:mb-3 shadow-[0_2px_8px_rgba(147,18,72,0.06)]">
+                <SparkleIcon />
+                <span>THE 16-WEEK EXPERIENCE</span>
+                <SparkleIcon />
+              </div>
+            </StaggerItem>
 
           <StaggerItem order={1} exitOrder={3} preset="fadeUp">
-            <h2 className="programme-title font-serif font-bold text-[28px] sm:text-[42px] md:text-[40px] lg:text-[40px] xl:text-[50px] 2xl:text-[54px] text-[#7A103D] tracking-[-0.02em] leading-[1.08] mb-1.5 sm:mb-2.5 lg:mb-3">
+            <h2 className="programme-title font-serif font-bold text-[24px] sm:text-[42px] md:text-[40px] lg:text-[40px] xl:text-[50px] 2xl:text-[54px] text-[#7A103D] tracking-[-0.02em] leading-[1.08] mb-1.5 sm:mb-2.5 lg:mb-3">
               Three parts of <br className="sm:hidden" />
               the HOPE journey.
             </h2>

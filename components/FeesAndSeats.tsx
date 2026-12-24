@@ -36,7 +36,7 @@ export default function FeesAndSeats() {
           </StaggerItem>
 
           <StaggerItem order={1} preset="fadeUp">
-            <h2 className="font-serif font-bold text-[30px] sm:text-[36px] md:text-[36px] lg:text-[42px] text-[#2B1B24] tracking-[-0.02em] leading-[1.1] lg:leading-[1.12] mb-1 sm:mb-2.5 md:mb-1.5 lg:mb-2.5">
+            <h2 className="font-serif font-bold text-[26px] sm:text-[36px] md:text-[36px] lg:text-[42px] text-[#2B1B24] tracking-[-0.02em] leading-[1.1] lg:leading-[1.12] mb-1 sm:mb-2.5 md:mb-1.5 lg:mb-2.5">
               Accessible fees &amp; <br className="sm:hidden" />
               continuing benefits.
             </h2>
