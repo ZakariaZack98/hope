@@ -116,7 +116,7 @@ export default function Hero() {
               </StaggerItem>
 
               <StaggerItem order={1} exitOrder={2} preset="fadeUp">
-                <h1 className="mt-5 sm:mt-6 md:mt-6 lg:mt-5 xl:mt-6 font-serif font-bold tracking-[-0.02em] leading-[1.06] lg:leading-[1.03] text-[36px] sm:text-[44px] md:text-[52px] lg:text-[46px] xl:text-[56px] 2xl:text-[62px]">
+                <h1 className="mt-5 sm:mt-6 md:mt-6 lg:mt-5 xl:mt-6 font-serif font-bold tracking-[-0.02em] leading-[1.06] lg:leading-[1.03] text-[36px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.875rem,4.05vw,3.875rem)]">
                   <span className="block">
                     <span className="text-[#1F1A24] lg:block">Learn </span>
                     <span className="text-[#931248] lg:block">Health.</span>
@@ -143,7 +143,7 @@ export default function Hero() {
                 order={2}
                 exitOrder={1}
                 preset="fadeScale"
-                className="relative z-20 md:z-10 lg:z-20 w-full max-w-[420px] sm:max-w-[460px] md:max-w-none md:w-[496px] lg:w-[400px] xl:w-[500px] 2xl:w-[580px] shrink-0"
+                className="relative z-20 md:z-10 lg:z-20 w-full max-w-[420px] sm:max-w-[460px] md:max-w-none md:w-[496px] lg:w-[clamp(400px,39vw,580px)] shrink-0"
               >
                 {/* Tilted Capsule / Stadium Blob — anchored behind photo */}
                 <div
@@ -210,7 +210,7 @@ export default function Hero() {
                 order={3}
                 exitOrder={0}
                 preset="fadeUp"
-                className="relative z-20 lg:z-10 w-[95%] max-w-[399px] sm:max-w-[437px] md:max-w-none md:w-[536px] lg:w-[300px] xl:w-[375px] 2xl:w-[420px] -mt-8 lg:mt-[76px] xl:mt-[96px] 2xl:mt-[106px] lg:-ml-10 xl:-ml-12 shrink-0 rounded-[22px] bg-white/30 backdrop-blur-md backdrop-saturate-150 border border-white/60 shadow-[0_18px_46px_-12px_rgba(147,18,72,0.12)]"
+                className="relative z-20 lg:z-10 w-[95%] max-w-[399px] sm:max-w-[437px] md:max-w-none md:w-[536px] lg:w-[clamp(300px,28.5vw,420px)] -mt-8 lg:mt-[clamp(76px,7vw,106px)] lg:-ml-10 xl:-ml-12 shrink-0 rounded-[22px] bg-white/30 backdrop-blur-md backdrop-saturate-150 border border-white/60 shadow-[0_18px_46px_-12px_rgba(147,18,72,0.12)]"
               >
                 <div className="p-5 sm:p-6 md:p-6 lg:pl-14 lg:pr-5 lg:py-5 xl:pl-16 xl:pr-6 xl:py-6">
                   <p className="text-[13.5px] xl:text-[14.5px] leading-[1.6] text-[#2D2228]">
