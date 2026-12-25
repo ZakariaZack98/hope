@@ -39,7 +39,7 @@ export default function Navbar() {
 
         {/* Enroll CTA */}
         <div className="flex items-center gap-4">
-          <Button href="#enroll" variant="primary" shape="pill" size="md">
+          <Button href="/enroll" variant="primary" shape="pill" size="md">
             Enroll Now
           </Button>
         </div>
