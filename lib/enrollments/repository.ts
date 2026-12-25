@@ -9,9 +9,9 @@ export interface EnrollmentRepository {
   findById(id: string): Promise<EnrollmentDocument | null>
   update(
     id: string,
-    updater: (current: EnrollmentDocument) => EnrollmentDocument
-  ): Promise<EnrollmentDocument | null>
-  getAll(): Array<EnrollmentDocument>
+    updater: (current: EnrollmentDocument) => EnrollmentDocument | { ok: false; code: "ALREADY_CONSENTED" }
+  ): Promise<EnrollmentDocument | { ok: false; code: "ALREADY_CONSENTED" } | null>
+  getAll(): Promise<Array<EnrollmentDocument>>
 }
 
 /**

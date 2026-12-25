@@ -43,6 +43,7 @@ export async function createEnrollment(
       campVolunteeringRequired: true,
     },
     status: "PENDING_GUARDIAN_CONSENT",
+    applyForSponsoredSeat: input.applyForSponsoredSeat ?? false,
     student: {
       fullName: input.student.fullName,
       dateOfBirth: input.student.dateOfBirth,
@@ -76,13 +77,7 @@ export async function createEnrollment(
       whatsappOtp: {
         method: "whatsapp_otp",
         phoneE164: input.studentAgreement.whatsappOtp.phoneE164,
-        verified: input.studentAgreement.whatsappOtp.verified ?? false,
-        ...(input.studentAgreement.whatsappOtp.verifiedAt && {
-          verifiedAt: input.studentAgreement.whatsappOtp.verifiedAt,
-        }),
-        ...(input.studentAgreement.whatsappOtp.verificationId && {
-          verificationId: input.studentAgreement.whatsappOtp.verificationId,
-        }),
+        verified: false,
       },
       agreementDate: input.studentAgreement.agreementDate,
     },
@@ -153,6 +148,7 @@ export async function createEnrollment(
     _id: savedDoc._id,
     programme: savedDoc.programme,
     status: savedDoc.status,
+    applyForSponsoredSeat: savedDoc.applyForSponsoredSeat,
     student: {
       fullName: savedDoc.student.fullName,
       schoolName: savedDoc.student.schoolName,
@@ -168,7 +164,13 @@ export async function createEnrollment(
     consultationSupport: {
       accompanyingPreference: savedDoc.consultationSupport.accompanyingPreference,
     },
-    studentAgreement: savedDoc.studentAgreement,
+    studentAgreement: {
+      ...savedDoc.studentAgreement,
+      whatsappOtp: {
+        ...savedDoc.studentAgreement.whatsappOtp,
+        phoneE164: "***",
+      },
+    },
     guardianConsent: {
       completed: savedDoc.guardianConsent.completed,
       consents: savedDoc.guardianConsent.consents,
@@ -182,7 +184,7 @@ export async function createEnrollment(
     auditTrail: savedDoc.auditTrail,
     createdAt: savedDoc.createdAt,
     updatedAt: savedDoc.updatedAt,
-    ...(process.env.NODE_ENV !== "production" && {
+    ...(process.env.EXPOSE_MOCK_CONSENT_LINK === "true" && {
       guardianConsentPagePath: `/enroll/consent/${_id}?token=${rawToken}`,
     }),
   }
@@ -196,7 +198,10 @@ export async function createEnrollment(
 export async function getConsentStatus(
   id: string,
   rawToken?: string
-): Promise<{ ok: true; data: PublicConsentStatusDto } | { ok: false; code: "NOT_FOUND" }> {
+): Promise<
+  | { ok: true; data: PublicConsentStatusDto }
+  | { ok: false; code: "NOT_FOUND" | "INVALID_TOKEN" }
+> {
   const repo = getEnrollmentRepository()
   const doc = await repo.findById(id)
   if (!doc) {
@@ -205,7 +210,11 @@ export async function getConsentStatus(
 
   const tokenValid = rawToken
     ? verifyConsentToken(rawToken, doc.whatsappConsentWorkflow.consentTokenHash)
-    : null
+    : false
+
+  if (!rawToken || !tokenValid) {
+    return { ok: false, code: "INVALID_TOKEN" }
+  }
 
   return {
     ok: true,
@@ -243,7 +252,10 @@ export async function submitGuardianConsent(
   }
 
   const consentTimestamp = new Date().toISOString()
-  const updatedDoc = await repo.update(id, (current) => {
+  const updateResult = await repo.update(id, (current) => {
+    if (current.status !== "PENDING_GUARDIAN_CONSENT" || current.guardianConsent.completed) {
+      return { ok: false, code: "ALREADY_CONSENTED" }
+    }
     current.status = "CONSENTED"
     current.guardianConsent = {
       completed: true,
@@ -261,9 +273,15 @@ export async function submitGuardianConsent(
     return current
   })
 
-  if (!updatedDoc) {
+  if (!updateResult) {
     return { ok: false, code: "NOT_FOUND" }
   }
+
+  if (typeof updateResult === "object" && "ok" in updateResult && updateResult.ok === false) {
+    return updateResult
+  }
+
+  const updatedDoc = updateResult as EnrollmentDocument
 
   return {
     ok: true,

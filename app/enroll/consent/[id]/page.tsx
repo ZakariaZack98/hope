@@ -42,13 +42,30 @@ export default async function ConsentPage({ params, searchParams }: ConsentPageP
 
   const result = await getConsentStatus(id, token);
   if (!result.ok) {
+    if (result.code === "NOT_FOUND") {
+      return (
+        <main className="min-h-screen bg-[#FFF9FB] pt-28 pb-20 px-4 sm:px-6 flex items-center justify-center">
+          <div className="bg-white border border-[#E6D6DD] rounded-2xl p-8 sm:p-10 shadow-[0_10px_30px_rgba(42,27,36,0.06)] text-center max-w-lg w-full space-y-4">
+            <Pill variant="meta" size="md">Not Found</Pill>
+            <h1 className="text-2xl font-serif text-[#2B1B24]">Enrolment Not Found</h1>
+            <p className="text-slate-600 text-sm">
+              We could not find an active enrolment record matching this ID.
+            </p>
+            <div className="pt-4">
+              <Button href="/" variant="primary" size="md">Return Home</Button>
+            </div>
+          </div>
+        </main>
+      );
+    }
+
     return (
       <main className="min-h-screen bg-[#FFF9FB] pt-28 pb-20 px-4 sm:px-6 flex items-center justify-center">
         <div className="bg-white border border-[#E6D6DD] rounded-2xl p-8 sm:p-10 shadow-[0_10px_30px_rgba(42,27,36,0.06)] text-center max-w-lg w-full space-y-4">
-          <Pill variant="meta" size="md">Not Found</Pill>
-          <h1 className="text-2xl font-serif text-[#2B1B24]">Enrolment Not Found</h1>
+          <Pill variant="meta" size="md">Unauthorized / Invalid Link</Pill>
+          <h1 className="text-2xl font-serif text-[#2B1B24]">Invalid Consent Token</h1>
           <p className="text-slate-600 text-sm">
-            We could not find an active enrolment record matching this ID.
+            The consent link is missing a valid security token or the token is incorrect. Please use the exact link sent via WhatsApp.
           </p>
           <div className="pt-4">
             <Button href="/" variant="primary" size="md">Return Home</Button>
@@ -89,25 +106,7 @@ export default async function ConsentPage({ params, searchParams }: ConsentPageP
     );
   }
 
-  // 2. Missing token or invalid token state
-  if (!token || data.tokenValid === false) {
-    return (
-      <main className="min-h-screen bg-[#FFF9FB] pt-28 pb-20 px-4 sm:px-6 flex items-center justify-center">
-        <div className="bg-white border border-[#E6D6DD] rounded-2xl p-8 sm:p-10 shadow-[0_10px_30px_rgba(42,27,36,0.06)] text-center max-w-lg w-full space-y-4">
-          <Pill variant="meta" size="md">Unauthorized / Invalid Link</Pill>
-          <h1 className="text-2xl font-serif text-[#2B1B24]">Invalid Consent Token</h1>
-          <p className="text-slate-600 text-sm">
-            The consent link is missing a valid security token or the token is incorrect. Please use the exact link sent via WhatsApp.
-          </p>
-          <div className="pt-4">
-            <Button href="/" variant="primary" size="md">Return Home</Button>
-          </div>
-        </div>
-      </main>
-    );
-  }
-
-  // 3. Expired link state
+  // 2. Expired link state
   const isExpired = Date.now() > Date.parse(data.linkExpiresAt);
   if (isExpired) {
     return (
@@ -142,7 +141,7 @@ export default async function ConsentPage({ params, searchParams }: ConsentPageP
           </p>
         </header>
 
-        <GuardianConsentForm enrollmentId={id} token={token} />
+        <GuardianConsentForm enrollmentId={id} token={token!} />
       </div>
     </main>
   );

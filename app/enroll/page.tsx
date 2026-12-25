@@ -5,7 +5,13 @@ import EnrollmentForm from "@/components/enroll/EnrollmentForm";
 /**
  * Student Enrolment page for HOPE by AFF (Server Component).
  */
-export default function EnrollPage() {
+export default async function EnrollPage(props: {
+  searchParams: Promise<{ sponsored?: string }>;
+}) {
+  const searchParams = await props.searchParams;
+  const defaultApplyForSponsoredSeat =
+    searchParams.sponsored === "true" || searchParams.sponsored === "1";
+
   return (
     <main className="min-h-screen bg-[#FFF9FB] pt-28 pb-20 px-4 sm:px-6">
       <div className="max-w-3xl mx-auto space-y-8">
@@ -21,7 +27,7 @@ export default function EnrollPage() {
           </p>
         </header>
 
-        <EnrollmentForm />
+        <EnrollmentForm defaultApplyForSponsoredSeat={defaultApplyForSponsoredSeat} />
       </div>
     </main>
   );

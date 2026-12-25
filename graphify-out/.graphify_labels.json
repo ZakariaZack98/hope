@@ -2,8 +2,6 @@
   "0": "Dependencies & Loading Screen",
   "1": "App Layout, Navbar & API",
   "4": "TypeScript Configuration",
-  "6": "Curriculum Section",
-  "10": "Next.js Type Declarations",
   "11": "Tailwind Configuration",
   "12": "PostCSS Configuration"
 }

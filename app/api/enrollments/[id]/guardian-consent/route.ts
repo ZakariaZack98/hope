@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { objectIdSchema, guardianConsentSubmissionSchema, flattenZodFieldErrors } from "@/lib/enrollments/schemas"
 import { submitGuardianConsent } from "@/lib/enrollments/service"
+import { rateLimit } from "@/lib/enrollments/ratelimit"
 
 interface RouteContext {
   params: Promise<{
@@ -9,6 +10,9 @@ interface RouteContext {
 }
 
 export async function POST(request: NextRequest, context: RouteContext) {
+  const rateLimitRes = rateLimit(request, "POST /api/enrollments/[id]/guardian-consent", 20, 60 * 1000)
+  if (rateLimitRes) return rateLimitRes
+
   const { id } = await context.params
 
   const idParsed = objectIdSchema.safeParse(id)

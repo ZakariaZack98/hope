@@ -33,12 +33,17 @@ export class InMemoryEnrollmentRepository implements EnrollmentRepository {
 
   async update(
     id: string,
-    updater: (current: EnrollmentDocument) => EnrollmentDocument
-  ): Promise<EnrollmentDocument | null> {
+    updater: (current: EnrollmentDocument) => EnrollmentDocument | { ok: false; code: "ALREADY_CONSENTED" }
+  ): Promise<EnrollmentDocument | { ok: false; code: "ALREADY_CONSENTED" } | null> {
     const current = this.store.get(id)
     if (!current) return null
 
-    const updated = updater(structuredClone(current))
+    const result = updater(structuredClone(current))
+    if (result && typeof result === "object" && "ok" in result && result.ok === false) {
+      return result
+    }
+
+    const updated = result as EnrollmentDocument
     updated.updatedAt = new Date().toISOString()
 
     const clonedUpdated = structuredClone(updated)
@@ -46,8 +51,8 @@ export class InMemoryEnrollmentRepository implements EnrollmentRepository {
     return structuredClone(clonedUpdated)
   }
 
-  getAll(): Array<EnrollmentDocument> {
-    return Array.from(this.store.values())
+  async getAll(): Promise<Array<EnrollmentDocument>> {
+    return Array.from(this.store.values()).map((doc) => structuredClone(doc))
   }
 }
 

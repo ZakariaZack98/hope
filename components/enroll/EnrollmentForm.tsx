@@ -27,11 +27,18 @@ import { FormSection, FormField, getInputClassName, DatePickerInput } from "./St
 import EnrollmentConfirmation from "./EnrollmentConfirmation";
 import Button from "@/components/ui/Button";
 
+export interface EnrollmentFormProps {
+  defaultApplyForSponsoredSeat?: boolean;
+}
+
 /**
  * Multi-step student enrollment form for HOPE by AFF (Parts 1-5).
  */
-export default function EnrollmentForm() {
+export default function EnrollmentForm({
+  defaultApplyForSponsoredSeat = false,
+}: EnrollmentFormProps) {
   const [formData, setFormData] = useState<CreateEnrollmentInput>({
+    applyForSponsoredSeat: defaultApplyForSponsoredSeat,
     student: {
       fullName: "",
       dateOfBirth: "",
@@ -61,7 +68,6 @@ export default function EnrollmentForm() {
       whatsappOtp: {
         method: "whatsapp_otp",
         phoneE164: "",
-        verified: false,
       },
       agreementDate: formatTodayDDMMYYYY(),
     },
@@ -600,6 +606,31 @@ export default function EnrollmentForm() {
           <strong>Notice:</strong> After completing registration, a consent link will be sent to the parent/guardian WhatsApp number for Part 6 consent.
         </div>
       </FormSection>
+
+      {/* Sponsored Seat Request */}
+      <div className="bg-white border border-[#E6D6DD] rounded-2xl p-5 sm:p-6 shadow-[0_4px_20px_rgba(42,27,36,0.03)]">
+        <label className="flex items-start gap-3 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={formData.applyForSponsoredSeat}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                applyForSponsoredSeat: e.target.checked,
+              })
+            }
+            className="mt-0.5 w-4 h-4 accent-[#8E1245] rounded cursor-pointer shrink-0"
+          />
+          <span className="space-y-0.5">
+            <span className="block text-sm font-semibold text-[#2B1B24]">
+              Apply for sponsored seat
+            </span>
+            <span className="block text-xs text-slate-500">
+              Request a 100% fee-covered sponsored seat for this batch. Leave unchecked for standard enrolment.
+            </span>
+          </span>
+        </label>
+      </div>
 
       <div className="pt-4">
         <Button

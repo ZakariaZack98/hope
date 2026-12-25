@@ -5,7 +5,7 @@ import type { EnrollmentDocument } from "@/lib/enrollments/types"
 export async function GET() {
   try {
     const repo = getEnrollmentRepository()
-    const all = repo.getAll()
+    const all = await repo.getAll()
 
     return NextResponse.json({
       count: all.length,

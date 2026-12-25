@@ -130,6 +130,7 @@ export interface EnrollmentDocument {
     campVolunteeringRequired: true
   }
   status: EnrollmentStatus
+  applyForSponsoredSeat: boolean
   student: StudentSubdocument
   guardian: GuardianSubdocument
   emergencyContact: EmergencyContactSubdocument
@@ -154,6 +155,7 @@ export interface CreateEnrollmentResponse {
   _id: string
   programme: EnrollmentDocument["programme"]
   status: EnrollmentStatus
+  applyForSponsoredSeat: boolean
   student: Omit<StudentSubdocument, "dateOfBirth" | "age">
   guardian: Omit<GuardianSubdocument, "contactNumber" | "contactNumberNormalized" | "email" | "residentialAddressArea">
   emergencyContact: Omit<EmergencyContactSubdocument, "name" | "contactNumber">
@@ -167,16 +169,6 @@ export interface CreateEnrollmentResponse {
   guardianConsentPagePath?: string
 }
 
-/**
- * Response DTO for public consent status.
- * Excludes restricted fields from public response.
- */
-export interface PublicConsentStatusDto {
-  status: EnrollmentStatus
-  consentTokenHash: string // Note: Included for consent verification purposes only
-  linkExpiresAt: string
-  deliveryStatus: WhatsappDeliveryStatus
-}
 
 /**
  * Response DTO for guardian consent.

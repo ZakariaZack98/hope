@@ -109,6 +109,7 @@ const dateSchema = z
  */
 export const createEnrollmentSchema = z
   .object({
+    applyForSponsoredSeat: z.boolean().default(false),
     student: z.object({
       fullName: z
         .string()
@@ -189,9 +190,6 @@ export const createEnrollmentSchema = z
       whatsappOtp: z.object({
         method: z.literal("whatsapp_otp"),
         phoneE164: phoneSchema,
-        verified: z.boolean().default(false),
-        verifiedAt: z.string().datetime().optional(),
-        verificationId: z.string().max(120).optional(),
       }),
       agreementDate: dateSchema,
     }),
@@ -233,6 +231,21 @@ export const createEnrollmentSchema = z
   })
 
 /**
+ * Date string schema for guardian consent accepting a valid date that is neither in the future
+ * nor older than the 7-day link window.
+ */
+const consentDateSchema = z
+  .string()
+  .refine((val) => {
+    const parsed = parseDateInput(val)
+    if (!parsed) return false
+    const now = Date.now()
+    const consentTime = parsed.date.getTime()
+    const maxAgeMs = 7 * 24 * 60 * 60 * 1000
+    return consentTime <= now + 86400000 && consentTime >= now - (maxAgeMs + 86400000)
+  }, "Consent date cannot be in the future or older than the 7-day link window")
+
+/**
  * Schema for submitting guardian consent via secure token link.
  */
 export const guardianConsentSubmissionSchema = z.object({
@@ -258,7 +271,7 @@ export const guardianConsentSubmissionSchema = z.object({
     .string()
     .min(2, "Guardian name must be at least 2 characters")
     .max(120, "Guardian name cannot exceed 120 characters"),
-  consentDate: dateSchema,
+  consentDate: consentDateSchema,
 })
 
 /**

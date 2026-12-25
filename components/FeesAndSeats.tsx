@@ -62,7 +62,7 @@ export default function FeesAndSeats() {
                 imageSrc="/pricing_section/pricing1.avif"
                 imageAlt="Standard enrolment programme illustration"
                 ctaText="Enrol Your Daughter →"
-                ctaHref="#enrol"
+                ctaHref="/enroll"
                 ctaVariant="primary"
               />
             </div>
@@ -79,7 +79,7 @@ export default function FeesAndSeats() {
                 imageSrc="/pricing_section/pricing2.avif"
                 imageAlt="Sponsored seats ambassador network illustration"
                 ctaText="Apply for Sponsored Seat →"
-                ctaHref="#sponsored-seat"
+                ctaHref="/enroll?sponsored=true"
                 ctaVariant="outline-burgundy"
               />
             </div>

@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server"
 import { createEnrollmentSchema, flattenZodFieldErrors } from "@/lib/enrollments/schemas"
 import { createEnrollment } from "@/lib/enrollments/service"
+import { rateLimit } from "@/lib/enrollments/ratelimit"
 
 export async function POST(request: NextRequest) {
+  const rateLimitRes = rateLimit(request, "POST /api/enrollments", 20, 60 * 1000)
+  if (rateLimitRes) return rateLimitRes
+
   let body: unknown
   try {
     body = await request.json()
@@ -21,7 +25,7 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const baseUrl = request.nextUrl.origin
+  const baseUrl = (process.env.NODE_ENV === "production" ? process.env.APP_BASE_URL : null) ?? request.nextUrl.origin
 
   try {
     const result = await createEnrollment(parsed.data, baseUrl)

@@ -159,7 +159,7 @@ export default function Orientation() {
               {/* Full-width Burgundy RSVP CTA */}
               <div className="mt-auto">
                 <a
-                  href="#enroll"
+                  href="/enroll"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#A31C52] hover:bg-[#861442] text-white px-5 py-2.5 md:px-7 md:py-2.5 lg:px-6 lg:py-3 xl:px-8 xl:py-3.5 text-[13.5px] sm:text-base md:text-[15px] lg:text-base xl:text-lg font-semibold shadow-[0_12px_28px_rgba(147,18,72,0.28)] transition-colors duration-200"
                 >
                   <span>Reserve Your Seat (Free RSVP)</span>
