@@ -117,7 +117,7 @@ export async function createEnrollment(
   const repo = getEnrollmentRepository()
   await repo.create(doc)
 
-  const consentUrl = `${baseUrl.replace(/\/$/, "")}/enrol/consent?token=${rawToken}`
+  const consentUrl = `${baseUrl.replace(/\/$/, "")}/enroll/consent/${_id}?token=${rawToken}`
   const notifier = getConsentLinkNotifier()
   const notifyResult = await notifier.sendGuardianConsentLink({
     enrollmentId: _id,
@@ -161,7 +161,6 @@ export async function createEnrollment(
     guardian: {
       fullName: savedDoc.guardian.fullName,
       relationship: savedDoc.guardian.relationship,
-      contactNumberNormalized: savedDoc.guardian.contactNumberNormalized,
     },
     emergencyContact: {
       isDifferentFromGuardian: savedDoc.emergencyContact.isDifferentFromGuardian,
@@ -184,7 +183,7 @@ export async function createEnrollment(
     createdAt: savedDoc.createdAt,
     updatedAt: savedDoc.updatedAt,
     ...(process.env.NODE_ENV !== "production" && {
-      guardianConsentPagePath: `/enrol/consent?token=${rawToken}`,
+      guardianConsentPagePath: `/enroll/consent/${_id}?token=${rawToken}`,
     }),
   }
 

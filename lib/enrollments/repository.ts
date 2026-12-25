@@ -11,6 +11,7 @@ export interface EnrollmentRepository {
     id: string,
     updater: (current: EnrollmentDocument) => EnrollmentDocument
   ): Promise<EnrollmentDocument | null>
+  getAll(): Array<EnrollmentDocument>
 }
 
 /**

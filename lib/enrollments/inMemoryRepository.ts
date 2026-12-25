@@ -45,6 +45,10 @@ export class InMemoryEnrollmentRepository implements EnrollmentRepository {
     this.store.set(id, clonedUpdated)
     return structuredClone(clonedUpdated)
   }
+
+  getAll(): Array<EnrollmentDocument> {
+    return Array.from(this.store.values())
+  }
 }
 
 let instance: InMemoryEnrollmentRepository | null = null

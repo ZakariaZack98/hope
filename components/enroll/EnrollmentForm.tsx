@@ -1,9 +1,29 @@
 "use client";
 
 import React, { useState } from "react";
-import { CreateEnrollmentInput } from "@/lib/enrollments/schemas";
+import {
+  CreateEnrollmentInput,
+  parseDateInput,
+  calculateAgeFromDob,
+  normalizeBangladeshiPhone,
+} from "@/lib/enrollments/schemas";
+
+function formatTodayDDMMYYYY(): string {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, "0");
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const yyyy = now.getFullYear();
+  return `${dd}/${mm}/${yyyy}`;
+}
+
+function autoFormatDDMMYYYY(raw: string): string {
+  const digits = raw.replace(/\D/g, "").slice(0, 8);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+}
 import { CreateEnrollmentResponse } from "@/lib/enrollments/types";
-import { FormSection, FormField, getInputClassName } from "./StudentFormSections";
+import { FormSection, FormField, getInputClassName, DatePickerInput } from "./StudentFormSections";
 import EnrollmentConfirmation from "./EnrollmentConfirmation";
 import Button from "@/components/ui/Button";
 
@@ -43,7 +63,7 @@ export default function EnrollmentForm() {
         phoneE164: "",
         verified: false,
       },
-      agreementDate: new Date().toISOString().split("T")[0],
+      agreementDate: formatTodayDDMMYYYY(),
     },
   });
 
@@ -62,23 +82,17 @@ export default function EnrollmentForm() {
     });
   };
 
-  // Auto-calculate age when date of birth changes
-  const handleDobChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const dob = e.target.value;
+  // Auto-calculate age when date of birth changes (DD/MM/YYYY)
+  const handleDobValueChange = (dob: string) => {
     clearFieldError("student.dateOfBirth");
     setFormData((prev) => ({
       ...prev,
       student: { ...prev.student, dateOfBirth: dob },
     }));
 
-    if (dob) {
-      const birthDate = new Date(dob);
-      const today = new Date();
-      let calculatedAge = today.getFullYear() - birthDate.getFullYear();
-      const m = today.getMonth() - birthDate.getMonth();
-      if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-        calculatedAge--;
-      }
+    const parsedDob = dob.length === 10 ? parseDateInput(dob) : null;
+    if (parsedDob) {
+      const calculatedAge = calculateAgeFromDob(parsedDob.date);
       if (!isNaN(calculatedAge) && calculatedAge >= 11 && calculatedAge <= 19) {
         clearFieldError("student.age");
         setFormData((prev) => ({
@@ -94,6 +108,45 @@ export default function EnrollmentForm() {
     setIsSubmitting(true);
     setFieldErrors({});
     setGeneralError(null);
+
+    // Client-side immediate guards for DOB/age mismatch & duplicate emergency phone
+    const localErrors: Record<string, string[]> = {};
+    const parsedDob = parseDateInput(formData.student.dateOfBirth);
+    if (parsedDob) {
+      const expectedAge = calculateAgeFromDob(parsedDob.date);
+      if (expectedAge !== formData.student.age) {
+        localErrors["student.age"] = [
+          `Age (${formData.student.age}) does not match date of birth (expected ${expectedAge})`,
+        ];
+      }
+    }
+    if (formData.emergencyContact.isDifferentFromGuardian && formData.emergencyContact.contactNumber) {
+      const emergencyNorm = normalizeBangladeshiPhone(formData.emergencyContact.contactNumber);
+      const guardianNorm = normalizeBangladeshiPhone(formData.guardian.contactNumber);
+      const studentNorm = normalizeBangladeshiPhone(formData.studentAgreement.whatsappOtp.phoneE164);
+      if (emergencyNorm && guardianNorm && emergencyNorm === guardianNorm) {
+        localErrors["emergencyContact.contactNumber"] = [
+          "Emergency contact number cannot be the same as the guardian contact number",
+        ];
+      } else if (emergencyNorm && studentNorm && emergencyNorm === studentNorm) {
+        localErrors["emergencyContact.contactNumber"] = [
+          "Emergency contact number cannot be the same as the student WhatsApp number",
+        ];
+      }
+    }
+
+    if (Object.keys(localErrors).length > 0) {
+      setFieldErrors(localErrors);
+      setGeneralError("Please correct the highlighted errors below.");
+      setIsSubmitting(false);
+      requestAnimationFrame(() => {
+        const firstErrorEl = document.querySelector('[data-field-error="true"]');
+        if (firstErrorEl) {
+          firstErrorEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+      return;
+    }
 
     // Omit empty emergency contact fields when not using a separate contact
     const payload: CreateEnrollmentInput = {
@@ -173,12 +226,12 @@ export default function EnrollmentForm() {
         </FormField>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <FormField label="Date of Birth" required error={fieldErrors["student.dateOfBirth"]?.[0]}>
-            <input
-              type="date"
+          <FormField label="Date of Birth (DD/MM/YYYY)" required error={fieldErrors["student.dateOfBirth"]?.[0]}>
+            <DatePickerInput
               value={formData.student.dateOfBirth}
-              onChange={handleDobChange}
-              className={getInputClassName(Boolean(fieldErrors["student.dateOfBirth"]?.[0]))}
+              onChange={handleDobValueChange}
+              hasError={Boolean(fieldErrors["student.dateOfBirth"]?.[0])}
+              max={new Date().toISOString().split("T")[0]}
             />
           </FormField>
 
@@ -306,7 +359,7 @@ export default function EnrollmentForm() {
                   guardian: { ...formData.guardian, contactNumber: e.target.value },
                 })
               }
-              placeholder="+92 300 1234567"
+              placeholder="01712345678 or +8801712345678"
               className={getInputClassName(Boolean(fieldErrors["guardian.contactNumber"]?.[0]))}
             />
           </FormField>
@@ -397,7 +450,7 @@ export default function EnrollmentForm() {
                     emergencyContact: { ...formData.emergencyContact, contactNumber: e.target.value },
                   })
                 }
-                placeholder="+92 300 7654321"
+                placeholder="01812345678 or +8801812345678"
                 className={getInputClassName(Boolean(fieldErrors["emergencyContact.contactNumber"]?.[0]))}
               />
             </FormField>
@@ -520,26 +573,26 @@ export default function EnrollmentForm() {
                   },
                 })
               }
-              placeholder="+923001234567 (E.164 format)"
+              placeholder="01712345678 or +8801712345678"
               className={getInputClassName(Boolean(fieldErrors["studentAgreement.whatsappOtp.phoneE164"]?.[0]))}
             />
           </FormField>
         </div>
 
-        <FormField label="Agreement Date" required error={fieldErrors["studentAgreement.agreementDate"]?.[0]}>
-          <input
-            type="date"
+        <FormField label="Agreement Date (DD/MM/YYYY)" required error={fieldErrors["studentAgreement.agreementDate"]?.[0]}>
+          <DatePickerInput
             value={formData.studentAgreement.agreementDate}
-            onChange={(e) =>
+            onChange={(val) => {
+              clearFieldError("studentAgreement.agreementDate");
               setFormData({
                 ...formData,
                 studentAgreement: {
                   ...formData.studentAgreement,
-                  agreementDate: e.target.value,
+                  agreementDate: val,
                 },
-              })
-            }
-            className={getInputClassName(Boolean(fieldErrors["studentAgreement.agreementDate"]?.[0]))}
+              });
+            }}
+            hasError={Boolean(fieldErrors["studentAgreement.agreementDate"]?.[0])}
           />
         </FormField>
 

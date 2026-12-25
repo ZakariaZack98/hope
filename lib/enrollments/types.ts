@@ -155,7 +155,7 @@ export interface CreateEnrollmentResponse {
   programme: EnrollmentDocument["programme"]
   status: EnrollmentStatus
   student: Omit<StudentSubdocument, "dateOfBirth" | "age">
-  guardian: Omit<GuardianSubdocument, "contactNumber" | "email" | "residentialAddressArea">
+  guardian: Omit<GuardianSubdocument, "contactNumber" | "contactNumberNormalized" | "email" | "residentialAddressArea">
   emergencyContact: Omit<EmergencyContactSubdocument, "name" | "contactNumber">
   consultationSupport: Omit<ConsultationSupportSubdocument, "accessibilityMedicalSafeguardingNotes">
   studentAgreement: StudentAgreementSubdocument

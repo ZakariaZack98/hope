@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { GuardianConsentResponse } from "@/lib/enrollments/types";
-import { FormField, inputClassName } from "./StudentFormSections";
+import { FormField, inputClassName, DatePickerInput } from "./StudentFormSections";
 import Button from "@/components/ui/Button";
 
 export interface GuardianConsentFormProps {
@@ -23,7 +23,9 @@ export default function GuardianConsentForm({ enrollmentId, token }: GuardianCon
   });
 
   const [guardianName, setGuardianName] = useState("");
-  const [consentDate, setConsentDate] = useState(new Date().toISOString().split("T")[0]);
+  const [consentDate, setConsentDate] = useState(
+    new Date().toLocaleDateString("en-GB").replace(/\//g, "")
+  );
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -190,12 +192,10 @@ export default function GuardianConsentForm({ enrollmentId, token }: GuardianCon
             />
           </FormField>
 
-          <FormField label="Consent Date" required>
-            <input
-              type="date"
+          <FormField label="Consent Date (DD/MM/YYYY)" required>
+            <DatePickerInput
               value={consentDate}
-              onChange={(e) => setConsentDate(e.target.value)}
-              className={inputClassName}
+              onChange={setConsentDate}
             />
           </FormField>
         </div>
