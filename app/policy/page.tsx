@@ -116,7 +116,10 @@ export default function PolicyPage() {
           <div className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-2 items-stretch">
             
             {/* Card 1: Enrolment, Consent & Eligibility */}
-            <section className="relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white/95 p-5 sm:p-6 lg:p-7 shadow-[0_10px_30px_-14px_rgba(142,18,69,0.11)] flex flex-col h-full">
+            <section
+              id="enrolment-consent"
+              className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white/95 p-5 sm:p-6 lg:p-7 shadow-[0_10px_30px_-14px_rgba(142,18,69,0.11)] flex flex-col h-full"
+            >
               <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
                 <div className="flex justify-center sm:justify-start">
                   <div className="relative shrink-0 overflow-hidden rounded-xl border border-[#F0DCE4] bg-[#FFFBFC] p-2">
@@ -157,7 +160,10 @@ export default function PolicyPage() {
             </section>
 
             {/* Card 2: Role Scope & Certificate Boundaries */}
-            <section className="relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white/95 p-5 sm:p-6 lg:p-7 shadow-[0_10px_30px_-14px_rgba(142,18,69,0.11)] flex flex-col h-full">
+            <section
+              id="medical-ethics"
+              className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white/95 p-5 sm:p-6 lg:p-7 shadow-[0_10px_30px_-14px_rgba(142,18,69,0.11)] flex flex-col h-full"
+            >
               <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[#6D1036]">
                 2. Role Scope &amp; Certificate Boundaries
               </h2>
@@ -194,7 +200,10 @@ export default function PolicyPage() {
 
         {/* Card 3: Child Safeguarding & Online Conduct */}
         <PolicyReveal delay={0.1}>
-          <section className="relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white/95 p-5 sm:p-6 lg:p-7 shadow-[0_10px_30px_-14px_rgba(142,18,69,0.11)]">
+          <section
+            id="child-safeguarding"
+            className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white/95 p-5 sm:p-6 lg:p-7 shadow-[0_10px_30px_-14px_rgba(142,18,69,0.11)]"
+          >
             <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#6D1036]">
               3. Child Safeguarding &amp; Online Conduct
             </h2>
@@ -249,7 +258,10 @@ export default function PolicyPage() {
 
         {/* Card 4: Practical Training & Medical Camp Safety Rules */}
         <PolicyReveal delay={0.15}>
-          <section className="relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white/95 p-5 sm:p-6 lg:p-7 shadow-[0_10px_30px_-14px_rgba(142,18,69,0.11)]">
+          <section
+            id="safety-rules"
+            className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white/95 p-5 sm:p-6 lg:p-7 shadow-[0_10px_30px_-14px_rgba(142,18,69,0.11)]"
+          >
             <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#6D1036]">
               4. Practical Training &amp; Medical Camp Safety Rules
             </h2>
@@ -328,7 +340,10 @@ export default function PolicyPage() {
           <div className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-2 items-stretch">
             
             {/* Card 5: Privacy, Data Protection & Consultation Terms */}
-            <section className="relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white/95 p-5 sm:p-6 lg:p-7 shadow-[0_10px_30px_-14px_rgba(142,18,69,0.11)] flex flex-col h-full">
+            <section
+              id="privacy"
+              className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white/95 p-5 sm:p-6 lg:p-7 shadow-[0_10px_30px_-14px_rgba(142,18,69,0.11)] flex flex-col h-full"
+            >
               <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[#6D1036]">
                 5. Privacy, Data Protection &amp; Consultation Terms
               </h2>
@@ -347,7 +362,10 @@ export default function PolicyPage() {
             </section>
 
             {/* Card 6: Pre-Launch Confirmations & Governance */}
-            <section className="relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white/95 p-5 sm:p-6 lg:p-7 shadow-[0_10px_30px_-14px_rgba(142,18,69,0.11)] flex flex-col h-full">
+            <section
+              id="governance"
+              className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white/95 p-5 sm:p-6 lg:p-7 shadow-[0_10px_30px_-14px_rgba(142,18,69,0.11)] flex flex-col h-full"
+            >
               <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[#6D1036]">
                 6. Pre-Launch Confirmations &amp; Governance
               </h2>

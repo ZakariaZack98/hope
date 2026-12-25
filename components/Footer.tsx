@@ -62,21 +62,21 @@ function WarningIcon() {
 }
 
 const PROGRAMME_LINKS = [
-  { label: "16-Week Curriculum", href: "#journey" },
-  { label: "Mothers' Orientation", href: "#orientation" },
-  { label: "Hands-on Practical Labs", href: "#programme" },
-  { label: "Medical Camp Volunteering", href: "#programme" },
-  { label: "Sponsored Seats Application", href: "#enroll" },
-  { label: "Batch Schedules & Dates", href: "#orientation" },
+  { label: "16-Week Curriculum", href: "/curriculum" },
+  { label: "Mothers' Orientation", href: "/#orientation" },
+  { label: "Hands-on Practical Labs", href: "/curriculum#practical-trainings" },
+  { label: "Medical Camp Volunteering", href: "/curriculum#camp-volunteering" },
+  { label: "Sponsored Seats Application", href: "/#fees-and-seats" },
+  { label: "Batch Schedules & Dates", href: "/curriculum#structure" },
 ];
 
 const SAFETY_LINKS = [
-  { label: "Child Safeguarding Policy", href: "#safeguarding" },
-  { label: "Parental Consent Framework", href: "#safeguarding" },
-  { label: "Medical Ethics & Boundaries", href: "#safeguarding" },
-  { label: "Code of Conduct for Staff", href: "#safeguarding" },
-  { label: "Parent FAQ & Handbook", href: "#safeguarding" },
-  { label: "Report a Safeguarding Concern", href: "#safeguarding" },
+  { label: "Child Safeguarding Policy", href: "/policy#child-safeguarding" },
+  { label: "Parental Consent Framework", href: "/policy#enrolment-consent" },
+  { label: "Medical Ethics & Boundaries", href: "/policy#medical-ethics" },
+  { label: "Code of Conduct for Staff", href: "/policy#safety-rules" },
+  { label: "Parent FAQ & Handbook", href: "/faq" },
+  { label: "Report a Safeguarding Concern", href: "/curriculum#helplines" },
 ];
 
 const SOCIAL_LINKS = [
@@ -323,19 +323,19 @@ export default function Footer() {
             </p>
 
             <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-2 gap-y-1">
-              <Link href="#privacy" className="hover:text-white transition-colors">
+              <Link href="/policy#privacy" className="hover:text-white transition-colors">
                 Privacy Policy
               </Link>
               <span aria-hidden="true">&bull;</span>
-              <Link href="#terms" className="hover:text-white transition-colors">
+              <Link href="/policy#medical-ethics" className="hover:text-white transition-colors">
                 Terms of Service
               </Link>
               <span aria-hidden="true">&bull;</span>
-              <Link href="#safeguarding" className="hover:text-white transition-colors">
+              <Link href="/policy#child-safeguarding" className="hover:text-white transition-colors">
                 Safeguarding Policy
               </Link>
               <span aria-hidden="true">&bull;</span>
-              <Link href="#orientation" className="hover:text-white transition-colors">
+              <Link href="/#orientation" className="hover:text-white transition-colors">
                 Contact Us
               </Link>
             </div>

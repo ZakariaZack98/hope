@@ -200,7 +200,10 @@ export default function CurriculumPage() {
 
         {/* Section 1: Program Structure at a Glance */}
         <CurriculumReveal delay={0.05}>
-          <section className="relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)]">
+          <section
+            id="structure"
+            className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)]"
+          >
             <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#6D1036]">
               Program Structure at a Glance
             </h2>
@@ -229,7 +232,10 @@ export default function CurriculumPage() {
 
         {/* Section 2: How Each 45-Minute Online Class Runs */}
         <CurriculumReveal delay={0.1}>
-          <section className="relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)]">
+          <section
+            id="class-format"
+            className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)]"
+          >
             <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#6D1036]">
               How Each 45-Minute Online Class Runs
             </h2>
@@ -285,7 +291,10 @@ export default function CurriculumPage() {
 
         {/* Section 3: 12 Online Theory Classes */}
         <CurriculumReveal delay={0.15}>
-          <section className="relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)]">
+          <section
+            id="online-classes"
+            className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)]"
+          >
             <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#6D1036]">
               12 Online Theory Classes
             </h2>
@@ -325,7 +334,10 @@ export default function CurriculumPage() {
 
         {/* Section 4: 4 Offline Practical Trainings */}
         <CurriculumReveal delay={0.2}>
-          <section className="relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)]">
+          <section
+            id="practical-trainings"
+            className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)]"
+          >
             <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#6D1036]">
               4 Offline Practical Trainings
             </h2>
@@ -367,7 +379,10 @@ export default function CurriculumPage() {
         <CurriculumReveal delay={0.25}>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6 items-stretch">
             {/* Left Card: Compulsory Medical Camp Volunteering */}
-            <section className="relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)] flex flex-col h-full">
+            <section
+              id="camp-volunteering"
+              className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)] flex flex-col h-full"
+            >
               <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[#6D1036]">
                 Compulsory Medical Camp Volunteering
               </h2>
@@ -386,7 +401,10 @@ export default function CurriculumPage() {
             </section>
 
             {/* Right Card: Certification & Support */}
-            <section className="relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)] flex flex-col h-full">
+            <section
+              id="certification"
+              className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)] flex flex-col h-full"
+            >
               <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[#6D1036]">
                 Certification & Support
               </h2>
@@ -417,7 +435,10 @@ export default function CurriculumPage() {
 
         {/* Bottom Safeguarding & CTA Bar */}
         <CurriculumReveal delay={0.3}>
-          <section className="relative z-10 rounded-[20px] border border-[#EBC7D6] bg-[#FDF1F5] p-5 sm:p-6 lg:p-7 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)]">
+          <section
+            id="helplines"
+            className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EBC7D6] bg-[#FDF1F5] p-5 sm:p-6 lg:p-7 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)]"
+          >
             <div className="space-y-3 max-w-xl">
               <h2 className="font-serif text-[20px] font-bold text-[#6D1036]">
                 Safeguarding & Emergency Helplines
