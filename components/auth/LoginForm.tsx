@@ -37,8 +37,14 @@ export default function LoginForm() {
         return;
       }
 
-      if (!res.ok) {
+      if (res.status === 401) {
         setError("Invalid email or password.");
+        setLoading(false);
+        return;
+      }
+
+      if (!res.ok) {
+        setError("Sign-in failed due to a server error. Please try again.");
         setLoading(false);
         return;
       }
