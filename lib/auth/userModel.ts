@@ -83,7 +83,11 @@ const UserSchema = new Schema<IUser>(
 // ইনডেক্স ডিফিনিশন পারফরম্যান্স ও ইউনিকনেস নিশ্চিত করার জন্য
 UserSchema.index({ email: 1 }, { unique: true });
 UserSchema.index({ role: 1, isActive: 1 });
-UserSchema.index({ enrollmentId: 1 }, { sparse: true });
+// partialFilterExpression ensures multiple ADMIN users with enrollmentId: null never collide
+UserSchema.index(
+  { enrollmentId: 1 },
+  { unique: true, partialFilterExpression: { enrollmentId: { $type: "objectId" } } }
+);
 UserSchema.index({ batchId: 1 });
 
 // Next.js HMR-এর জন্য নিরাপদ UserModel এক্সপোর্ট

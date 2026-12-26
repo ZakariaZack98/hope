@@ -4,6 +4,7 @@
 export type EnrollmentStatus =
   | "PENDING_GUARDIAN_CONSENT"
   | "CONSENTED"
+  | "APPROVED"
   | "LINK_EXPIRED"
   | "WITHDRAWN"
   | "REVIEW_REQUIRED"
@@ -131,6 +132,7 @@ export interface EnrollmentDocument {
   }
   status: EnrollmentStatus
   applyForSponsoredSeat: boolean
+  linkedUserId?: string | null
   student: StudentSubdocument
   guardian: GuardianSubdocument
   emergencyContact: EmergencyContactSubdocument

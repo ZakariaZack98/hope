@@ -87,10 +87,18 @@ class MongoEnrollmentRepository implements EnrollmentRepository {
 
     const now = new Date().toISOString()
     const { _id: _omit, ...fieldsToSave } = updated
-    await col.replaceOne(
-      { _id: objectId },
+    const replaceResult = await col.replaceOne(
+      {
+        _id: objectId,
+        status: currentRaw.status,
+        updatedAt: currentRaw.updatedAt,
+      },
       { ...fieldsToSave, updatedAt: now }
     )
+
+    if (replaceResult.matchedCount === 0) {
+      return { ok: false, code: "ALREADY_CONSENTED" }
+    }
 
     return { ...updated, updatedAt: now }
   }

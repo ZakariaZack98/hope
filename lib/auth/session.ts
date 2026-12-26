@@ -122,7 +122,7 @@ export async function verifySessionToken(
     const payload = JSON.parse(payloadJson) as SessionPayload;
 
     const now = Math.floor(Date.now() / 1000);
-    if (payload.exp && now >= payload.exp) {
+    if (typeof payload.exp !== "number" || now >= payload.exp) {
       return null;
     }
 
