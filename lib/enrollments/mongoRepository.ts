@@ -1,0 +1,114 @@
+import mongoose from "mongoose"
+import { connectMongo } from "@/lib/db/mongoose"
+import { EnrollmentDocument } from "./types"
+import type { EnrollmentRepository } from "./repository"
+
+type MongoEnrollmentDoc = Omit<EnrollmentDocument, "_id"> & {
+  _id: mongoose.Types.ObjectId
+}
+
+function toDomainDoc(raw: MongoEnrollmentDoc): EnrollmentDocument {
+  return {
+    ...raw,
+    _id: raw._id.toString(),
+  }
+}
+
+function toObjectId(id: string): mongoose.Types.ObjectId | null {
+  if (!mongoose.Types.ObjectId.isValid(id)) return null
+  return new mongoose.Types.ObjectId(id)
+}
+
+/**
+ * MongoDB-backed implementation of EnrollmentRepository using the shared Mongoose connection.
+ */
+class MongoEnrollmentRepository implements EnrollmentRepository {
+  private indexesEnsured = false
+
+  private async getCollection() {
+    const conn = await connectMongo()
+    const db = conn.connection.db
+    if (!db) {
+      throw new Error("MongoDB database instance is not available")
+    }
+    const col = db.collection<MongoEnrollmentDoc>("enrollments")
+
+    if (!this.indexesEnsured) {
+      this.indexesEnsured = true
+      // Ensure core lookup indexes without blocking if they already exist
+      await Promise.all([
+        col.createIndex({ "whatsappConsentWorkflow.consentTokenHash": 1 }, { unique: true, sparse: true }),
+        col.createIndex({ status: 1, createdAt: -1 }),
+        col.createIndex({ "student.classGrade": 1, status: 1 }),
+        col.createIndex({ "guardian.contactNumberNormalized": 1 }),
+      ]).catch(() => {
+        this.indexesEnsured = false
+      })
+    }
+
+    return col
+  }
+
+  async create(doc: EnrollmentDocument): Promise<EnrollmentDocument> {
+    const col = await this.getCollection()
+    const objectId = toObjectId(doc._id) ?? new mongoose.Types.ObjectId()
+    const mongoDoc: MongoEnrollmentDoc = {
+      ...doc,
+      _id: objectId,
+    }
+    await col.insertOne(mongoDoc)
+    return toDomainDoc(mongoDoc)
+  }
+
+  async findById(id: string): Promise<EnrollmentDocument | null> {
+    const objectId = toObjectId(id)
+    if (!objectId) return null
+    const col = await this.getCollection()
+    const found = await col.findOne({ _id: objectId })
+    return found ? toDomainDoc(found) : null
+  }
+
+  async update(
+    id: string,
+    updater: (current: EnrollmentDocument) => EnrollmentDocument | { ok: false; code: "ALREADY_CONSENTED" }
+  ): Promise<EnrollmentDocument | { ok: false; code: "ALREADY_CONSENTED" } | null> {
+    const objectId = toObjectId(id)
+    if (!objectId) return null
+    const col = await this.getCollection()
+
+    const currentRaw = await col.findOne({ _id: objectId })
+    if (!currentRaw) return null
+
+    const current = toDomainDoc(currentRaw)
+    const updated = updater(current)
+    if ("ok" in updated) {
+      return updated
+    }
+
+    const now = new Date().toISOString()
+    const { _id: _omit, ...fieldsToSave } = updated
+    await col.replaceOne(
+      { _id: objectId },
+      { ...fieldsToSave, updatedAt: now }
+    )
+
+    return { ...updated, updatedAt: now }
+  }
+
+  async getAll(): Promise<Array<EnrollmentDocument>> {
+    const col = await this.getCollection()
+    const docs = await col.find({}).sort({ createdAt: -1 }).toArray()
+    return docs.map(toDomainDoc)
+  }
+}
+
+declare global {
+  var __hopeMongoEnrollmentRepository: MongoEnrollmentRepository | undefined
+}
+
+export function getMongoEnrollmentRepository(): EnrollmentRepository {
+  if (!globalThis.__hopeMongoEnrollmentRepository) {
+    globalThis.__hopeMongoEnrollmentRepository = new MongoEnrollmentRepository()
+  }
+  return globalThis.__hopeMongoEnrollmentRepository
+}

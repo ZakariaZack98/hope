@@ -1,5 +1,6 @@
 import { EnrollmentDocument } from "./types"
 import { getInMemoryEnrollmentRepository } from "./inMemoryRepository"
+import { getMongoEnrollmentRepository } from "./mongoRepository"
 
 /**
  * Repository interface for EnrollmentDocument persistence operations.
@@ -15,13 +16,12 @@ export interface EnrollmentRepository {
 }
 
 /**
- * Returns the singleton instance of the EnrollmentRepository.
- * 
- * TODO: When process.env.MONGODB_URI is configured, plug in MongoEnrollmentRepository here:
- * if (process.env.MONGODB_URI) {
- *   return new MongoEnrollmentRepository(process.env.MONGODB_URI)
- * }
+ * Returns MongoEnrollmentRepository when MONGODB_URI is configured,
+ * falling back to the in-memory adapter otherwise.
  */
 export function getEnrollmentRepository(): EnrollmentRepository {
+  if (process.env.MONGODB_URI) {
+    return getMongoEnrollmentRepository()
+  }
   return getInMemoryEnrollmentRepository()
 }
