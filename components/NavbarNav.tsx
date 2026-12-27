@@ -2,50 +2,65 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 
 interface NavItem {
   id: string;
   label: string;
-  href: string;
 }
 
-// ন্যাভবারের লিঙ্কসমূহ (Programme ট্যাব সরানো হয়েছে)
+// হোমপেজের সংশ্লিষ্ট সেকশনগুলোর জন্য ন্যাভবারের লিঙ্কসমূহ
 const NAV_ITEMS: NavItem[] = [
-  { id: "journey", label: "16-Week Journey", href: "#journey" },
-  { id: "safeguarding", label: "Safeguarding", href: "#safeguarding" },
-  { id: "fees-and-seats", label: "Fees & Seats", href: "#fees-and-seats" },
+  { id: "journey", label: "16-Week Journey" },
+  { id: "benefits", label: "Benefits" },
+  { id: "safeguarding", label: "Safeguarding" },
+  { id: "mission-governance", label: "About Us" },
+  { id: "fees-and-seats", label: "Fees & Seats" },
 ];
 
 export default function NavbarNav() {
-  const [activeId, setActiveId] = useState<string>(() => {
-    if (typeof window !== "undefined") {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
+  const [activeId, setActiveId] = useState<string | null>(() => {
+    if (typeof window !== "undefined" && window.location.pathname === "/") {
       const hash = window.location.hash.replace(/^#/, "");
       if (hash && NAV_ITEMS.some((item) => item.id === hash)) {
         return hash;
       }
     }
-    return NAV_ITEMS[0].id;
+    return null;
   });
 
+  // কেবল হোমপেজে সক্রিয় সেকশন অনুযায়ী আন্ডারলাইন ইন্ডিকেটর হালনাগাদ করা হয়
   useEffect(() => {
+    if (!isHome) return;
+
     const updateActive = () => {
+      const midY = window.innerHeight / 2;
+
+      // বর্তমানে দৃশ্যমান সেকশনগুলোর ভেতর মাঝখানের অবস্থানে কোনটি আছে তা যাচাই করা
+      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
+        const item = NAV_ITEMS[i];
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        const parentStage = el.closest("section[aria-hidden], footer[aria-hidden]");
+        if (parentStage?.getAttribute("aria-hidden") === "true") continue;
+
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= midY && rect.bottom >= midY) {
+          setActiveId(item.id);
+          return;
+        }
+      }
+
       const hash = window.location.hash.replace(/^#/, "");
       if (hash && NAV_ITEMS.some((item) => item.id === hash)) {
         setActiveId(hash);
-        return;
-      }
-
-      // Check which section is currently in viewport
-      for (const item of NAV_ITEMS) {
-        const el = document.getElementById(item.id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
-            setActiveId(item.id);
-            return;
-          }
-        }
+      } else {
+        // হিরো বা ন্যাভে না থাকা সেকশনে থাকলে কোনো ইন্ডিকেটর সক্রিয় থাকবে না
+        setActiveId(null);
       }
     };
 
@@ -53,6 +68,10 @@ export default function NavbarNav() {
 
     const handleStageChange = (e: Event) => {
       const detail = (e as CustomEvent).detail;
+      if (detail === "hero") {
+        setActiveId(null);
+        return;
+      }
       if (detail && NAV_ITEMS.some((item) => item.id === detail)) {
         setActiveId(detail);
       } else {
@@ -63,27 +82,38 @@ export default function NavbarNav() {
     window.addEventListener("hashchange", updateActive);
     window.addEventListener("popstate", updateActive);
     window.addEventListener("stagechange", handleStageChange);
-    window.addEventListener("scroll", updateActive, { passive: true });
+    // ক্যাপচার ফেজে স্ক্রলযোগ্য SnapSection-এর ভেতরের স্ক্রল ইভেন্ট ধরা হয়
+    document.addEventListener("scroll", updateActive, {
+      passive: true,
+      capture: true,
+    });
 
     return () => {
       window.removeEventListener("hashchange", updateActive);
       window.removeEventListener("popstate", updateActive);
       window.removeEventListener("stagechange", handleStageChange);
-      window.removeEventListener("scroll", updateActive);
+      document.removeEventListener("scroll", updateActive, { capture: true });
     };
-  }, []);
+  }, [isHome]);
 
   return (
-    <nav className="navbar-nav-links hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-600 transition-colors duration-300">
+    <nav
+      aria-label="Primary navigation"
+      className="navbar-nav-links hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-slate-600 transition-colors duration-300"
+    >
       {NAV_ITEMS.map((item) => {
-        const isActive = activeId === item.id;
+        const isActive = isHome && activeId === item.id;
+        const href = isHome ? `#${item.id}` : `/#${item.id}`;
+
         return (
           <Link
             key={item.id}
-            href={item.href}
+            href={href}
             data-active={isActive ? "true" : undefined}
-            onClick={() => setActiveId(item.id)}
-            className={`relative py-1 transition-colors ${
+            onClick={() => {
+              if (isHome) setActiveId(item.id);
+            }}
+            className={`relative py-1 whitespace-nowrap transition-colors ${
               isActive ? "text-slate-900 font-semibold" : "hover:text-slate-900"
             }`}
           >

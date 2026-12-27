@@ -449,7 +449,7 @@ export default function CurriculumPage() {
                 size="md"
                 className="min-h-[48px] px-6 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1E4F] focus-visible:ring-offset-2"
               >
-                Enroll Now →
+                Register now →
               </Button>
               <Button
                 type="button"

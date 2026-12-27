@@ -394,7 +394,7 @@ export default function WhatYouGetSection() {
                 href="/enroll"
                 className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#8B1E4F] px-5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(139,30,79,0.24)] transition-colors duration-200 hover:bg-[#731640] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1E4F] focus-visible:ring-offset-2"
               >
-                <span>Enroll Your Daughter Now</span>
+                <span>Register now</span>
                 <ArrowRightIcon />
               </Link>
 

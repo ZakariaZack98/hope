@@ -85,6 +85,18 @@ export const SECTION_THEMES: SectionTheme[] = [
     },
   },
   {
+    id: "mission-governance",
+    gradientClass: "bg-[#FFF5F7]",
+    primaryBlob: {
+      colorClass: "bg-[#C2527D]/20",
+      transformClass: "translate-x-[22vw] -translate-y-[18vh] scale-[1.0]",
+    },
+    secondaryBlob: {
+      colorClass: "bg-[#931248]/18",
+      transformClass: "-translate-x-[24vw] translate-y-[20vh] scale-[0.92]",
+    },
+  },
+  {
     id: "orientation",
     gradientClass:
       "bg-[radial-gradient(ellipse_at_50%_40%,#FBE6EF_0%,#FDF5F8_54%,#FFFAFC_100%)]",

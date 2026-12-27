@@ -61,7 +61,7 @@ export default function FeesAndSeats() {
                 features={STANDARD_FEATURES}
                 imageSrc="/pricing_section/pricing1.avif"
                 imageAlt="Standard enrolment programme illustration"
-                ctaText="Enrol Your Daughter →"
+                ctaText="Register now →"
                 ctaHref="/enroll"
                 ctaVariant="primary"
               />

@@ -433,7 +433,7 @@ export default function MissionAndGovernanceSection({
 
             <MissionReveal delay={0.06}>
               <h3 className="font-serif text-[26px] font-bold leading-[1.15] tracking-[-0.02em] text-[#7A103C] sm:text-[32px] lg:text-[38px]">
-                The Directors Guiding the Project
+                People Behind the Project
               </h3>
             </MissionReveal>
 

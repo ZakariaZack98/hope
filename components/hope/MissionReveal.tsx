@@ -2,6 +2,8 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { useStage } from "@/components/SectionStage";
+import { useSectionActive } from "@/components/SnapSection";
 
 // মিশন ও গভর্নেন্স সেকশনের রিভিল অ্যানিমেশন প্রপস
 interface MissionRevealProps {
@@ -11,7 +13,7 @@ interface MissionRevealProps {
   direction?: "up" | "left" | "right" | "none";
 }
 
-// ভিউপোর্টে প্রবেশ করলে GPU-বান্ধব entrance অ্যানিমেশন (reduced-motion সম্মান করে)
+// ভিউপোর্টে প্রবেশ ও স্ক্রল-স্ন্যাপ স্টেজ পরিবর্তনে GPU-বান্ধব entrance অ্যানিমেশন (reduced-motion সম্মান করে)
 export default function MissionReveal({
   children,
   className = "",
@@ -19,6 +21,8 @@ export default function MissionReveal({
   direction = "up",
 }: MissionRevealProps) {
   const prefersReducedMotion = useReducedMotion();
+  const stage = useStage();
+  const isActive = useSectionActive();
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
@@ -33,10 +37,16 @@ export default function MissionReveal({
           ? { x: 0, y: 0 }
           : { x: 0, y: 20 };
 
+  const shouldHideForStage =
+    Boolean(stage?.isStage) && (!isActive || stage?.phase === "gap");
+
   return (
     <motion.div
+      key={shouldHideForStage ? "idle" : "active"}
       initial={{ opacity: 0, ...initialOffset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      whileInView={
+        shouldHideForStage ? undefined : { opacity: 1, x: 0, y: 0 }
+      }
       viewport={{ once: true, amount: "some" }}
       transition={{
         duration: 0.52,

@@ -8,31 +8,54 @@ export interface NavbarShellProps {
 }
 
 /**
- * Controls the fixed navbar surface across routes:
- * - Homepage (`/`): stays transparent over the hero and shifts to dark plum
- *   when the Orientation + Footer container scrolls down.
- * - Other pages: uses the solid blush page background (`#FBE4EE`) so
- *   scrolling content never shows through or overlaps behind the nav links.
+ * রুট এবং স্ক্রল অবস্থা অনুযায়ী ফিক্সড ন্যাভবারের ব্যাকগ্রাউন্ড নিয়ন্ত্রণ করে:
+ * - হোমপেজ (`/`): শুরুতে স্বচ্ছ থাকে; যেকোনো স্ক্রলযোগ্য সেকশন স্ক্রল করলে
+ *   orientation সেকশনে ডার্ক প্লাম এবং অন্য সেকশনগুলোতে হালকা ব্লাশ ব্যাকগ্রাউন্ড দেখায়।
+ * - অন্যান্য পেজ: সর্বদা সলিড ব্লাশ (`#FBE4EE`) ব্যাকগ্রাউন্ড রাখে।
  */
 export default function NavbarShell({ children }: NavbarShellProps) {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollState, setScrollState] = useState<{
+    isScrolled: boolean;
+    isDark: boolean;
+  }>({ isScrolled: false, isDark: false });
 
   useEffect(() => {
     const checkScroll = () => {
       if (isHome) {
-        const orientationEl = document.getElementById("orientation");
-        const sectionScroll = orientationEl ? orientationEl.scrollTop : 0;
-        setIsScrolled(sectionScroll > 2);
+        // বর্তমানে দৃশ্যমান স্ক্রলযোগ্য SnapSection খুঁজে বের করে তার scrollTop যাচাই করা
+        const scrollableSections = Array.from(
+          document.querySelectorAll<HTMLElement>('[data-scrollable="true"]')
+        );
+        const activeScrollable = scrollableSections.find(
+          (el) => el.getAttribute("aria-hidden") !== "true"
+        );
+
+        if (activeScrollable) {
+          const scrolled = activeScrollable.scrollTop > 2;
+          setScrollState({
+            isScrolled: scrolled,
+            isDark: scrolled && activeScrollable.id === "orientation",
+          });
+          return;
+        }
+
+        setScrollState({ isScrolled: false, isDark: false });
       } else {
-        setIsScrolled(window.scrollY > 2);
+        setScrollState({
+          isScrolled: window.scrollY > 2,
+          isDark: false,
+        });
       }
     };
 
     checkScroll();
-    // Capture phase catches scroll events from internal overflow-y containers (#orientation)
-    document.addEventListener("scroll", checkScroll, { passive: true, capture: true });
+    // ক্যাপচার ফেজে যেকোনো অভ্যন্তরীণ overflow-y কন্টেইনারের স্ক্রল ইভেন্ট ধরা হয়
+    document.addEventListener("scroll", checkScroll, {
+      passive: true,
+      capture: true,
+    });
     window.addEventListener("stagechange", checkScroll);
 
     return () => {
@@ -41,11 +64,14 @@ export default function NavbarShell({ children }: NavbarShellProps) {
     };
   }, [isHome]);
 
-  const theme = isHome && isScrolled ? "dark" : "light";
+  const { isScrolled, isDark } = scrollState;
+  const theme = isHome && isDark ? "dark" : "light";
 
   const surfaceClasses = isHome
     ? isScrolled
-      ? "bg-[#28121D]/90 backdrop-blur-md border-[#4B2B3A]/70 shadow-[0_8px_28px_rgba(20,6,14,0.28)]"
+      ? isDark
+        ? "bg-[#28121D]/90 backdrop-blur-md border-[#4B2B3A]/70 shadow-[0_8px_28px_rgba(20,6,14,0.28)]"
+        : "bg-[#FFF5F7]/95 backdrop-blur-md border-[#EED8E1] shadow-[0_6px_24px_rgba(142,18,69,0.08)]"
       : "bg-transparent border-transparent"
     : isScrolled
       ? "bg-[#FBE4EE] border-[#EED8E1] shadow-[0_6px_24px_rgba(142,18,69,0.07)]"
