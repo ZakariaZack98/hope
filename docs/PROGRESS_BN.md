@@ -2,7 +2,7 @@
 
 এই ফাইলে প্রজেক্টের প্রতিটি ফেজ সম্পন্ন হওয়ার পর আপডেট করা হবে।  
 **মোট ফেজ:** ৭টি (Phase 0 – Phase 6)  
-**সর্বশেষ আপডেট:** ২৬ ডিসেম্বর ২০২৬
+**সর্বশেষ আপডেট:** ২৭ ডিসেম্বর ২০২৬
 
 ## সামগ্রিক অগ্রগতি
 
@@ -11,12 +11,12 @@
 | **Phase 0** | এনরলমেন্ট ফর্ম, ভ্যালিডেশন, সিকিউরিটি ও MongoDB মাইগ্রেশন | ✅ সম্পন্ন |
 | **Phase 1** | Authentication, Sessions, RBAC ও প্রথম লগইনে পাসওয়ার্ড পরিবর্তন | ✅ সম্পন্ন |
 | **Phase 2** | Admin Enrollment Queue, Atomic Approval ও Student Account Provisioning | ✅ সম্পন্ন |
-| **Phase 3** | Batches, Class Schedules ও Notices (Admin CRUD) | ⏳ বাকি |
+| **Phase 3** | Batches, Class Schedules ও Notices (Admin CRUD) | ✅ সম্পন্ন |
 | **Phase 4** | Manual Attendance ও Progress Tracking Engine | ⏳ বাকি |
 | **Phase 5** | Student Dashboard ও Profile (batch-scoped) | ⏳ বাকি |
 | **Phase 6** | Certificate Issuance ও Public Verification | ⏳ বাকি |
 
-> **মোট প্রগ্রেস:** ৩ / ৭ ফেজ সম্পন্ন (**~৪৩%**)
+> **মোট প্রগ্রেস:** ৪ / ৭ ফেজ সম্পন্ন (**~৫৭%**)
 
 ---
 
@@ -78,8 +78,28 @@
 - `app/admin/page.tsx` ও `app/admin/enrollments/page.tsx`: `proxy.ts`-এর পাশাপাশি সার্ভার-সাইডেও `mustChangePassword` চেক যোগ করা হয়েছে (ডিফেন্স-ইন-ডেপথ)।
 - `lib/admin/enrollments.ts`: `hasValidOrigin()`-এ মিউটেটিং রিকোয়েস্টের (`POST`/`PUT`/`PATCH`/`DELETE`) ক্ষেত্রে `Origin` হেডার অনুপস্থিত থাকলে তা প্রত্যাখ্যান (`403 INVALID_ORIGIN`) করা হয়েছে।
 
-### পরবর্তী করণীয় (Phase 3) — অনুমোদিত নীতিমালা
-- Batches (সর্বোচ্চ ১৫ জন শিক্ষার্থী), Class Schedules (Zoom/Meet লিংক ও পাসকোডসহ) এবং Notices এর Mongoose স্কিমা, Admin CRUD API ও UI তৈরি করা।
-- **(a) উইথড্র / soft-deactivate করলে ব্যাচ সিট:** Phase 3-এ ব্যাচ অ্যাসাইনমেন্ট চালু হওয়ার পর কোনো স্টুডেন্টকে `WITHDRAWN` বা soft-deactivate করলে `users.batchId` ক্লিয়ার করে অ্যাটমিকভাবে `batches.studentCount` ডিক্রিমেন্ট করা হবে; তবে `enrollments`, কনসেন্ট রেকর্ড ও অডিট ইতিহাস অক্ষুণ্ণ থাকবে।
-- **(b) শিডিউল ইউনিকনেস:** `(batchId, type, classNumber)` ইউনিক কনস্ট্রেইন্ট কেবল বাতিল-নয় (`status !== "CANCELLED"`) এমন `ONLINE` ক্লাসের ক্ষেত্রে প্রযোজ্য হবে (যাতে একই ব্যাচে ৫ জন করে একাধিক `PRACTICAL` গ্রুপ ও `CAMP` সেশন রাখা যায়)।
-- **(c) নোটিশ আর্কিটেকচার:** নোটিশে কোনো হার্ড-ডিলিট থাকবে না; কেবল soft-archive (`isArchived: true`) ব্যবহার করা হবে।
+### ✅ Phase 3 — Batches, Class Schedules ও Notices (Admin CRUD)
+- **মডেল, ভ্যালিডেশন ও সার্ভিস লেয়ার:**
+  - `lib/batches/model.ts` ও `lib/batches/service.ts`: `code` (uppercase, unique), `maxCapacity` (সর্বোচ্চ ১৫), `studentCount` অ্যাটমিক কাউন্টার (`studentIds[]` অ্যারে ছাড়াই `users.batchId`-কে সোর্স অব ট্রুথ রেখে), `$expr` + `$inc` অ্যাটমিক সিট রিজার্ভেশন ও রোলব্যাক, `maxCapacity < studentCount` ব্লক, soft-archive (`status: "ARCHIVED"`), এবং স্ট্রিক্ট স্টুডেন্ট রোস্টার/পিকার প্রজেকশন (কোনো `passwordHash`, গার্ডিয়ান PII বা সেফগার্ডিং নোট নেই)।
+  - `lib/admin/enrollments.ts`: স্টুডেন্ট `WITHDRAWN` বা soft-deactivate হলে `releaseStudentBatchSeat()` কল করে `users.batchId` ক্লিয়ার এবং `batches.studentCount` অ্যাটমিকভাবে ডিক্রিমেন্ট করা হচ্ছে।
+  - `lib/schedules/model.ts` ও `lib/schedules/service.ts`: `ONLINE` ক্লাসের জন্য `https:` + Zoom/Google Meet allowlist যাচাই, `PRACTICAL`/`CAMP`-এ `venue` বাধ্যতামূলক, `ONLINE` (১–১২) ও `PRACTICAL` (১–৪), বাতিল-নয় (`SCHEDULED` / `COMPLETED`) `ONLINE` ক্লাসের ওপর আংশিক ইউনিক ইনডেক্স, soft-cancel (`status: "CANCELLED"`), এবং কখনোই `meetingPasscode` লগ না করা।
+  - `lib/notices/model.ts` ও `lib/notices/service.ts`: প্লেইন-টেক্সট `body`, `ALL_STUDENTS` / `BATCH` স্কোপ-ব্যাচ সামঞ্জস্য, পাবলিশ/আনপাবলিশ, এবং কেবল soft-archive (`isArchived: true`)।
+- **অ্যাডমিন API রুটসমূহ (`requireAdmin()`, `hasValidOrigin()`, `rateLimit()`, `AUTH_SECURITY_HEADERS`):**
+  - `GET/POST /api/admin/batches`
+  - `GET/PATCH /api/admin/batches/[id]`
+  - `POST /api/admin/batches/[id]/students`
+  - `DELETE /api/admin/batches/[id]/students/[studentId]`
+  - `GET /api/admin/students`
+  - `GET/POST /api/admin/schedules`
+  - `PATCH /api/admin/schedules/[id]`
+  - `GET/POST /api/admin/notices`
+  - `PATCH /api/admin/notices/[id]`
+- **অ্যাডমিন নেভিগেশন ও UI পেজ:**
+  - `components/admin/AdminNav.tsx` (Enrollments / Batches / Schedules / Notices ট্যাব) এবং `app/admin/enrollments/page.tsx`-এ যুক্ত করা হয়েছে।
+  - `app/admin/batches/page.tsx` + `components/admin/AdminBatchesClient.tsx`
+  - `app/admin/schedules/page.tsx` + `components/admin/AdminSchedulesClient.tsx` (পাসকোড শো/হাইড ও কপি বাটনসহ)
+  - `app/admin/notices/page.tsx` + `components/admin/AdminNoticesClient.tsx`
+- **ভেরিফিকেশন:** `tsc --noEmit` (০ এরর), Phase 3 `assert`-ভিত্তিক সেল্ফ-চেক (`ALL_PHASE_3_CHECKS_PASSED`), এবং `next build --webpack` পাস (exit 0)।
+
+### পরবর্তী করণীয় (Phase 4)
+- Manual Attendance ও Progress Tracking Engine (`studentProgress` স্কিমা, `evaluateCertificationEligibility`, Admin batch-roster গ্রিড API ও UI)।

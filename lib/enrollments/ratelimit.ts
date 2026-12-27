@@ -17,8 +17,9 @@ function getRateLimitStore(): Map<string, RateLimitEntry> {
 }
 
 /**
- * Checks lightweight in-memory rate limit keyed by IP + route.
+ * Checks lightweight in-memory rate limit keyed by IP/actor + route.
  * Returns null if within limit, or NextResponse with 429 if rate limited.
+ * shortcut: in-memory Map resets per serverless instance and trusts first X-Forwarded-For IP, upgrade to Redis/Upstash for multi-instance prod.
  */
 export function rateLimit(
   request: NextRequest,

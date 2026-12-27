@@ -6,6 +6,8 @@ import { connectMongo } from "@/lib/db/mongoose";
 import { getSessionUser } from "@/lib/auth/session";
 import { hashPassword } from "@/lib/auth/password";
 import { UserModel } from "@/lib/auth/userModel";
+import { BatchModel } from "@/lib/batches/model";
+import { releaseStudentBatchSeat } from "@/lib/batches/service";
 import type { PublicUserDto } from "@/lib/auth/schemas";
 import type { EnrollmentDocument, EnrollmentStatus } from "@/lib/enrollments/types";
 
@@ -119,16 +121,18 @@ export function hasValidOrigin(request: NextRequest): boolean {
   }
 
   const configuredBase = process.env.APP_BASE_URL;
-  const expectedOrigin = configuredBase
-    ? (() => {
-        try {
-          return new URL(configuredBase).origin;
-        } catch {
-          return null;
-        }
-      })()
-    : request.nextUrl.origin;
+  let expectedOrigin: string | null = null;
+  if (configuredBase) {
+    try {
+      expectedOrigin = new URL(configuredBase).origin;
+    } catch {
+      expectedOrigin = null;
+    }
+  } else if (process.env.NODE_ENV !== "production") {
+    expectedOrigin = request.nextUrl.origin;
+  }
 
+  // প্রোডাকশনে APP_BASE_URL অনুপস্থিত বা অবৈধ হলে fail-closed
   return expectedOrigin !== null && origin === expectedOrigin;
 }
 
@@ -541,12 +545,44 @@ export async function updateAdminEnrollmentStatus(
   if (input.status === "WITHDRAWN" && updated.linkedUserId) {
     const linkedUserObjectId = toObjectId(String(updated.linkedUserId));
     if (linkedUserObjectId) {
-      const deactivated = await UserModel.updateOne(
-        { _id: linkedUserObjectId, role: "STUDENT", isActive: true },
-        { $set: { isActive: false } }
-      );
-      if (deactivated.modifiedCount === 1) {
+      // ট্রানজ্যাকশনের মাধ্যমে isActive: false, batchId: null ও studentCount ডিক্রিমেন্ট একসাথে সম্পন্ন করা
+      let deactivated = false;
+      let releasedBatchId: string | null = null;
+      const session = await mongoose.startSession();
+      try {
+        await session.withTransaction(async () => {
+          deactivated = false;
+          releasedBatchId = null;
+          const previous = await UserModel.findOneAndUpdate(
+            { _id: linkedUserObjectId, role: "STUDENT", isActive: true },
+            { $set: { isActive: false, batchId: null } },
+            { returnDocument: "before", projection: { batchId: 1 }, session }
+          ).lean<{ batchId?: mongoose.Types.ObjectId | null } | null>();
+
+          if (!previous) return;
+
+          deactivated = true;
+          if (previous.batchId) {
+            await BatchModel.updateOne(
+              { _id: previous.batchId, studentCount: { $gt: 0 } },
+              { $inc: { studentCount: -1 } },
+              { session }
+            );
+            releasedBatchId = previous.batchId.toString();
+          }
+        });
+      } finally {
+        await session.endSession();
+      }
+
+      if (!deactivated) {
+        // আগেই নিষ্ক্রিয় থাকলে স্টেল batchId পরিষ্কার করা
+        ({ releasedBatchId } = await releaseStudentBatchSeat(linkedUserObjectId));
+      }
+
+      if (deactivated || releasedBatchId) {
         const deactivatedAt = new Date().toISOString();
+        const seatNote = releasedBatchId ? ` Batch seat released (${releasedBatchId}).` : "";
         await col.updateOne(
           { _id: objectId },
           {
@@ -556,7 +592,7 @@ export async function updateAdminEnrollmentStatus(
                 event: "STUDENT_ACCOUNT_DEACTIVATED",
                 actor: `ADMIN:${adminUser.id}`,
                 at: deactivatedAt,
-                summary: "Linked student account soft-deactivated due to enrollment withdrawal.",
+                summary: `Linked student account soft-deactivated due to enrollment withdrawal.${seatNote}`,
               },
             },
           }
@@ -589,14 +625,40 @@ export async function deactivateLinkedStudentUser(
     return { ok: false, code: "NO_LINKED_USER" };
   }
 
-  const res = await UserModel.updateOne(
-    { _id: linkedUserObjectId, role: "STUDENT", isActive: true },
-    { $set: { isActive: false } }
-  );
+  // ট্রানজ্যাকশনের মাধ্যমে isActive: false, batchId: null ও studentCount ডিক্রিমেন্ট একসাথে সম্পন্ন করা
+  let deactivated = false;
+  let releasedBatchId: string | null = null;
+  const session = await mongoose.startSession();
+  try {
+    await session.withTransaction(async () => {
+      deactivated = false;
+      releasedBatchId = null;
+      const previous = await UserModel.findOneAndUpdate(
+        { _id: linkedUserObjectId, role: "STUDENT", isActive: true },
+        { $set: { isActive: false, batchId: null } },
+        { returnDocument: "before", projection: { batchId: 1 }, session }
+      ).lean<{ batchId?: mongoose.Types.ObjectId | null } | null>();
 
-  if (res.modifiedCount !== 1) {
+      if (!previous) return;
+
+      deactivated = true;
+      if (previous.batchId) {
+        await BatchModel.updateOne(
+          { _id: previous.batchId, studentCount: { $gt: 0 } },
+          { $inc: { studentCount: -1 } },
+          { session }
+        );
+        releasedBatchId = previous.batchId.toString();
+      }
+    });
+  } finally {
+    await session.endSession();
+  }
+
+  if (!deactivated) {
     return { ok: false, code: "ALREADY_DEACTIVATED" };
   }
+  const seatNote = releasedBatchId ? ` Batch seat released (${releasedBatchId}).` : "";
 
   const now = new Date().toISOString();
   await col.updateOne(
@@ -608,7 +670,7 @@ export async function deactivateLinkedStudentUser(
           event: "STUDENT_ACCOUNT_DEACTIVATED",
           actor: `ADMIN:${adminUser.id}`,
           at: now,
-          summary: "Linked student account soft-deactivated (isActive=false).",
+          summary: `Linked student account soft-deactivated (isActive=false).${seatNote}`,
         },
       },
     }

@@ -20,6 +20,7 @@ export interface SessionPayload {
   role: UserRole;
   mcp: boolean; // mustChangePassword ফ্ল্যাগ
   iat: number;
+  iatMs?: number; // একই সেকেন্ডে পাসওয়ার্ড পরিবর্তনের সাথে নিখুঁত তুলনার জন্য
   exp: number;
 }
 
@@ -60,16 +61,17 @@ async function getSigningKey(): Promise<CryptoKey> {
 
 /** সেশন টোকেন (JWT স্টাইল) সাইন করে */
 export async function signSessionToken(
-  payload: Omit<SessionPayload, "iat" | "exp">
+  payload: Omit<SessionPayload, "iat" | "iatMs" | "exp">
 ): Promise<string> {
   const secret = process.env.SESSION_SECRET;
   if (!secret) {
     throw new Error("SESSION_SECRET environment variable is missing");
   }
 
-  const iat = Math.floor(Date.now() / 1000);
+  const iatMs = Date.now();
+  const iat = Math.floor(iatMs / 1000);
   const exp = iat + SESSION_MAX_AGE_SECONDS;
-  const fullPayload: SessionPayload = { ...payload, iat, exp };
+  const fullPayload: SessionPayload = { ...payload, iat, iatMs, exp };
 
   const header = { alg: "HS256", typ: "JWT" };
   const encodedHeader = base64UrlEncode(JSON.stringify(header));
@@ -180,13 +182,18 @@ export async function getSessionUser(): Promise<PublicUserDto | null> {
       return null;
     }
 
-    // পাসওয়ার্ড পরিবর্তনের সময় টোকেন ইস্যু সময়ের চেয়ে পরে হলে সেশন ইনভ্যালিড হবে
+    // পাসওয়ার্ড পরিবর্তনের সময় টোকেন ইস্যু সময়ের সমান বা পরে হলে সেশন ইনভ্যালিড হবে
     if (user.passwordChangedAt) {
-      const passwordChangedEpoch = Math.floor(
-        new Date(user.passwordChangedAt).getTime() / 1000
-      );
-      if (passwordChangedEpoch > payload.iat) {
-        return null;
+      const passwordChangedMs = new Date(user.passwordChangedAt).getTime();
+      if (typeof payload.iatMs === "number") {
+        if (passwordChangedMs >= payload.iatMs) {
+          return null;
+        }
+      } else {
+        const passwordChangedEpoch = Math.floor(passwordChangedMs / 1000);
+        if (passwordChangedEpoch >= payload.iat) {
+          return null;
+        }
       }
     }
 

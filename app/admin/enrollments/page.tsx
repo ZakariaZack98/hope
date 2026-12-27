@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import Pill from "@/components/ui/Pill";
+import AdminNav from "@/components/admin/AdminNav";
 import AdminEnrollmentsClient from "@/components/admin/AdminEnrollmentsClient";
 
 export default async function AdminEnrollmentsPage() {
@@ -35,6 +36,8 @@ export default async function AdminEnrollmentsPage() {
             Signed in as <span className="font-semibold text-[#2B1B24]">{user.email}</span>
           </p>
         </header>
+
+        <AdminNav />
 
         <AdminEnrollmentsClient />
       </div>
