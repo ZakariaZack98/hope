@@ -96,15 +96,22 @@ const floatPillRight = {
   transition: { duration: 4.2, repeat: Infinity, ease: "easeInOut" as const },
 };
 
-export default function Hero() {
+// হিরো কম্পোনেন্টের প্রপস: হিরোর নিচে স্ক্রলযোগ্য কন্টেন্ট (যেমন ১৬-সপ্তাহের জার্নি) রেন্ডার করতে children গ্রহণ করে
+export interface HeroProps {
+  children?: React.ReactNode;
+}
+
+export default function Hero({ children }: HeroProps) {
   const stage = useStage();
 
   return (
     <MotionConfig reducedMotion="never">
       <SnapSection
         id="hero"
-        className="bg-transparent pt-16 pb-8 sm:pt-20 sm:pb-12 md:min-h-[90svh] md:pt-[72px] md:pb-6 lg:min-h-0 lg:pt-[64px] lg:pb-6 xl:pt-16 xl:pb-8 overflow-x-clip"
+        scrollable
+        className="bg-transparent overflow-x-clip"
       >
+        <div className="min-h-[100svh] lg:min-h-[100dvh] flex flex-col justify-center pt-16 pb-8 sm:pt-20 sm:pb-12 md:pt-[72px] md:pb-6 lg:pt-[64px] lg:pb-6 xl:pt-16 xl:pb-8">
         <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8 md:gap-9 lg:gap-4 xl:gap-6">
             {/* Left Column: Programme Pill + Stacked Serif Headline */}
@@ -251,6 +258,10 @@ export default function Hero() {
             </div>
           </div>
         </div>
+        </div>
+
+        {/* হিরোর নিচে স্ক্রল-স্ন্যাপ ছাড়াই সরাসরি স্ক্রলযোগ্য সেকশন (যেমন ১৬-সপ্তাহের জার্নি) */}
+        {children}
       </SnapSection>
     </MotionConfig>
   );

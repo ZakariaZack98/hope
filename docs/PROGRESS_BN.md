@@ -22,6 +22,10 @@
 
 ## সম্পন্ন ফেজসমূহ
 
+### ✅ Phase 0 — এনরলমেন্ট সিকিউরিটি হার্ডেনিং ও MongoDB মাইগ্রেশন
+- **স্কিমা ও সিকিউরিটি:** এনরলমেন্ট ফর্ম, Zod ভ্যালিডেশন, `whatsappOtp.verified` সার্ভার-ওনড রাখা, টোকেন-গেটেড কনসেন্ট স্ট্যাটাস/সাবমিশন, অ্যাটমিক কনসেন্ট স্টেট ট্রানজিশন, `APP_BASE_URL` allowlist, রেট লিমিটার (`lib/enrollments/ratelimit.ts`) এবং PII রিড্যাকশন (`lib/enrollments/redaction.ts`)।
+- **MongoDB সংযোগ ও রিপোজিটরি:** শেয়ার্ড Mongoose কানেকশনের ওপর `lib/enrollments/mongoRepository.ts` এবং ইনডেক্স স্পেসিফিকেশন (`lib/enrollments/indexes.ts`)।
+
 ### ✅ Phase 1 — Authentication, Sessions, RBAC ও First-Login Password Change
 - **ডেটাবেস ও মডেল:**
   - `lib/db/mongoose.ts`: ক্যাশড Mongoose কানেকশন (`connectMongo()`), পুলিং এবং `MONGODB_URI` চেক।
@@ -58,5 +62,24 @@
 
 ---
 
-## পরবর্তী করণীয় (Phase 3)
+## ব্লুপ্রিন্ট বনাম বাস্তব কোডের সামঞ্জস্য নোট
+
+`HOPE_BACKEND_BLUEPRINT.md`-এর কিছু নাম/কনভেনশন বাস্তব কোডবেসে নিচের মতো করে ব্যবহৃত হচ্ছে:
+- `lib/db/mongodb.ts` → `lib/db/mongoose.ts`
+- `/api/auth/me` → `/api/auth/session`
+- `middleware.ts` → `proxy.ts` (Next.js 16)
+- `emailOrUsername` → `email`
+- `REJECTED` → `REVIEW_REQUIRED` / `WITHDRAWN` / `LINK_EXPIRED`
+
+## প্রি-ফেজ-৩ সিকিউরিটি ফিক্স ও অনুমোদিত নিয়মাবলী
+
+### প্রি-ফেজ-৩ সিকিউরিটি ফিক্স (সম্পন্ন)
+- `components/auth/LoginForm.tsx`: `next` রিডাইরেক্টে প্রোটোকল-রিলেটিভ (`//`, `\\`) বা নন-রিলেটিভ স্কিম ব্লক করে কেবল নিরাপদ রিলেটিভ পাথ অনুমোদন করা হয়েছে।
+- `app/admin/page.tsx` ও `app/admin/enrollments/page.tsx`: `proxy.ts`-এর পাশাপাশি সার্ভার-সাইডেও `mustChangePassword` চেক যোগ করা হয়েছে (ডিফেন্স-ইন-ডেপথ)।
+- `lib/admin/enrollments.ts`: `hasValidOrigin()`-এ মিউটেটিং রিকোয়েস্টের (`POST`/`PUT`/`PATCH`/`DELETE`) ক্ষেত্রে `Origin` হেডার অনুপস্থিত থাকলে তা প্রত্যাখ্যান (`403 INVALID_ORIGIN`) করা হয়েছে।
+
+### পরবর্তী করণীয় (Phase 3) — অনুমোদিত নীতিমালা
 - Batches (সর্বোচ্চ ১৫ জন শিক্ষার্থী), Class Schedules (Zoom/Meet লিংক ও পাসকোডসহ) এবং Notices এর Mongoose স্কিমা, Admin CRUD API ও UI তৈরি করা।
+- **(a) উইথড্র / soft-deactivate করলে ব্যাচ সিট:** Phase 3-এ ব্যাচ অ্যাসাইনমেন্ট চালু হওয়ার পর কোনো স্টুডেন্টকে `WITHDRAWN` বা soft-deactivate করলে `users.batchId` ক্লিয়ার করে অ্যাটমিকভাবে `batches.studentCount` ডিক্রিমেন্ট করা হবে; তবে `enrollments`, কনসেন্ট রেকর্ড ও অডিট ইতিহাস অক্ষুণ্ণ থাকবে।
+- **(b) শিডিউল ইউনিকনেস:** `(batchId, type, classNumber)` ইউনিক কনস্ট্রেইন্ট কেবল বাতিল-নয় (`status !== "CANCELLED"`) এমন `ONLINE` ক্লাসের ক্ষেত্রে প্রযোজ্য হবে (যাতে একই ব্যাচে ৫ জন করে একাধিক `PRACTICAL` গ্রুপ ও `CAMP` সেশন রাখা যায়)।
+- **(c) নোটিশ আর্কিটেকচার:** নোটিশে কোনো হার্ড-ডিলিট থাকবে না; কেবল soft-archive (`isArchived: true`) ব্যবহার করা হবে।

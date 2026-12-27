@@ -1,9 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import SnapSection, { useSectionActive } from "./SnapSection";
+import { SectionActiveContext, useSectionActive } from "./SnapSection";
 import { useStage } from "./SectionStage";
 import StaggerItem from "./StaggerItem";
 
@@ -321,11 +321,50 @@ function SafeguardingCard({ pillar }: { pillar: PillarData }) {
 }
 
 export default function Safeguarding() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const stage = useStage();
+  const isParentActive = useSectionActive();
+  const [hasEntered, setHasEntered] = useState(false);
+
+  // সেকশনটি স্ক্রল করে ভিউপোর্টে এলেই কেবল অ্যানিমেশন ট্রিগার হবে (অন্য স্টেজে গেলে রিসেট হবে)
+  useEffect(() => {
+    if (!isParentActive || stage?.phase === "gap") {
+      setHasEntered(false);
+      return;
+    }
+
+    const el = sectionRef.current;
+    if (!el || stage?.phase !== "enter") return;
+
+    const scrollRoot = el.closest('[data-scrollable="true"]');
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setHasEntered(true);
+          observer.disconnect();
+        }
+      },
+      {
+        root: scrollRoot ?? null,
+        threshold: 0.12,
+      }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isParentActive, stage?.phase]);
+
+  // প্যারেন্ট অ্যাক্টিভ এবং ভিউপোর্টে দৃশ্যমান হলে তবেই অ্যানিমেশন চালু হবে
+  const isSafeguardingActive = isParentActive && hasEntered;
+
+  // বেনিফিটস সেকশনের নিচে একই স্ক্রলযোগ্য স্টেজে সংযুক্ত (shrink-0 ও overflow-clip দিয়ে ওভারল্যাপ রোধ করা হয়েছে)
   return (
-    <SnapSection
-      id="safeguarding"
-      className="safeguarding-section bg-transparent min-h-[100svh] pt-[62px] pb-3 md:pt-[72px] md:pb-5 lg:min-h-0 lg:py-24 flex flex-col justify-center overflow-x-clip"
-    >
+    <SectionActiveContext.Provider value={isSafeguardingActive}>
+      <section
+        ref={sectionRef}
+        id="safeguarding"
+        className="safeguarding-section relative w-full shrink-0 bg-transparent min-h-[100svh] pt-20 pb-14 sm:pt-24 sm:pb-16 md:pt-28 md:pb-20 lg:min-h-0 lg:pt-32 lg:pb-24 xl:pt-36 xl:pb-28 flex flex-col justify-center overflow-clip"
+      >
       <div className="relative max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 w-full">
         {/* Main Hub-and-Spoke Layout (stacked cleanly on mobile) */}
         <div className="relative">
@@ -543,6 +582,7 @@ export default function Safeguarding() {
           </a>
         </StaggerItem>
       </div>
-    </SnapSection>
+      </section>
+    </SectionActiveContext.Provider>
   );
 }

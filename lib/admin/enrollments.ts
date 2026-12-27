@@ -103,15 +103,20 @@ function toObjectId(id: string): mongoose.Types.ObjectId | null {
   return new mongoose.Types.ObjectId(id);
 }
 
+const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+
 /**
- * Verifies same-origin for mutating admin requests as CSRF defense-in-depth.
+ * মিউটেটিং অ্যাডমিন রিকোয়েস্টের জন্য exact same-origin যাচাই করে (CSRF প্রতিরোধে)।
+ * POST/PUT/PATCH/DELETE রিকোয়েস্টে Origin হেডার না থাকলে তা প্রত্যাখ্যান করা হয়।
  */
 export function hasValidOrigin(request: NextRequest): boolean {
   const secFetchSite = request.headers.get("sec-fetch-site");
   if (secFetchSite === "cross-site") return false;
 
   const origin = request.headers.get("origin");
-  if (!origin) return true;
+  if (!origin) {
+    return !MUTATING_METHODS.has(request.method.toUpperCase());
+  }
 
   const configuredBase = process.env.APP_BASE_URL;
   const expectedOrigin = configuredBase

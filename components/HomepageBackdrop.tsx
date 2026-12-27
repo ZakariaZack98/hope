@@ -73,6 +73,18 @@ export const SECTION_THEMES: SectionTheme[] = [
     },
   },
   {
+    id: "benefits",
+    gradientClass: "bg-[#FFF5F7]",
+    primaryBlob: {
+      colorClass: "bg-[#C85A7F]/22",
+      transformClass: "-translate-x-[20vw] -translate-y-[16vh] scale-[1.0]",
+    },
+    secondaryBlob: {
+      colorClass: "bg-[#931248]/18",
+      transformClass: "translate-x-[24vw] translate-y-[18vh] scale-[0.95]",
+    },
+  },
+  {
     id: "orientation",
     gradientClass:
       "bg-[radial-gradient(ellipse_at_50%_40%,#FBE6EF_0%,#FDF5F8_54%,#FFFAFC_100%)]",

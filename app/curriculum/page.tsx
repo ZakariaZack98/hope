@@ -4,9 +4,9 @@ import Link from "next/link";
 import Pill from "@/components/ui/Pill";
 import Button from "@/components/ui/Button";
 import CurriculumReveal from "@/components/curriculum/CurriculumReveal";
+import ProgramStructureGlance from "@/components/curriculum/ProgramStructureGlance";
 import {
   HERO_PILLS,
-  STRUCTURE_ITEMS,
   TIMELINE_SEGMENTS,
   CLASSES,
   PRACTICALS,
@@ -200,34 +200,7 @@ export default function CurriculumPage() {
 
         {/* Section 1: Program Structure at a Glance */}
         <CurriculumReveal delay={0.05}>
-          <section
-            id="structure"
-            className="scroll-mt-20 relative z-10 rounded-[20px] border border-[#EFE0E6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_8px_28px_-14px_rgba(139,30,79,0.12)]"
-          >
-            <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#6D1036]">
-              Program Structure at a Glance
-            </h2>
-            <p className="mt-1 text-[14px] text-[#5C4A52]">
-              Key architectural pillars governing the 16-week educational journey.
-            </p>
-
-            <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-              {STRUCTURE_ITEMS.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex items-start gap-3 rounded-xl border border-[#EFE0E6] bg-[#FFFBFC] p-3.5"
-                >
-                  <div className="mt-0.5 shrink-0 rounded-lg bg-[#FCE8EF] p-2">
-                    {renderIcon(item.icon)}
-                  </div>
-                  <div>
-                    <dt className="text-[13.5px] font-bold text-[#2B1B24]">{item.label}</dt>
-                    <dd className="mt-0.5 text-[13px] text-[#5C4A52] leading-[1.4]">{item.detail}</dd>
-                  </div>
-                </div>
-              ))}
-            </dl>
-          </section>
+          <ProgramStructureGlance id="structure" />
         </CurriculumReveal>
 
         {/* Section 2: How Each 45-Minute Online Class Runs */}

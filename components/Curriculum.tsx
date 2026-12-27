@@ -20,9 +20,9 @@
 // ============================================================================
 import React from "react";
 import { motion, MotionConfig } from "motion/react";
-import SnapSection from "./SnapSection";
 import StaggerItem from "./StaggerItem";
 import CurriculumCard from "./CurriculumCard";
+import ProgramStructureGlance from "./curriculum/ProgramStructureGlance";
 import Button from "./ui/Button";
 
 // Text reveal matching the Hero slogan style: fade + slide-up, staggered per line
@@ -102,9 +102,10 @@ function ArrowRightIcon() {
 export default function Curriculum() {
   return (
     <MotionConfig reducedMotion="user">
-    <SnapSection
+    {/* হিরো সেকশনের নিচে সাধারণ স্ক্রলযোগ্য সেকশন (কোনো scroll-snap নেই) */}
+    <section
       id="journey"
-      className="curriculum-section bg-transparent min-h-[100svh] h-screen pt-[64px] pb-3 sm:py-16 md:pt-[72px] md:pb-5 lg:min-h-0 lg:pt-[72px] lg:pb-6 xl:pt-20 xl:pb-8"
+      className="curriculum-section relative bg-transparent pt-8 pb-14 sm:pt-12 sm:pb-16 md:pt-12 md:pb-20 lg:pt-14 lg:pb-24 xl:pt-16 xl:pb-28"
     >
       <div className="relative max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 w-full">
         {/* Section Header */}
@@ -304,8 +305,13 @@ export default function Curriculum() {
           </StaggerItem>
         </div>
 
+        {/* Program Structure at a Glance — ১৬-সপ্তাহের কার্ডের নিচে এবং Explore/Download বাটনের ঠিক উপরে */}
+        <StaggerItem order={5} exitOrder={0} preset="fadeUp" className="mb-6 sm:mb-8 lg:mb-10 max-w-6xl mx-auto">
+          <ProgramStructureGlance />
+        </StaggerItem>
+
         {/* Bottom CTA & Certificate / Student Preview Area */}
-        <StaggerItem order={5} exitOrder={0} preset="fadeUp">
+        <StaggerItem order={6} exitOrder={0} preset="fadeUp">
           <div className="curriculum-footer flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-4 lg:gap-6 pt-2 md:pt-3 xl:pt-4 border-t border-[#F2DCE5]/60 max-w-6xl mx-auto">
             {/* Left / Center CTA */}
             <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
@@ -363,7 +369,7 @@ export default function Curriculum() {
           </div>
         </StaggerItem>
       </div>
-    </SnapSection>
+    </section>
     </MotionConfig>
   );
 }

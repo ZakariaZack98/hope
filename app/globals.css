@@ -142,10 +142,10 @@ header[data-theme="dark"] .navbar-nav-indicator {
   .curriculum-footer {
     padding-top: 0.75rem !important;
   }
-  /* Safeguarding section: fill viewport naturally on <= 820px laptops without squeezing */
+  /* Safeguarding section: safe vertical clearance under Benefits on <= 820px laptops */
   .safeguarding-section {
-    padding-top: 4.5rem !important;
-    padding-bottom: 1.25rem !important;
+    padding-top: 7.5rem !important;
+    padding-bottom: 3rem !important;
   }
   .safeguarding-col {
     gap: clamp(2.25rem, 6vh, 3.5rem) !important;

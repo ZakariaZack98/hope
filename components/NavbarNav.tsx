@@ -10,8 +10,8 @@ interface NavItem {
   href: string;
 }
 
+// ন্যাভবারের লিঙ্কসমূহ (Programme ট্যাব সরানো হয়েছে)
 const NAV_ITEMS: NavItem[] = [
-  { id: "programme", label: "Programme", href: "#programme" },
   { id: "journey", label: "16-Week Journey", href: "#journey" },
   { id: "safeguarding", label: "Safeguarding", href: "#safeguarding" },
   { id: "fees-and-seats", label: "Fees & Seats", href: "#fees-and-seats" },

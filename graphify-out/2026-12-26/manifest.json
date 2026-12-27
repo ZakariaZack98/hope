@@ -138,21 +138,21 @@
     "semantic_hash": "86b3ed484885342642fa90c7f4328663"
   },
   "next-env.d.ts": {
-    "mtime": 1798197005.2269306,
-    "seen": 1798197044.3995283,
+    "mtime": 1798273695.9388754,
+    "seen": 1798275033.231765,
     "ast_hash": "c7b887684e81cfa5830eeeb7286485f6",
     "semantic_hash": ""
   },
   "next.config.ts": {
-    "mtime": 1798197001.142038,
-    "seen": 1798197044.3995311,
-    "ast_hash": "142a7a1605bf680316c624edee1b8595",
+    "mtime": 1798273539.1188502,
+    "seen": 1798275033.2317662,
+    "ast_hash": "6dd1e2bb9f9ed00614b9762775bbba64",
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1798184751.607157,
-    "seen": 1798197044.399534,
-    "ast_hash": "7ed26862a5e1c817c0d367bd01fc366f",
+    "mtime": 1798267148.2210064,
+    "seen": 1798275033.2317677,
+    "ast_hash": "9d7a003aeea39de21f84d87eec9326fc",
     "semantic_hash": ""
   },
   "postcss.config.js": {
@@ -456,33 +456,27 @@
     "semantic_hash": ""
   },
   "app/api/enrollments/[id]/consent-status/route.ts": {
-    "mtime": 1798185433.6948807,
-    "seen": 1798197044.399292,
-    "ast_hash": "0e063d2e896ecc879b3c306511c7b082",
+    "mtime": 1798197840.234109,
+    "seen": 1798275033.2316487,
+    "ast_hash": "7b8eb202dc70d5134d3321690c601b16",
     "semantic_hash": ""
   },
   "app/api/enrollments/[id]/guardian-consent/route.ts": {
-    "mtime": 1798187770.5826244,
-    "seen": 1798197044.3992972,
-    "ast_hash": "0c0a5ddbfd73b994e60fdc4c4f7a2908",
-    "semantic_hash": ""
-  },
-  "app/api/enrollments/debug/route.ts": {
-    "mtime": 1798189483.2398763,
-    "seen": 1798197044.3993003,
-    "ast_hash": "9631f71d872d11dba6f0dd90b435d7c1",
+    "mtime": 1798197883.9431007,
+    "seen": 1798275033.2316508,
+    "ast_hash": "bb209b4df38b9497fbdd1b30755333a8",
     "semantic_hash": ""
   },
   "app/api/enrollments/route.ts": {
-    "mtime": 1798187770.7029746,
-    "seen": 1798197044.3993034,
-    "ast_hash": "4cc0c691c49ca66505cf2282a267d2bc",
+    "mtime": 1798197833.1113665,
+    "seen": 1798275033.2316523,
+    "ast_hash": "0568966eb350373d67d974c793499eff",
     "semantic_hash": ""
   },
   "app/enroll/consent/[id]/page.tsx": {
-    "mtime": 1798196950.248641,
-    "seen": 1798197044.399315,
-    "ast_hash": "a1398535e9097b78e985c2d3cdc594a8",
+    "mtime": 1798197069.9001775,
+    "seen": 1798275033.2316823,
+    "ast_hash": "b1e52d236aa500990ad0cb804191074b",
     "semantic_hash": ""
   },
   "app/enroll/page.tsx": {
@@ -528,9 +522,9 @@
     "semantic_hash": ""
   },
   "lib/enrollments/inMemoryRepository.ts": {
-    "mtime": 1798189416.229647,
-    "seen": 1798197044.3994708,
-    "ast_hash": "a988cca5238b6e6c12769da68e86fc72",
+    "mtime": 1798197425.843384,
+    "seen": 1798275033.2317512,
+    "ast_hash": "ad380e51f811ad340c2106ec6d273b3f",
     "semantic_hash": ""
   },
   "lib/enrollments/indexes.ts": {
@@ -552,33 +546,207 @@
     "semantic_hash": ""
   },
   "lib/enrollments/repository.ts": {
-    "mtime": 1798189455.1163745,
-    "seen": 1798197044.399482,
-    "ast_hash": "33c79878b0dcea9698c3e3949306f473",
+    "mtime": 1798270639.300537,
+    "seen": 1798275033.2317598,
+    "ast_hash": "22a7a085f8f1c49745c3eb306807efc2",
     "semantic_hash": ""
   },
   "lib/enrollments/schemas.ts": {
-    "mtime": 1798195871.8615227,
-    "seen": 1798197044.3995194,
-    "ast_hash": "2fc6525eee5a36ff72695f56b5e9b0af",
+    "mtime": 1798197485.3009703,
+    "seen": 1798275033.2317612,
+    "ast_hash": "ee004f7876c5e74575de72d4280fd2c6",
     "semantic_hash": ""
   },
   "lib/enrollments/service.ts": {
-    "mtime": 1798196928.8165388,
-    "seen": 1798197044.3995225,
-    "ast_hash": "d2bdf4973ff80d54d41dd943c7df7138",
+    "mtime": 1798197607.278015,
+    "seen": 1798275033.2317624,
+    "ast_hash": "5f34f7ffc395a80727af0605ca3228f2",
     "semantic_hash": ""
   },
   "lib/enrollments/types.ts": {
-    "mtime": 1798195973.6622949,
-    "seen": 1798197044.3995252,
-    "ast_hash": "52803a4c34f093d873605011db5f42de",
+    "mtime": 1798272373.841014,
+    "seen": 1798275033.2317636,
+    "ast_hash": "a99e71e9e3af2299141422279b511904",
+    "semantic_hash": ""
+  },
+  "app/admin/enrollments/page.tsx": {
+    "mtime": 1798272444.5023096,
+    "seen": 1798275033.231631,
+    "ast_hash": "19579f7b2f9f507551e95b5c948d681e",
+    "semantic_hash": ""
+  },
+  "app/admin/page.tsx": {
+    "mtime": 1798272450.1270633,
+    "seen": 1798275033.231635,
+    "ast_hash": "5e2d1511868b7d58b8e0c6ff4822e6a7",
+    "semantic_hash": ""
+  },
+  "app/api/admin/enrollments/[id]/approve/route.ts": {
+    "mtime": 1798273588.841838,
+    "seen": 1798275033.2316372,
+    "ast_hash": "46a9f72d835243a4a899390d03153c15",
+    "semantic_hash": ""
+  },
+  "app/api/admin/enrollments/[id]/deactivate/route.ts": {
+    "mtime": 1798273588.9102776,
+    "seen": 1798275033.2316384,
+    "ast_hash": "d476b54f2e9081dab59358b3d8a5bd1a",
+    "semantic_hash": ""
+  },
+  "app/api/admin/enrollments/[id]/route.ts": {
+    "mtime": 1798273588.771062,
+    "seen": 1798275033.23164,
+    "ast_hash": "14639b0b9b77ef218052b1892e292831",
+    "semantic_hash": ""
+  },
+  "app/api/admin/enrollments/route.ts": {
+    "mtime": 1798273588.7036748,
+    "seen": 1798275033.231641,
+    "ast_hash": "816bee2766a0f7a946317b80548318a0",
+    "semantic_hash": ""
+  },
+  "app/api/auth/change-password/route.ts": {
+    "mtime": 1798268766.7955356,
+    "seen": 1798275033.2316425,
+    "ast_hash": "6927f8910b61bdef1ea7cbbeef504711",
+    "semantic_hash": ""
+  },
+  "app/api/auth/login/route.ts": {
+    "mtime": 1798268664.4447596,
+    "seen": 1798275033.2316437,
+    "ast_hash": "79c1bdd6c79d65c744de60840cea1e5a",
+    "semantic_hash": ""
+  },
+  "app/api/auth/logout/route.ts": {
+    "mtime": 1798268739.3559432,
+    "seen": 1798275033.231645,
+    "ast_hash": "621b27aea971f0631889e230813dfef1",
+    "semantic_hash": ""
+  },
+  "app/api/auth/session/route.ts": {
+    "mtime": 1798268743.183964,
+    "seen": 1798275033.2316465,
+    "ast_hash": "7f4b86fcb73f0ea9b59290a4b9865923",
+    "semantic_hash": ""
+  },
+  "app/change-password/page.tsx": {
+    "mtime": 1798268857.5451255,
+    "seen": 1798275033.2316785,
+    "ast_hash": "9b6de74243b6cd735845bca0ff832dc4",
+    "semantic_hash": ""
+  },
+  "app/login/page.tsx": {
+    "mtime": 1798268849.107482,
+    "seen": 1798275033.23169,
+    "ast_hash": "5a2fe05bd7455d0d72d58be3209400e1",
+    "semantic_hash": ""
+  },
+  "components/admin/AdminEnrollmentsClient.tsx": {
+    "mtime": 1798272444.8874967,
+    "seen": 1798275033.2317235,
+    "ast_hash": "83d8a411c0fbfcc17e383e62d39079d0",
+    "semantic_hash": ""
+  },
+  "components/auth/ChangePasswordForm.tsx": {
+    "mtime": 1798268853.9413104,
+    "seen": 1798275033.231725,
+    "ast_hash": "33ec66e4cee52bbe32e03d747da1dc42",
+    "semantic_hash": ""
+  },
+  "components/auth/LoginForm.tsx": {
+    "mtime": 1798268775.4697986,
+    "seen": 1798275033.2317264,
+    "ast_hash": "12e4ac400b4b067a15f54e0070a58120",
+    "semantic_hash": ""
+  },
+  "lib/admin/enrollments.ts": {
+    "mtime": 1798273567.4794617,
+    "seen": 1798275033.2317433,
+    "ast_hash": "5f235db221b36317ccdf68b442343171",
+    "semantic_hash": ""
+  },
+  "lib/auth/password.ts": {
+    "mtime": 1798268613.7883446,
+    "seen": 1798275033.2317445,
+    "ast_hash": "138b803575d70a66246bce64746aa33d",
+    "semantic_hash": ""
+  },
+  "lib/auth/schemas.ts": {
+    "mtime": 1798268654.4633443,
+    "seen": 1798275033.2317457,
+    "ast_hash": "f47f8ffac97b496c9368c84681d1b2b9",
+    "semantic_hash": ""
+  },
+  "lib/auth/session.ts": {
+    "mtime": 1798273538.9213355,
+    "seen": 1798275033.2317472,
+    "ast_hash": "292d512fc0517f3efbe2dbcbb3059917",
+    "semantic_hash": ""
+  },
+  "lib/auth/userModel.ts": {
+    "mtime": 1798272374.039222,
+    "seen": 1798275033.2317483,
+    "ast_hash": "2527e941577850f34d441ded613e94c2",
+    "semantic_hash": ""
+  },
+  "lib/db/mongoose.ts": {
+    "mtime": 1798271007.9674287,
+    "seen": 1798275033.2317495,
+    "ast_hash": "36b48ac0512fbf71916ac112223374fb",
+    "semantic_hash": ""
+  },
+  "lib/enrollments/mongoRepository.ts": {
+    "mtime": 1798273539.328748,
+    "seen": 1798275033.231754,
+    "ast_hash": "c3a41d0e260a8a8cd6f0aab974d5946c",
+    "semantic_hash": ""
+  },
+  "lib/enrollments/ratelimit.ts": {
+    "mtime": 1798197788.4082675,
+    "seen": 1798275033.2317567,
+    "ast_hash": "9e67edc6ce95a9b8b31e1593e7b5374e",
+    "semantic_hash": ""
+  },
+  "proxy.ts": {
+    "mtime": 1798268770.7687583,
+    "seen": 1798275033.2317703,
+    "ast_hash": "7af9bba9edbdd2eebcc4fa672ae55f18",
+    "semantic_hash": ""
+  },
+  "scripts/seed-admin.ts": {
+    "mtime": 1798268895.9529116,
+    "seen": 1798275033.2317717,
+    "ast_hash": "0f814e9399486c7e70b1f3a1e7228e53",
+    "semantic_hash": ""
+  },
+  "HOPE_BACKEND_BLUEPRINT.md": {
+    "mtime": 1798264098.97212,
+    "seen": 1798275033.2317805,
+    "ast_hash": "e97245929ca83ea335b5403f91865367",
+    "semantic_hash": ""
+  },
+  "docs/PROGRESS_BN.md": {
+    "mtime": 1798274433.0820093,
+    "seen": 1798275033.2317822,
+    "ast_hash": "6c6134f1fac58302d4a93f8a86b02447",
+    "semantic_hash": ""
+  },
+  "hope_by_aff_backend_feature_blueprint.md": {
+    "mtime": 1798264098.97212,
+    "seen": 1798275033.2318144,
+    "ast_hash": "e97245929ca83ea335b5403f91865367",
+    "semantic_hash": ""
+  },
+  "security_audit_reports/phase-2-audit-report.md": {
+    "mtime": 1798274175.712061,
+    "seen": 1798275033.2318156,
+    "ast_hash": "af26c8b1044a9a049345dd2491c2a9ca",
     "semantic_hash": ""
   },
   "package-lock.json": {
-    "mtime": 1798184751.6508033,
-    "seen": 1798197044.399676,
-    "ast_hash": "ce3d15b4b7197a767eb4b27dcc53fb3d",
+    "mtime": 1798267148.276329,
+    "seen": 1798275033.2318366,
+    "ast_hash": "ade61e8dd3855942afaed7459e5371fb",
     "semantic_hash": ""
   }
 }

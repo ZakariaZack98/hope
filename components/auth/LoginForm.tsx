@@ -8,6 +8,28 @@ import React, { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Button from "@/components/ui/Button";
 
+/** কেবল নিরাপদ রিলেটিভ অ্যাপ পাথ অনুমোদন করে (প্রোটোকল-রিলেটিভ বা বাইরের স্কিম ব্লক করে) */
+function getSafeRedirectPath(raw: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (
+    !trimmed.startsWith("/") ||
+    trimmed.startsWith("//") ||
+    trimmed.startsWith("/\\") ||
+    trimmed.includes("\\") ||
+    /[\u0000-\u001f\u007f]/.test(trimmed)
+  ) {
+    return null;
+  }
+  try {
+    const parsed = new URL(trimmed, "http://localhost");
+    if (parsed.origin !== "http://localhost") return null;
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch {
+    return null;
+  }
+}
+
 export default function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -59,8 +81,9 @@ export default function LoginForm() {
         return;
       }
 
-      if (nextParam && nextParam.startsWith("/")) {
-        router.push(nextParam);
+      const safeNext = getSafeRedirectPath(nextParam);
+      if (safeNext) {
+        router.push(safeNext);
         router.refresh();
         return;
       }

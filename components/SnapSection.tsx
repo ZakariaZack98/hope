@@ -3,7 +3,7 @@
 import React, { createContext, useContext } from "react";
 import { useStage } from "./SectionStage";
 
-const SectionActiveContext = createContext<boolean>(true);
+export const SectionActiveContext = createContext<boolean>(true);
 
 export function useSectionActive() {
   return useContext(SectionActiveContext);

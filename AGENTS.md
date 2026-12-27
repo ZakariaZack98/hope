@@ -23,4 +23,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Architecture: Keep pages as Server Components. Push `"use client"` to the smallest leaf component that needs browser state or Motion animations.
 - Styling: Use Tailwind utility classes only. Prefer CSS transitions for simple hover states; use Motion only for choreography, scroll reveals, or layout animations.
 - Accessibility: Always respect `prefers-reduced-motion` and keep semantic HTML (`<nav>`, `<header>`, `<main>`).
-- While creating component, use proper commenting to make the code easier to understand while manually editing.
+- While creating any component/functions, use proper commenting in বাংলা to make the code easier to understand while manually editing.

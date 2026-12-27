@@ -90,13 +90,25 @@ export default function SectionStage({
     };
   }, []);
 
-  // Sync initial URL hash (e.g. /#journey) without jumping
+  // পেজ লোড হওয়ার সময় URL hash (যেমন /#journey) অনুযায়ী সঠিক সেকশন দেখানো এবং নেস্টেড অ্যাঙ্করে স্ক্রল করা
   useEffect(() => {
     const hashId = window.location.hash.replace(/^#/, "");
-    if (hashId && sectionIds.includes(hashId)) {
+    if (!hashId) return;
+    if (sectionIds.includes(hashId)) {
       setActiveId(hashId);
       setPhase("enter");
       window.dispatchEvent(new CustomEvent("stagechange", { detail: hashId }));
+      return;
+    }
+    const targetEl = document.getElementById(hashId);
+    const parentSection = targetEl?.closest('[data-scrollable="true"]') as HTMLElement | null;
+    if (parentSection && sectionIds.includes(parentSection.id)) {
+      setActiveId(parentSection.id);
+      setPhase("enter");
+      window.dispatchEvent(new CustomEvent("stagechange", { detail: hashId }));
+      window.setTimeout(() => {
+        targetEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
     }
   }, [sectionIds]);
 
@@ -264,15 +276,36 @@ export default function SectionStage({
       }
     };
 
+    // ইন-পেজ অ্যাঙ্কর লিঙ্কে ক্লিক করলে সরাসরি সেকশন বা স্ক্রলযোগ্য প্যারেন্ট সেকশনের ভেতরে স্মুথলি স্ক্রল করা
     const handleClick = (e: MouseEvent) => {
       const link = (e.target as HTMLElement | null)?.closest(
         'a[href^="#"]'
       ) as HTMLAnchorElement | null;
       if (!link) return;
       const hashId = link.getAttribute("href")?.slice(1);
-      if (hashId && sectionIds.includes(hashId)) {
+      if (!hashId) return;
+      if (sectionIds.includes(hashId)) {
         e.preventDefault();
         goTo(hashId);
+        return;
+      }
+      const targetEl = document.getElementById(hashId);
+      const parentSection = targetEl?.closest('[data-scrollable="true"]') as HTMLElement | null;
+      if (parentSection && sectionIds.includes(parentSection.id)) {
+        e.preventDefault();
+        const isAlreadyActive = activeIdRef.current === parentSection.id;
+        if (isAlreadyActive) {
+          targetEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+          window.history.replaceState(null, "", `#${hashId}`);
+          window.dispatchEvent(new CustomEvent("stagechange", { detail: hashId }));
+        } else {
+          goTo(parentSection.id);
+          window.setTimeout(() => {
+            targetEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+            window.history.replaceState(null, "", `#${hashId}`);
+            window.dispatchEvent(new CustomEvent("stagechange", { detail: hashId }));
+          }, EXIT_MS + GAP_MS + 100);
+        }
       }
     };
 
