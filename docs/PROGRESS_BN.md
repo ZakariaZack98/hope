@@ -2,7 +2,7 @@
 
 এই ফাইলে প্রজেক্টের প্রতিটি ফেজ সম্পন্ন হওয়ার পর আপডেট করা হবে।  
 **মোট ফেজ:** ৭টি (Phase 0 – Phase 6)  
-**সর্বশেষ আপডেট:** ২৭ ডিসেম্বর ২০২৬
+**সর্বশেষ আপডেট:** ২৮ ডিসেম্বর ২০২৬
 
 ## সামগ্রিক অগ্রগতি
 
@@ -12,11 +12,11 @@
 | **Phase 1** | Authentication, Sessions, RBAC ও প্রথম লগইনে পাসওয়ার্ড পরিবর্তন | ✅ সম্পন্ন |
 | **Phase 2** | Admin Enrollment Queue, Atomic Approval ও Student Account Provisioning | ✅ সম্পন্ন |
 | **Phase 3** | Batches, Class Schedules ও Notices (Admin CRUD) | ✅ সম্পন্ন |
-| **Phase 4** | Manual Attendance ও Progress Tracking Engine | ⏳ বাকি |
+| **Phase 4** | Manual Attendance ও Progress Tracking Engine | ✅ সম্পন্ন |
 | **Phase 5** | Student Dashboard ও Profile (batch-scoped) | ⏳ বাকি |
 | **Phase 6** | Certificate Issuance ও Public Verification | ⏳ বাকি |
 
-> **মোট প্রগ্রেস:** ৪ / ৭ ফেজ সম্পন্ন (**~৫৭%**)
+> **মোট প্রগ্রেস:** ৫ / ৭ ফেজ সম্পন্ন (**~৭১%**)
 
 ---
 
@@ -101,5 +101,20 @@
   - `app/admin/notices/page.tsx` + `components/admin/AdminNoticesClient.tsx`
 - **ভেরিফিকেশন:** `tsc --noEmit` (০ এরর), Phase 3 `assert`-ভিত্তিক সেল্ফ-চেক (`ALL_PHASE_3_CHECKS_PASSED`), এবং `next build --webpack` পাস (exit 0)।
 
-### পরবর্তী করণীয় (Phase 4)
-- Manual Attendance ও Progress Tracking Engine (`studentProgress` স্কিমা, `evaluateCertificationEligibility`, Admin batch-roster গ্রিড API ও UI)।
+### ✅ Phase 4 — Manual Attendance ও Progress Tracking Engine
+- **মডেল, প্রগ্রেস ইঞ্জিন ও সার্ভিস লেয়ার:**
+  - `lib/attendance/model.ts`: `attendance` কালেকশন (`batchId`, `scheduleId`, `studentUserId`, `status: PRESENT | ABSENT | LATE | EXCUSED`, প্লেইন-টেক্সট `remarks` max 200, `markedByAdminId`, `markedAt`), `{ scheduleId: 1, studentUserId: 1 }` unique ইনডেক্স, `{ batchId: 1, studentUserId: 1 }`, `{ scheduleId: 1, status: 1 }`, কোনো হার্ড-ডিলিট নেই।
+  - `lib/attendance/progress.ts`: ডাইনামিক প্রগ্রেস ক্যালকুলেশন (`calculateStudentProgress`, `safePercent` zero-division safe), টাইপভিত্তিক (`ONLINE`, `PRACTICAL`, `CAMP`) ও সামগ্রিক হিসাব, `attendanceEligible` থ্রেশহোল্ড (Online ≥ 10, Practical ≥ 4, Camp ≥ 1); `Final Quiz (≥ 60%)` ও স্কিল-চেক আলাদা ফেজে থাকায় `certificateEligible: false` ও `quizPending: true` রাখা হয়েছে।
+  - `lib/attendance/service.ts`: `bulkMarkAttendanceSchema` (`.strict()`, ১–১৫ শিক্ষার্থী, ডুপ্লিকেট ID রিজেকশন), আইডেমপোটেন্ট `bulkWrite` আপসার্ট (`CANCELLED` সেশনে `409 SCHEDULE_CANCELLED`, ক্রস-ব্যাচ/অ্যাডমিন/ইনঅ্যাক্টিভ ইউজারে `400 INVALID_STUDENTS`), এবং স্ট্রিক্ট স্টুডেন্ট DTO প্রজেকশন (`{ id, fullName, email, batchId, isActive }`)।
+- **অ্যাডমিন API রুটসমূহ (`requireAdmin()`, `rateLimit()`, `hasValidOrigin()`, `AUTH_SECURITY_HEADERS`):**
+  - `GET/POST /api/admin/attendance`
+  - `GET /api/admin/progress?batchId=<id>`
+  - `GET /api/admin/progress/[studentId]`
+- **অ্যাডমিন নেভিগেশন ও UI পেজ:**
+  - `components/admin/AdminNav.tsx`: `Attendance` ও `Progress` ট্যাব যুক্ত করা হয়েছে।
+  - `app/admin/attendance/page.tsx` + `components/admin/AdminAttendanceClient.tsx` (ব্যাচ → সেশন সিলেক্টর, `PRESENT/ABSENT/LATE/EXCUSED`, রিমার্কস, `Mark All Present`, সেভ)।
+  - `app/admin/progress/page.tsx` + `components/admin/AdminProgressClient.tsx` (সামারি কার্ড, পার-স্টুডেন্ট টেবিল, সেশনভিত্তিক ইতিহাস মডাল)।
+  - সব তারিখ `DD/MM/YYYY` ফরম্যাটে এবং API এরর `formatApiError()` দিয়ে দেখানো হচ্ছে।
+
+### পরবর্তী করণীয় (Phase 5)
+- Student Dashboard ও Profile (batch-scoped read APIs ও UI)।

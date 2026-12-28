@@ -13,6 +13,8 @@ const NAV_LINKS = [
   { href: "/admin/batches", label: "Batches" },
   { href: "/admin/schedules", label: "Schedules" },
   { href: "/admin/notices", label: "Notices" },
+  { href: "/admin/attendance", label: "Attendance" },
+  { href: "/admin/progress", label: "Progress" },
 ] as const;
 
 export default function AdminNav() {

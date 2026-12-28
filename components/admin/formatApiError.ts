@@ -36,6 +36,7 @@ export function formatApiError(payload: unknown, fallback: string): string {
     error?: unknown;
     message?: unknown;
     fieldErrors?: unknown;
+    formErrors?: unknown;
     details?: unknown;
     issues?: unknown;
   };
@@ -54,6 +55,15 @@ export function formatApiError(payload: unknown, fallback: string): string {
         if (first) {
           parts.push(`${formatFieldLabel(field)}: ${first.trim()}`);
         }
+      }
+    }
+  }
+
+  // Extract concise messages from Zod flatten().formErrors (e.g. .strict() unrecognized keys)
+  if (parts.length === 0 && Array.isArray(data.formErrors)) {
+    for (const msg of data.formErrors) {
+      if (typeof msg === "string" && msg.trim().length > 0) {
+        parts.push(msg.trim());
       }
     }
   }
