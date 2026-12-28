@@ -4,6 +4,10 @@
  */
 const KNOWN_ERROR_MESSAGES: Record<string, string> = {
   BATCH_FULL: "This batch has reached its maximum capacity.",
+  BATCH_ARCHIVED: "This action is not allowed for an archived batch.",
+  CERTIFICATE_ALREADY_ISSUED: "An active certificate has already been issued for this student in this batch.",
+  ALREADY_REVOKED: "This certificate has already been revoked.",
+  CODE_COLLISION: "Generated certificate code collided with an existing record. Please try again.",
   INVALID_ID: "The provided record ID is invalid.",
   INVALID_ORIGIN: "Request blocked due to invalid origin. Please refresh and try again.",
   INVALID_JSON: "The request body could not be read. Please try again.",

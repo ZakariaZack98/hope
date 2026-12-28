@@ -14,9 +14,9 @@
 | **Phase 3** | Batches, Class Schedules ও Notices (Admin CRUD) | ✅ সম্পন্ন |
 | **Phase 4** | Manual Attendance ও Progress Tracking Engine | ✅ সম্পন্ন |
 | **Phase 5** | Student Dashboard ও Profile (batch-scoped) | ✅ সম্পন্ন |
-| **Phase 6** | Certificate Issuance ও Public Verification | ⏳ বাকি |
+| **Phase 6** | Certificate Issuance ও Public Verification | ✅ সম্পন্ন |
 
-> **মোট প্রগ্রেস:** ৬ / ৭ ফেজ সম্পন্ন (**~৮৬%**)
+> **মোট প্রগ্রেস:** ৭ / ৭ ফেজ সম্পন্ন (**১০০%**)
 
 ---
 
@@ -136,5 +136,20 @@
   - `app/dashboard/notices/page.tsx` + `StudentNoticesClient.tsx`
   - `app/dashboard/profile/page.tsx` + `StudentProfileClient.tsx` (রিড-অনলি + `/change-password` লিংক)
 
-### পরবর্তী করণীয় (Phase 6)
-- Certificate Issuance (`certificates` কালেকশন, Final Quiz/Eligibility সমন্বয়) ও Public Verification (`/verify/[certificateNumber]`)।
+### ✅ Phase 6 — Certificate Issuance ও Public Verification (Branch: `feat/phase-6-certificates`)
+- **মডেল ও সার্ভিস (`lib/certificates/`):**
+  - `lib/certificates/model.ts`: `certificates` কালেকশন (`certificateCode`, `studentUserId`, `batchId`, `recipientName`, `batchCode`, `batchName`, `programTitle`, `attendancePercentSnapshot`, `finalQuizScoreSnapshot`, `status: ISSUED | REVOKED`, `issuedAt`, `issuedByAdminId`, `revokedAt`, `revokedByAdminId`, `revokedReason`), `{ certificateCode: 1 }` unique ইনডেক্স, `{ studentUserId: 1, batchId: 1 }` আংশিক unique ইনডেক্স (`status: "ISSUED"`), `{ batchId: 1, status: 1 }` ইনডেক্স; কোনো হার্ড-ডিলিট নেই।
+  - `lib/certificates/service.ts`: `crypto.randomBytes(6)` কোড জেনারেটর (`HOPE-YYYY-XXXXXXXXXXXX`), `session.withTransaction()`-ভিত্তিক `issueCertificate()` (ব্লুপ্রিন্ট যোগ্যতা: Online ≥ 10, Practical ≥ 4, Camp ≥ 1 ও Final Quiz ≥ 60%), সফট-রিভোক `revokeCertificate()`, `listAdminCertificates()`, `getStudentCertificates()`, এবং নন-PII `verifyCertificateByCode()`।
+- **সিকিউরিটি হেডার (`next.config.ts`):** `/api/certificates/:path*` ও `/verify/:path*`-এ `nosniff`, `DENY`, `no-referrer`, `no-store` যুক্ত করা হয়েছে।
+- **API রুটসমূহ:**
+  - `GET/POST /api/admin/certificates` (`requireAdmin()` → `hasValidOrigin()` → `rateLimit()`)
+  - `POST /api/admin/certificates/[id]/revoke`
+  - `GET /api/student/certificates` (`requireStudent()` → `rateLimit()`, কেবল নিজস্ব সার্টিফিকেট)
+  - `GET /api/certificates/verify/[code]` (IP রেট লিমিট, ফরম্যাট যাচাই, সর্বনিম্ন নন-PII DTO)
+- **UI পেজ ও নেভিগেশন:**
+  - `components/admin/AdminNav.tsx` (+ `Certificates`), `app/admin/certificates/page.tsx` + `components/admin/AdminCertificatesClient.tsx`
+  - `components/student/StudentNav.tsx` (+ `Certificates`), `app/dashboard/certificates/page.tsx` + `components/student/StudentCertificatesClient.tsx` (প্রিন্ট-ফ্রেন্ডলি ভিউ, `window.print()`)
+  - `app/verify/page.tsx` ও `app/verify/[code]/page.tsx` (`robots: { index: false, follow: false }`) + `components/certificates/CertificateVerifyClient.tsx`
+
+### পরবর্তী করণীয়
+- `feat/phase-6-certificates` ব্রাঞ্চে অডিট ও E2E টেস্টিং শেষে `main`-এ মার্জ করা।

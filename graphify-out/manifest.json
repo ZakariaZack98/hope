@@ -138,15 +138,15 @@
     "semantic_hash": "86b3ed484885342642fa90c7f4328663"
   },
   "next-env.d.ts": {
-    "mtime": 1798442012.8460429,
-    "seen": 1798445531.3974328,
+    "mtime": 1798447657.3614528,
+    "seen": 1798448760.3916194,
     "ast_hash": "0e4a65e8b2b9aa3ed0f8957b9406bd41",
     "semantic_hash": ""
   },
   "next.config.ts": {
-    "mtime": 1798273539.1188502,
-    "seen": 1798436990.9017673,
-    "ast_hash": "6dd1e2bb9f9ed00614b9762775bbba64",
+    "mtime": 1798447528.608325,
+    "seen": 1798448760.391621,
+    "ast_hash": "a378e53a2244fa38eda8750a1ae3b9a8",
     "semantic_hash": ""
   },
   "package.json": {
@@ -726,9 +726,9 @@
     "semantic_hash": ""
   },
   "docs/PROGRESS_BN.md": {
-    "mtime": 1798441938.2490687,
-    "seen": 1798445531.3974538,
-    "ast_hash": "3280b6d4f381451b1e7a2452bfb27a34",
+    "mtime": 1798447709.6448443,
+    "seen": 1798448760.3916407,
+    "ast_hash": "4d6bc1bfda92f7491fbb3f3778e373ac",
     "semantic_hash": ""
   },
   "hope_by_aff_backend_feature_blueprint.md": {
@@ -1011,6 +1011,120 @@
     "mtime": 1798442871.5263007,
     "seen": 1798445531.3974946,
     "ast_hash": "4c39b04579d81e5f373b77c5870a00da",
+    "semantic_hash": ""
+  },
+  "app/api/student/dashboard/route.ts": {
+    "mtime": 1798447539.9243822,
+    "seen": 1798448760.3914058,
+    "ast_hash": "3e61dc01ca83418d2fefd9bc4e451965",
+    "semantic_hash": ""
+  },
+  "app/api/student/notices/route.ts": {
+    "mtime": 1798447540.6614068,
+    "seen": 1798448760.3914084,
+    "ast_hash": "cde6d672261e2f6e8145e1bbf66fdca6",
+    "semantic_hash": ""
+  },
+  "app/api/student/profile/route.ts": {
+    "mtime": 1798447541.4920268,
+    "seen": 1798448760.3914118,
+    "ast_hash": "2b732aedb46ef1424c516d40c27ace98",
+    "semantic_hash": ""
+  },
+  "app/api/student/progress/route.ts": {
+    "mtime": 1798447541.1732366,
+    "seen": 1798448760.391413,
+    "ast_hash": "9639fb0c37616b3b060f6c270e26bde3",
+    "semantic_hash": ""
+  },
+  "app/api/student/schedules/route.ts": {
+    "mtime": 1798447540.275227,
+    "seen": 1798448760.3914142,
+    "ast_hash": "e2a58b52f0136c9236b0e93344f6df3a",
+    "semantic_hash": ""
+  },
+  "app/dashboard/notices/page.tsx": {
+    "mtime": 1798448141.7782142,
+    "seen": 1798448760.3914194,
+    "ast_hash": "858fc7aa19a1710f71670dc0817a9ce0",
+    "semantic_hash": ""
+  },
+  "app/dashboard/page.tsx": {
+    "mtime": 1798448141.67218,
+    "seen": 1798448760.3914206,
+    "ast_hash": "9f8b9220088d380a4464a098c088988c",
+    "semantic_hash": ""
+  },
+  "app/dashboard/profile/page.tsx": {
+    "mtime": 1798448141.8579035,
+    "seen": 1798448760.391422,
+    "ast_hash": "93b76a2dbefd1d2fa13d3919e54d94f9",
+    "semantic_hash": ""
+  },
+  "app/dashboard/progress/page.tsx": {
+    "mtime": 1798448141.9377134,
+    "seen": 1798448760.391423,
+    "ast_hash": "0099c85a3679032914c27a1964a0762e",
+    "semantic_hash": ""
+  },
+  "app/dashboard/schedules/page.tsx": {
+    "mtime": 1798448142.0650966,
+    "seen": 1798448760.3914244,
+    "ast_hash": "4439b2e8e8bf2eabe308a6754f706312",
+    "semantic_hash": ""
+  },
+  "components/student/StudentDashboardClient.tsx": {
+    "mtime": 1798448135.2689538,
+    "seen": 1798448760.391564,
+    "ast_hash": "6a40e19c277afdf5eda33f5767d5e2e9",
+    "semantic_hash": ""
+  },
+  "components/student/StudentNav.tsx": {
+    "mtime": 1798447583.5937433,
+    "seen": 1798448760.3915653,
+    "ast_hash": "76948b01f692c4019f0e4afec4d7c58e",
+    "semantic_hash": ""
+  },
+  "components/student/StudentNoticesClient.tsx": {
+    "mtime": 1798447584.7249186,
+    "seen": 1798448760.3915665,
+    "ast_hash": "9283ba13690d4fe921403ede3df79cdf",
+    "semantic_hash": ""
+  },
+  "components/student/StudentProfileClient.tsx": {
+    "mtime": 1798447585.0205688,
+    "seen": 1798448760.391568,
+    "ast_hash": "693158ae45c7cca068754c3e803d7014",
+    "semantic_hash": ""
+  },
+  "components/student/StudentProgressClient.tsx": {
+    "mtime": 1798447584.4156868,
+    "seen": 1798448760.3915694,
+    "ast_hash": "9963e6828407d767b619775fed99cd4c",
+    "semantic_hash": ""
+  },
+  "components/student/StudentSchedulesClient.tsx": {
+    "mtime": 1798448135.3585846,
+    "seen": 1798448760.3915703,
+    "ast_hash": "d0fff204e2418db6981cb81d863ccba4",
+    "semantic_hash": ""
+  },
+  "lib/student/auth.ts": {
+    "mtime": 1798447528.332111,
+    "seen": 1798448760.391616,
+    "ast_hash": "0a170c2a31e3a688b05fb036a4bb8ef9",
+    "semantic_hash": ""
+  },
+  "lib/student/service.ts": {
+    "mtime": 1798448135.1732585,
+    "seen": 1798448760.3916173,
+    "ast_hash": "1f8363c2de4ecdf925bf2b946dfc9b3b",
+    "semantic_hash": ""
+  },
+  "security_audit_reports/phase-5-audit-report.md": {
+    "mtime": 1798448331.671939,
+    "seen": 1798448760.3916826,
+    "ast_hash": "e42f8e908fb39deaa919369169582672",
     "semantic_hash": ""
   },
   "package-lock.json": {
