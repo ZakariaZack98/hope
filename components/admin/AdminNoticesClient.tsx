@@ -9,6 +9,8 @@ import Button from "@/components/ui/Button";
 import type { BatchDto } from "@/lib/batches/service";
 import type { NoticePriority, NoticeScope } from "@/lib/notices/model";
 import type { NoticeDto } from "@/lib/notices/service";
+import { formatApiError } from "./formatApiError";
+import { formatDateTimeDDMMYYYY } from "./dateFormat";
 
 export default function AdminNoticesClient() {
   const [batches, setBatches] = useState<BatchDto[]>([]);
@@ -40,7 +42,7 @@ export default function AdminNoticesClient() {
       const noticesData = await noticesRes.json();
       const batchesData = await batchesRes.json();
       if (!noticesRes.ok) {
-        setError(noticesData.message || noticesData.error || "Failed to load notices.");
+        setError(formatApiError(noticesData, "Failed to load notices."));
         return;
       }
       setNotices(noticesData.items ?? []);
@@ -76,7 +78,7 @@ export default function AdminNoticesClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.message || data.error || "Failed to create notice.");
+        setError(formatApiError(data, "Failed to create notice."));
         return;
       }
       setTitle("");
@@ -106,7 +108,7 @@ export default function AdminNoticesClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.message || data.error || "Failed to update notice.");
+        setError(formatApiError(data, "Failed to update notice."));
         return;
       }
       setStatusMsg(message);
@@ -317,7 +319,7 @@ export default function AdminNoticesClient() {
                 </div>
                 <p className="text-sm text-slate-700 whitespace-pre-wrap">{n.body}</p>
                 <p className="text-[11px] text-slate-500">
-                  Created {new Date(n.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
+                  Created {formatDateTimeDDMMYYYY(n.createdAt)}
                 </p>
               </article>
             ))}

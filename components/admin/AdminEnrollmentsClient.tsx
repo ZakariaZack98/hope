@@ -8,6 +8,8 @@ import type {
   OneTimeCredentialsPayload,
 } from "@/lib/admin/enrollments";
 import type { EnrollmentStatus } from "@/lib/enrollments/types";
+import { formatApiError } from "./formatApiError";
+import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY } from "./dateFormat";
 
 const STATUS_TABS: Array<{ value: "" | EnrollmentStatus; label: string }> = [
   { value: "", label: "All" },
@@ -36,10 +38,7 @@ const CONSENT_LABELS: Array<{ key: keyof AdminEnrollmentDetail["guardianConsent"
 ];
 
 function fmtDate(iso?: string | null): string {
-  if (!iso) return "—";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+  return formatDateTimeDDMMYYYY(iso);
 }
 
 export default function AdminEnrollmentsClient() {
@@ -79,7 +78,7 @@ export default function AdminEnrollmentsClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Failed to load enrollments.");
+        setError(formatApiError(data, "Failed to load enrollments."));
         return;
       }
       setItems(data.items);
@@ -105,7 +104,7 @@ export default function AdminEnrollmentsClient() {
       const res = await fetch(`/api/admin/enrollments/${id}`, { cache: "no-store" });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Failed to load enrollment details.");
+        setError(formatApiError(data, "Failed to load enrollment details."));
         return;
       }
       setSelectedDetail(data);
@@ -131,7 +130,7 @@ export default function AdminEnrollmentsClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setActionError(data.message || data.error || "Approval failed.");
+        setActionError(formatApiError(data, "Approval failed."));
         return;
       }
       setCredentialsModal(data.credentials);
@@ -160,7 +159,7 @@ export default function AdminEnrollmentsClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setActionError(data.error || "Status update failed.");
+        setActionError(formatApiError(data, "Status update failed."));
         return;
       }
       setStatusReason("");
@@ -183,7 +182,7 @@ export default function AdminEnrollmentsClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setActionError(data.error || "Failed to deactivate student account.");
+        setActionError(formatApiError(data, "Failed to deactivate student account."));
         return;
       }
       await fetchList();
@@ -428,7 +427,7 @@ export default function AdminEnrollmentsClient() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <section className="bg-[#FFF9FB] border border-[#E6D6DD] rounded-xl p-4 space-y-1.5">
                     <h3 className="font-semibold text-[#8E1245] text-xs uppercase tracking-wider">Student Details</h3>
-                    <p><strong>DOB:</strong> {selectedDetail.student.dateOfBirth}</p>
+                    <p><strong>DOB:</strong> {formatDateDDMMYYYY(selectedDetail.student.dateOfBirth)}</p>
                     <p><strong>Age:</strong> {selectedDetail.student.age}</p>
                     <p><strong>Class:</strong> {selectedDetail.student.classGrade}</p>
                     <p><strong>School:</strong> {selectedDetail.student.schoolName}</p>

@@ -9,6 +9,9 @@ import Button from "@/components/ui/Button";
 import type { BatchDto } from "@/lib/batches/service";
 import type { MeetingPlatform, ScheduleStatus, ScheduleType } from "@/lib/schedules/model";
 import type { ScheduleDto } from "@/lib/schedules/service";
+import { formatApiError } from "./formatApiError";
+import { DatePickerInput } from "@/components/enroll/StudentFormSections";
+import { dmyToIsoDate, formatDateTimeDDMMYYYY } from "./dateFormat";
 
 const STATUS_BADGE: Record<ScheduleStatus, string> = {
   SCHEDULED: "bg-sky-50 text-sky-800 border-sky-200",
@@ -46,7 +49,8 @@ export default function AdminSchedulesClient() {
   const [type, setType] = useState<ScheduleType>("ONLINE");
   const [classNumber, setClassNumber] = useState("1");
   const [title, setTitle] = useState("");
-  const [scheduledAt, setScheduledAt] = useState("");
+  const [scheduledDate, setScheduledDate] = useState("");
+  const [scheduledTime, setScheduledTime] = useState("10:00");
   const [durationMinutes, setDurationMinutes] = useState("45");
   const [meetingPlatform, setMeetingPlatform] = useState<MeetingPlatform>("ZOOM");
   const [meetingUrl, setMeetingUrl] = useState("");
@@ -83,7 +87,7 @@ export default function AdminSchedulesClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.message || data.error || "Failed to load schedules.");
+        setError(formatApiError(data, "Failed to load schedules."));
         return;
       }
       setSchedules(data.items ?? []);
@@ -116,8 +120,15 @@ export default function AdminSchedulesClient() {
     setBusy(true);
     setError(null);
     setNotice(null);
+    const isoDay = dmyToIsoDate(scheduledDate);
+    if (!isoDay || !scheduledTime) {
+      setError("Please enter a valid date (DD/MM/YYYY) and time.");
+      setBusy(false);
+      return;
+    }
+
     try {
-      const isoDate = new Date(scheduledAt).toISOString();
+      const isoDate = new Date(`${isoDay}T${scheduledTime}:00`).toISOString();
       const payload = {
         batchId,
         classNumber: Number(classNumber),
@@ -138,11 +149,12 @@ export default function AdminSchedulesClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.message || data.error || "Failed to create schedule.");
+        setError(formatApiError(data, "Failed to create schedule."));
         return;
       }
       setTitle("");
-      setScheduledAt("");
+      setScheduledDate("");
+      setScheduledTime("10:00");
       setMeetingUrl("");
       setMeetingPasscode("");
       setVenue("");
@@ -168,7 +180,7 @@ export default function AdminSchedulesClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.message || data.error || "Failed to update schedule.");
+        setError(formatApiError(data, "Failed to update schedule."));
         return;
       }
       setNotice(`Schedule marked ${status}.`);
@@ -263,14 +275,23 @@ export default function AdminSchedulesClient() {
             placeholder="Session title"
             className="px-3 py-2 rounded-[10px] border border-[#E6D6DD] text-sm"
           />
-          <input
-            type="datetime-local"
-            required
-            value={scheduledAt}
-            onChange={(e) => setScheduledAt(e.target.value)}
-            aria-label="Scheduled date and time"
-            className="px-3 py-2 rounded-[10px] border border-[#E6D6DD] text-sm"
-          />
+          <div className="flex items-center gap-2">
+            <div className="flex-1 min-w-0">
+              <DatePickerInput
+                value={scheduledDate}
+                onChange={setScheduledDate}
+                placeholder="DD/MM/YYYY"
+              />
+            </div>
+            <input
+              type="time"
+              required
+              value={scheduledTime}
+              onChange={(e) => setScheduledTime(e.target.value)}
+              aria-label="Scheduled time"
+              className="px-3 py-2.5 rounded-[10px] border border-[#E6D6DD] text-sm bg-white"
+            />
+          </div>
           <input
             type="number"
             min={10}
@@ -364,7 +385,7 @@ export default function AdminSchedulesClient() {
                     </div>
                     <h3 className="font-semibold text-[#2B1B24]">{s.title}</h3>
                     <p className="text-xs text-slate-600">
-                      {new Date(s.scheduledAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })} · {s.durationMinutes} min · {s.instructorName}
+                      {formatDateTimeDDMMYYYY(s.scheduledAt)} · {s.durationMinutes} min · {s.instructorName}
                     </p>
                     {s.type === "ONLINE" && s.meetingUrl && (
                       <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">

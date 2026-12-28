@@ -1,17 +1,17 @@
-# Graph Report - hope  (2026-12-27)
+# Graph Report - hope  (2026-12-28)
 
 ## Corpus Check
-- 139 files · ~109,870 words
+- 140 files · ~110,939 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 14 file(s) not represented in the graph (top: .avif 11, (none) 2, .ini 1)
 
 ## Summary
-- 1080 nodes · 2139 edges · 58 communities (52 shown, 6 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 111 edges (avg confidence: 0.94)
+- 1086 nodes · 2168 edges · 64 communities (56 shown, 8 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 135 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `454d84e4`
+- Built from commit: `af7e6ef3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -35,24 +35,24 @@
 - next
 - HOPE by AFF: Full Curriculum
 - AdminEnrollmentsClient.tsx
-- Button
+- Button.tsx
 - StaggerItem.tsx
 - HomepageBackdrop.tsx
 - 1.1 Viewport Budget Math (`390×844`, `360×800`, and `430×932`)
 - 1.1 Viewport Budget Math (`768×1024` and `834×1194`)
 - HOPE by AFF: Programme Policy, Safeguarding & Governance
 - 1.1 Viewport Budget Math (`768×1024` and `834×1194`)
-- CurriculumCard
+- connectMongo
 - AGENTS.md
 - hope-orientation-mobile/progress.md
 - hope-orientation-tablet/progress.md
 - batches/service.ts
-- rateLimit
-- app/page.tsx
+- next
+- StaggerItem.tsx
 - enrollments.ts
 - PricingCard
-- enrollments/service.ts
-- EnrollmentDocument
+- notices/service.ts
+- types.ts
 - app/page.tsx
 - 4. MongoDB Collections & Data Model
 - indexes.ts
@@ -62,56 +62,62 @@
 - Safeguarding.tsx
 - MissionAndGovernanceSection.tsx
 - StudentFormSections.tsx
-- types.ts
+- EnrollmentForm.tsx
 - 4. Micro-Tasks (Execute Strictly in Order)
-- 4. Micro-Tasks (Execute Strictly in Order)
-- 4. Micro-Tasks (Execute Strictly in Order)
+- dependencies
+- Button
 - 1. Pre-Execution Reasoning & Calculations
-- connectMongo
+- 1. Findings — Confirmation (After Slice A–C & N1–N4 Fixes)
 - StaggerItem
 - LoginForm.tsx
-- notifier.ts
+- HOPE Fees & Seats — Tablet (`md`) Implementation Plan
+- 1. Pre-Execution Reasoning & Calculations
+- 1. Pre-Execution Reasoning & Calculations
+- ChangePasswordForm.tsx
+- AdminSchedulesClient
+- scripts
+- next.config.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `next` - 55 edges
 2. `react` - 49 edges
-3. `rateLimit()` - 45 edges
-4. `Button()` - 39 edges
-5. `requireAdmin()` - 37 edges
+3. `rateLimit()` - 46 edges
+4. `requireAdmin()` - 39 edges
+5. `Button()` - 39 edges
 6. `connectMongo()` - 31 edges
 7. `Pill()` - 31 edges
-8. `hasValidOrigin()` - 26 edges
+8. `hasValidOrigin()` - 28 edges
 9. `Curriculum()` - 23 edges
 10. `EnrollmentDocument` - 21 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Task 2 — Update Section Padding, Header & Grid Classes in `components/Curriculum.tsx`` --references--> `Curriculum()`  [INFERRED]
-  docs/plans/hope-curriculum-mobile-plan.md → components/Curriculum.tsx
-- `Task 3 — Make Vertical Colored Connector Rail Visible on Mobile & Tablet (`flex lg:hidden`)` --references--> `Curriculum()`  [INFERRED]
-  docs/plans/hope-curriculum-mobile-plan.md → components/Curriculum.tsx
-- `Task 4 — Compact Mobile Footer CTA & Hide PDF/Certificate Below `lg:`` --references--> `Curriculum()`  [INFERRED]
-  docs/plans/hope-curriculum-mobile-plan.md → components/Curriculum.tsx
-- `Task 2 — Update `SnapSection`, Header & Grid Classes in `components/Curriculum.tsx`` --references--> `Curriculum()`  [INFERRED]
-  docs/plans/hope-curriculum-tablet-plan.md → components/Curriculum.tsx
-- `Task 3 — Add Tablet Vertical Colored Dot-and-Arrow Connector Rail in `components/Curriculum.tsx`` --references--> `Curriculum()`  [INFERRED]
-  docs/plans/hope-curriculum-tablet-plan.md → components/Curriculum.tsx
+- `Task 1 — Update `components/CurriculumCard.tsx` for Mobile + Tablet Horizontal Card (Single DOM)` --references--> `CurriculumCard()`  [INFERRED]
+  docs/plans/hope-curriculum-mobile-plan.md → components/CurriculumCard.tsx
+- `1.3 Layer & Stacking Contract (`z-index` Table)` --references--> `CurriculumCard()`  [INFERRED]
+  docs/plans/hope-curriculum-tablet-plan.md → components/CurriculumCard.tsx
+- `1.3 Layer & Stacking Contract (`z-index` Table)` --references--> `CurriculumCard()`  [INFERRED]
+  docs/superpowers/plans/hope-curriculum-tablet-plan.md → components/CurriculumCard.tsx
+- `1.5 Breakpoint Diff Matrix (`base` / `md` / `lg`)` --references--> `PricingCard()`  [INFERRED]
+  docs/plans/hope-fees-mobile-plan.md → components/PricingCard.tsx
+- `1.5 Breakpoint Diff Matrix (`base` / `md` / `lg`)` --references--> `PricingCard()`  [INFERRED]
+  docs/plans/hope-fees-tablet-plan.md → components/PricingCard.tsx
 
 ## Import Cycles
 - 2-file cycle: `lib/enrollments/inMemoryRepository.ts -> lib/enrollments/repository.ts -> lib/enrollments/inMemoryRepository.ts`
 
-## Communities (58 total, 6 thin omitted)
+## Communities (64 total, 8 thin omitted)
 
 ### Community 0 - "Dependencies & Loading Screen"
-Cohesion: 0.07
-Nodes (34): dependencies, framer-motion@^15.0.3, mongoose@^9.13.6, motion@^15.0.3, next@^16.5.3, react@^19.3.1, react-dom@^19.3.1, zod@^4.6.7 (+26 more)
+Cohesion: 0.15
+Nodes (18): devDependencies, autoprefixer@^10.7.1, postcss@^8.5.35, tailwindcss@^3.4.19, @types/node@^26.6.12, @types/react@^19.3.4, @types/react-dom@^19.3.0, typescript@^7.0.2 (+10 more)
 
 ### Community 1 - "App Layout, Navbar & API"
 Cohesion: 0.12
 Nodes (15): jakarta, metadata, playfair, RootLayout(), Navbar(), NavbarLogo(), NAV_ITEMS, NavbarNav() (+7 more)
 
 ### Community 2 - "1. Pre-Execution Reasoning & Calculations"
-Cohesion: 0.12
-Nodes (17): HeartHandsEmblem(), 1.1 Viewport & Height Budget Math (`390×844`, `414×896`, and `375×667`), 1.2 Vertical Connector Rail & Node Alignment (`block md:hidden`), 1.3 Card Component Anatomy & Overhanging Badge Contract at `390px`, 1.4 Layer & Stacking Contract (`z-index` Table), 1.5 Breakpoint Diff Matrix (`base` / `md` / `lg`), 1. Pre-Execution Reasoning & Calculations, 2. Explicit Forbidden List (+9 more)
+Cohesion: 0.18
+Nodes (10): 1.1 Viewport & Height Budget Math (`390×844`, `414×896`, and `375×667`), 1.2 Vertical Connector Rail & Node Alignment (`block md:hidden`), 1.3 Card Component Anatomy & Overhanging Badge Contract at `390px`, 1.4 Layer & Stacking Contract (`z-index` Table), 1. Pre-Execution Reasoning & Calculations, 2. Explicit Forbidden List, 4. Worker Handoff Block, Budget Table at `390×844` (`100svh = 844px`) (+2 more)
 
 ### Community 3 - "Programme"
 Cohesion: 0.06
@@ -122,20 +128,20 @@ Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 5 - "schedules/service.ts"
-Cohesion: 0.06
-Nodes (42): STATUS_BADGE, AdminSchedulesClient(), isSafeHttpsUrl(), STATUS_BADGE, BATCH_STATUS_VALUES, BatchSchema, BatchStatus, IBatch (+34 more)
+Cohesion: 0.18
+Nodes (17): STATUS_BADGE, MongooseCache, ClassScheduleModel, ClassScheduleSchema, IClassSchedule, MEETING_PLATFORM_VALUES, MeetingPlatform, SCHEDULE_STATUS_VALUES (+9 more)
 
 ### Community 6 - "Curriculum"
-Cohesion: 0.29
-Nodes (7): ArrowRightIcon(), BookStethoscopeIcon(), bottomReveal, Curriculum(), GraduationCapIcon(), MedicalKitIcon(), textReveal
+Cohesion: 0.13
+Nodes (18): ArrowRightIcon(), BookStethoscopeIcon(), bottomReveal, Curriculum(), GraduationCapIcon(), MedicalKitIcon(), textReveal, 4. Micro-Tasks (Execute Strictly in Order) (+10 more)
 
 ### Community 7 - "Orientation"
 Cohesion: 0.06
 Nodes (36): ArrowRightIcon(), Orientation(), SparkleIcon(), 1.1 Pre-Existing Bug Found During Audit, 1.2 Viewport & Height Budget Math (`390×844`, `414×896`, and `375×667`), 1.3 WCAG Contrast Audit (`#FFFCFD` / `#FFF8F9` Card Surface), 1.4 Layer & Stacking Contract (`z-index` Table), 1.5 Breakpoint Diff Matrix (`base` / `md` / `lg`) (+28 more)
 
 ### Community 8 - "Pill"
-Cohesion: 0.05
-Nodes (42): AdminBatchesPage(), AdminEnrollmentsPage(), AdminNoticesPage(), AdminIndexPage(), AdminSchedulesPage(), GET(), EnrollPage(), FaqHandbookPage() (+34 more)
+Cohesion: 0.06
+Nodes (39): AdminBatchesPage(), AdminEnrollmentsPage(), AdminNoticesPage(), AdminIndexPage(), AdminSchedulesPage(), GET(), FaqHandbookPage(), GENERAL_FAQS (+31 more)
 
 ### Community 9 - "Hero.tsx"
 Cohesion: 0.17
@@ -166,36 +172,36 @@ Cohesion: 0.14
 Nodes (13): 1. Seamless Shared Ambient Backdrop (`components/HomepageBackdrop.tsx`, `"use client"`), 2. Reusable Section & Scroll-Transition Wrapper (`components/SnapSection.tsx` + `components/SectionReveal.tsx`), 3. Responsive Fit for Smaller Laptops & Large Desktops, 4. Extending to Future Sections, Anti-Goals, Approaches Considered, Constraints, Goals (+5 more)
 
 ### Community 19 - "next"
-Cohesion: 0.11
-Nodes (28): POST(), POST(), POST(), hashPassword(), scryptAsync, verifyPassword(), changePasswordSchema, loginSchema (+20 more)
+Cohesion: 0.13
+Nodes (25): POST(), POST(), POST(), hashPassword(), scryptAsync, verifyPassword(), changePasswordSchema, loginSchema (+17 more)
 
 ### Community 20 - "HOPE by AFF: Full Curriculum"
 Cohesion: 0.15
 Nodes (12): 12 Online Theory Classes, 4 Offline Practical Trainings, Compulsory Medical Camp Volunteering, Health Ambassador Certification & Support, HOPE by AFF: Full Curriculum, How Each 45-Minute Online Class Runs, Practical 1: Basic First Aid, Practical 2: CPR and Emergency Response (+4 more)
 
 ### Community 21 - "AdminEnrollmentsClient.tsx"
-Cohesion: 0.19
-Nodes (13): AdminEnrollmentsClient(), handleApprove(), handleDeactivate(), handleStatusUpdate(), openDetail(), CONSENT_LABELS, fmtDate(), STATUS_BADGE (+5 more)
+Cohesion: 0.10
+Nodes (23): AdminEnrollmentsClient(), handleApprove(), handleDeactivate(), handleStatusUpdate(), openDetail(), CONSENT_LABELS, fmtDate(), STATUS_BADGE (+15 more)
 
-### Community 22 - "Button"
-Cohesion: 0.13
-Nodes (16): ChangePasswordPage(), metadata, ConsentPage(), ConsentPageProps, ChangePasswordForm(), GuardianConsentForm(), GuardianConsentFormProps, FormField() (+8 more)
+### Community 22 - "Button.tsx"
+Cohesion: 0.18
+Nodes (9): PricingCardProps, PricingFeature, ButtonProps, ButtonShape, ButtonSize, ButtonVariant, SHAPE_CLASSES, SIZE_CLASSES (+1 more)
 
 ### Community 23 - "StaggerItem.tsx"
-Cohesion: 0.13
-Nodes (9): JOURNEY_PARTS, JourneyPart, SparkleIcon(), EASE_ENTER, EASE_EXIT, PRESET_STATES, StaggerItemProps, StaggerPreset (+1 more)
+Cohesion: 0.14
+Nodes (9): BlobState, HomepageBackdropProps, SECTION_THEMES, SectionTheme, JOURNEY_PARTS, JourneyPart, SparkleIcon(), motion (+1 more)
 
 ### Community 24 - "HomepageBackdrop.tsx"
-Cohesion: 0.17
-Nodes (11): 1.1 Viewport Budget Math (`768×1024` and `834×1194`), 1.2 Typography Scale & Line-Break Audit, 1.4 Breakpoint Diff Matrix (`base` / `md` / `lg`), 1. Pre-Execution Reasoning & Calculations, 2. Explicit Notes & Decision Gates (Do Not Guess), 3. Explicit Forbidden List, 5. Handoff Prompt for Flash Worker, Budget Check at `834×1194` (`100svh = 1194px`) (+3 more)
+Cohesion: 0.14
+Nodes (13): HomepageBackdrop(), 1.1 Viewport Budget Math (`768×1024` and `834×1194`), 1.2 Typography Scale & Line-Break Audit, 1.3 Layer & Stacking Contract (`z-index` Table), 1.4 Breakpoint Diff Matrix (`base` / `md` / `lg`), 1. Pre-Execution Reasoning & Calculations, 2. Explicit Notes & Decision Gates (Do Not Guess), 3. Explicit Forbidden List (+5 more)
 
 ### Community 25 - "1.1 Viewport Budget Math (`390×844`, `360×800`, and `430×932`)"
-Cohesion: 0.25
-Nodes (8): 1.1 Viewport Budget Math (`390×844`, `360×800`, and `430×932`), 1.2 Typography Scale & Line-Break Audit at `390px`, 1.3 Layer & Stacking Contract (`z-index` Table), 1.4 Breakpoint Diff Matrix (`base` / `md` / `lg`), 1. Pre-Execution Reasoning & Calculations, Budget Table at `390×844` (`100svh = 844px`), Horizontal Width & Top-Band Clearance Check at `390px` (and `360px`), Multi-Phone Viewport Check
+Cohesion: 0.15
+Nodes (12): 1.1 Viewport Budget Math (`390×844`, `360×800`, and `430×932`), 1.2 Typography Scale & Line-Break Audit at `390px`, 1.3 Layer & Stacking Contract (`z-index` Table), 1.4 Breakpoint Diff Matrix (`base` / `md` / `lg`), 1. Pre-Execution Reasoning & Calculations, 2. Explicit Notes & Decision Gates (Do Not Guess), 3. Explicit Forbidden List, 5. Handoff Prompt for Flash Worker (+4 more)
 
 ### Community 26 - "1.1 Viewport Budget Math (`768×1024` and `834×1194`)"
-Cohesion: 0.25
-Nodes (8): 1.1 Viewport Budget Math (`768×1024` and `834×1194`), 1.2 Typography Scale & Line-Break Audit at `768px`, 1.3 Layer & Stacking Contract (`z-index` Table), 1.4 Breakpoint Diff Matrix (`base` / `md` / `lg`), 1. Pre-Execution Reasoning & Calculations, Budget Check at `834×1194` (iPad Air / Pro 11" portrait), Budget Table at `768×1024` (`100svh = 1024px`), Horizontal Width & Bullet Line-Wrap Check at `768px`
+Cohesion: 0.15
+Nodes (12): 1.1 Viewport Budget Math (`768×1024` and `834×1194`), 1.2 Typography Scale & Line-Break Audit at `768px`, 1.3 Layer & Stacking Contract (`z-index` Table), 1.4 Breakpoint Diff Matrix (`base` / `md` / `lg`), 1. Pre-Execution Reasoning & Calculations, 2. Explicit Notes & Decision Gates (Do Not Guess), 3. Explicit Forbidden List, 5. Handoff Prompt for Flash Worker (+4 more)
 
 ### Community 27 - "HOPE by AFF: Programme Policy, Safeguarding & Governance"
 Cohesion: 0.25
@@ -205,45 +211,45 @@ Nodes (7): 1. Enrolment, Consent & Eligibility, 2. Role Scope & Certificate Boun
 Cohesion: 0.25
 Nodes (8): 1.1 Viewport Budget Math (`768×1024` and `834×1194`), 1.2 Typography Scale & Line-Break Audit at `768px`, 1.3 Layer & Stacking Contract (`z-index` Table), 1.4 Breakpoint Diff Matrix (`base` / `md` / `lg`), 1. Pre-Execution Reasoning & Calculations, Budget Check at `834×1194` (iPad Air / Pro 11" portrait), Budget Table at `768×1024` (`100svh = 1024px`), Horizontal Width & Bullet Line-Wrap Check at `768px`
 
-### Community 29 - "CurriculumCard"
-Cohesion: 0.33
-Nodes (5): CurriculumCard(), CurriculumCardProps, THEME_STYLES, Task 1 — Update `components/CurriculumCard.tsx` for Mobile + Tablet Horizontal Card (Single DOM), Task 1 — Update `components/CurriculumCard.tsx` for Horizontal Tablet (`md:`) Layout (Single DOM)
+### Community 29 - "connectMongo"
+Cohesion: 0.28
+Nodes (14): GET(), PATCH(), RouteContext, assignStudentToBatch(), getBatchDetail(), toBatchDto(), toObjectId(), toStudentSummaryDto() (+6 more)
 
 ### Community 30 - "AGENTS.md"
 Cohesion: 0.50
 Nodes (3): Next.js upgrade reminders, Project Rules (12-Week Fertility Literacy Program), This is NOT the Next.js you know
 
 ### Community 33 - "batches/service.ts"
-Cohesion: 0.11
-Nodes (28): GET(), PATCH(), RouteContext, POST(), RouteContext, GET(), POST(), GET() (+20 more)
+Cohesion: 0.12
+Nodes (24): GET(), POST(), GET(), STATUS_BADGE, BATCH_STATUS_VALUES, BatchModel, BatchSchema, BatchStatus (+16 more)
 
-### Community 34 - "rateLimit"
-Cohesion: 0.15
-Nodes (24): DELETE(), RouteContext, PATCH(), PATCH(), RouteContext, PATCH(), RouteContext, GET() (+16 more)
+### Community 34 - "next"
+Cohesion: 0.16
+Nodes (24): POST(), RouteContext, DELETE(), RouteContext, POST(), RouteContext, GET(), PATCH() (+16 more)
 
-### Community 35 - "app/page.tsx"
-Cohesion: 0.18
-Nodes (10): BlobState, HomepageBackdrop(), HomepageBackdropProps, SECTION_THEMES, SectionTheme, SectionStageProps, StageContext, StageContextValue (+2 more)
+### Community 35 - "StaggerItem.tsx"
+Cohesion: 0.16
+Nodes (15): MissionReveal(), MissionRevealProps, SectionStageProps, StageContext, StageContextValue, StagePhase, useStage(), SectionActiveContext (+7 more)
 
 ### Community 36 - "enrollments.ts"
-Cohesion: 0.14
-Nodes (21): POST(), RouteContext, POST(), RouteContext, GET(), RouteContext, GET(), adminApproveEnrollmentSchema (+13 more)
+Cohesion: 0.12
+Nodes (25): POST(), RouteContext, GET(), ✅ Phase 3 — Batches, Class Schedules ও Notices (Admin CRUD), adminApproveEnrollmentSchema, AdminLinkedUserSummary, adminListQuerySchema, adminUpdateEnrollmentSchema (+17 more)
 
 ### Community 37 - "PricingCard"
+Cohesion: 0.13
+Nodes (15): PricingCard(), 2. Explicit Notes & Decision Gates (Do Not Guess), 3. Explicit Forbidden List, 4. Micro-Tasks (Execute Strictly in Order), 5. Worker Handoff Block, HOPE Fees & Seats — Smartphone (`base` / `< 768px`) Implementation Plan, Task 1 — Compact Mobile `flex-row` Card Anatomy in `components/PricingCard.tsx`, Task 2 — Tighten Mobile Section Padding, Header & Assistance Banner in `components/FeesAndSeats.tsx` (+7 more)
+
+### Community 38 - "notices/service.ts"
+Cohesion: 0.24
+Nodes (12): INotice, NOTICE_PRIORITY_VALUES, NOTICE_SCOPE_VALUES, NoticeModel, NoticePriority, NoticeSchema, NoticeScope, createNoticeSchema (+4 more)
+
+### Community 39 - "types.ts"
 Cohesion: 0.06
-Nodes (40): FeesAndSeats(), PricingCard(), 1.1 Viewport & Height Budget Math (`390×844`, `414×896`, and `375×667`), 1.2 Card Anatomy, Illustration Scaling & CTA Fit at `375px` / `390px`, 1.3 Typography & Tabular Numerals Audit, 1.4 Layer & Stacking Contract (`z-index` Table), 1.5 Breakpoint Diff Matrix (`base` / `md` / `lg`), 1. Pre-Execution Reasoning & Calculations (+32 more)
-
-### Community 38 - "enrollments/service.ts"
-Cohesion: 0.16
-Nodes (20): GET(), RouteContext, POST(), RouteContext, POST(), extractFirstName(), generateConsentToken(), generateObjectIdHex() (+12 more)
-
-### Community 39 - "EnrollmentDocument"
-Cohesion: 0.10
-Nodes (20): HOPE by AFF — ব্যাকেন্ড প্রগ্রেস ট্র্যাকার, ✅ Phase 0 — এনরলমেন্ট সিকিউরিটি হার্ডেনিং ও MongoDB মাইগ্রেশন, ✅ Phase 1 — Authentication, Sessions, RBAC ও First-Login Password Change, ✅ Phase 2 — Admin Enrollment Queue, Atomic Approval ও Student Provisioning, প্রি-ফেজ-৩ সিকিউরিটি ফিক্স ও অনুমোদিত নিয়মাবলী, প্রি-ফেজ-৩ সিকিউরিটি ফিক্স (সম্পন্ন), পরবর্তী করণীয় (Phase 4), ব্লুপ্রিন্ট বনাম বাস্তব কোডের সামঞ্জস্য নোট (+12 more)
+Nodes (43): GET(), RouteContext, POST(), RouteContext, POST(), getInMemoryEnrollmentRepository(), InMemoryEnrollmentRepository, getMongoEnrollmentRepository() (+35 more)
 
 ### Community 40 - "app/page.tsx"
-Cohesion: 0.27
-Nodes (7): Home(), HOMEPAGE_SECTIONS, SPONSORED_FEATURES, STANDARD_FEATURES, SectionStage(), SnapSection(), Navbar Active Indicator Design Doc
+Cohesion: 0.29
+Nodes (8): Home(), HOMEPAGE_SECTIONS, FeesAndSeats(), SPONSORED_FEATURES, STANDARD_FEATURES, SectionStage(), SnapSection(), Navbar Active Indicator Design Doc
 
 ### Community 41 - "4. MongoDB Collections & Data Model"
 Cohesion: 0.10
@@ -254,48 +260,48 @@ Cohesion: 0.10
 Nodes (19): 1. Tech Stack & Core Architectural Principles, 2. Domain Rules & Curriculum Source of Truth, 3. Safeguarding, Privacy & Security Mandates, 4.1 `enrollments` (Existing Flow — Migrating from In-Memory to MongoDB), 4.2 `users`, 4.3 `batches`, 4.4 `classSchedules`, 4.5 `notices` (+11 more)
 
 ### Community 44 - "EnrollmentForm.tsx"
-Cohesion: 0.18
-Nodes (19): EnrollmentConfirmation(), EnrollmentForm(), clearFieldError(), handleDobValueChange(), handleSubmit(), EnrollmentFormProps, formatTodayDDMMYYYY(), FormSection() (+11 more)
+Cohesion: 0.25
+Nodes (13): clearFieldError(), handleDobValueChange(), handleSubmit(), calculateAgeFromDob(), consentDateSchema, CreateEnrollmentInput, createEnrollmentSchema, dateSchema (+5 more)
 
 ### Community 45 - "react"
 Cohesion: 0.20
-Nodes (11): Footer(), GlowingHopeLogo(), PROGRAMME_LINKS, SAFETY_LINKS, SOCIAL_LINKS, WarningIcon(), DoctorProfile, DOCTORS (+3 more)
+Nodes (10): Footer(), GlowingHopeLogo(), PROGRAMME_LINKS, SAFETY_LINKS, SOCIAL_LINKS, WarningIcon(), DoctorProfile, DOCTORS (+2 more)
 
 ### Community 46 - "Safeguarding.tsx"
-Cohesion: 0.14
-Nodes (21): MissionReveal(), MissionRevealProps, ANIMATION_CONFIGS, ArrowRightIcon(), FivePointStar(), FourPointSparkle(), LEFT_PILLARS, ORDER_CLASSES (+13 more)
+Cohesion: 0.13
+Nodes (22): ANIMATION_CONFIGS, ArrowRightIcon(), FivePointStar(), FourPointSparkle(), HeartHandsEmblem(), LEFT_PILLARS, ORDER_CLASSES, PillarData (+14 more)
 
 ### Community 47 - "MissionAndGovernanceSection.tsx"
 Cohesion: 0.15
 Nodes (18): ChevronIcon(), DirectorsCarousel(), DirectorsCarouselProps, ArrowRightIcon(), CommitmentIcon(), DownloadIcon(), GOVERNANCE_COMMITMENTS, GOVERNANCE_DIRECTORS (+10 more)
 
 ### Community 48 - "StudentFormSections.tsx"
-Cohesion: 0.15
-Nodes (11): autoFormatDDMMYYYY(), bangladeshiDatePlaceholder, bangladeshiPhonePlaceholders, DatePickerInput(), DatePickerInputProps, FormFieldProps, FormSectionProps, fromIsoDate() (+3 more)
+Cohesion: 0.16
+Nodes (10): autoFormatDDMMYYYY(), bangladeshiDatePlaceholder, bangladeshiPhonePlaceholders, DatePickerInput(), DatePickerInputProps, FormFieldProps, FormSectionProps, fromIsoDate() (+2 more)
 
-### Community 49 - "types.ts"
-Cohesion: 0.15
-Nodes (12): EnrollmentConfirmationProps, AccompanyingPreference, ConsultationSupportSubdocument, CreateEnrollmentResponse, EmergencyContactSubdocument, EnrollmentAuditEvent, GuardianConsentResponse, GuardianConsentSubdocument (+4 more)
+### Community 49 - "EnrollmentForm.tsx"
+Cohesion: 0.25
+Nodes (10): EnrollPage(), EnrollmentConfirmation(), EnrollmentConfirmationProps, EnrollmentForm(), EnrollmentFormProps, formatTodayDDMMYYYY(), FormField(), FormSection() (+2 more)
 
 ### Community 50 - "4. Micro-Tasks (Execute Strictly in Order)"
+Cohesion: 0.13
+Nodes (14): CurriculumCard(), CurriculumCardProps, THEME_STYLES, Task 1 — Update `components/CurriculumCard.tsx` for Horizontal Tablet (`md:`) Layout (Single DOM), 2. Explicit Notes & Decision Gates (Do Not Guess), 3. Explicit Forbidden List, 4. Micro-Tasks (Execute Strictly in Order), 5. Handoff Prompt for Flash Worker (+6 more)
+
+### Community 51 - "dependencies"
 Cohesion: 0.18
-Nodes (10): 2. Explicit Notes & Decision Gates (Do Not Guess), 3. Explicit Forbidden List, 4. Micro-Tasks (Execute Strictly in Order), 5. Handoff Prompt for Flash Worker, HOPE Curriculum — Tablet (`md`) Implementation Plan, Task 1 — Update `components/CurriculumCard.tsx` for Horizontal Tablet (`md:`) Layout (Single DOM), Task 2 — Update `SnapSection`, Header & Grid Classes in `components/Curriculum.tsx`, Task 3 — Add Tablet Vertical Colored Dot-and-Arrow Connector Rail in `components/Curriculum.tsx` (+2 more)
+Nodes (11): dependencies, framer-motion@^15.0.3, mongoose@^9.13.6, motion@^15.0.3, next@^16.5.3, react@^19.3.1, react-dom@^19.3.1, zod@^4.6.7 (+3 more)
 
-### Community 51 - "4. Micro-Tasks (Execute Strictly in Order)"
-Cohesion: 0.20
-Nodes (9): 2. Explicit Notes & Decision Gates (Do Not Guess), 3. Explicit Forbidden List, 4. Micro-Tasks (Execute Strictly in Order), 5. Handoff Prompt for Flash Worker, HOPE Curriculum — Smartphone (`base` / `< 768px`) Implementation Plan, Task 2 — Update Section Padding, Header & Grid Classes in `components/Curriculum.tsx`, Task 3 — Make Vertical Colored Connector Rail Visible on Mobile & Tablet (`flex lg:hidden`), Task 4 — Compact Mobile Footer CTA & Hide PDF/Certificate Below `lg:` (+1 more)
-
-### Community 52 - "4. Micro-Tasks (Execute Strictly in Order)"
-Cohesion: 0.20
-Nodes (9): 2. Explicit Notes & Decision Gates (Do Not Guess), 3. Explicit Forbidden List, 4. Micro-Tasks (Execute Strictly in Order), 5. Handoff Prompt for Flash Worker, HOPE Curriculum — Tablet (`md`) Implementation Plan, Task 2 — Update `SnapSection`, Header & Grid Classes in `components/Curriculum.tsx`, Task 3 — Add Tablet Vertical Colored Dot-and-Arrow Connector Rail in `components/Curriculum.tsx`, Task 4 — Center Tablet Footer CTA & Hide PDF/Certificate Block on Tablet (`md:`) Only (+1 more)
+### Community 52 - "Button"
+Cohesion: 0.31
+Nodes (7): ConsentPage(), ConsentPageProps, GuardianConsentForm(), GuardianConsentFormProps, inputClassName, Button(), GuardianConsentResponse
 
 ### Community 53 - "1. Pre-Execution Reasoning & Calculations"
 Cohesion: 0.15
 Nodes (12): 1.1 Viewport & Height Budget Math (`768×1024` and `834×1194`), 1.2 2×2 Grid, Title Width & Badge Overhang Contract at `768px`, 1.3 Copy & Illustration Integrity Audit, 1.4 Layer & Stacking Contract (`z-index` Table), 1.5 Breakpoint Diff Matrix (`base` / `md` / `lg`), 1. Pre-Execution Reasoning & Calculations, 2. Explicit Forbidden List, 4. Worker Handoff Block (+4 more)
 
-### Community 54 - "connectMongo"
-Cohesion: 0.27
-Nodes (11): GET(), POST(), connectMongo(), createNotice(), listNotices(), toNoticeDto(), canonicalizeMeetingUrl(), createSchedule() (+3 more)
+### Community 54 - "1. Findings — Confirmation (After Slice A–C & N1–N4 Fixes)"
+Cohesion: 0.17
+Nodes (16): PATCH(), GET(), POST(), isValidIsoDate(), canonicalizeMeetingUrl(), createSchedule(), createScheduleSchema, isAllowedMeetingUrl() (+8 more)
 
 ### Community 55 - "StaggerItem"
 Cohesion: 0.27
@@ -305,27 +311,43 @@ Nodes (10): ArrowRightIcon(), BenefitIcon(), BenefitIconName, BenefitItem, BENEF
 Cohesion: 0.43
 Nodes (5): LoginPage(), metadata, getSafeRedirectPath(), LoginForm(), handleSubmit()
 
-### Community 57 - "notifier.ts"
-Cohesion: 0.48
-Nodes (4): ConsentLinkNotifier, getConsentLinkNotifier(), MockConsentLinkNotifier, WhatsappDeliveryStatus
+### Community 57 - "HOPE Fees & Seats — Tablet (`md`) Implementation Plan"
+Cohesion: 0.22
+Nodes (8): 2. Explicit Notes & Decision Gates (Do Not Guess), 3. Explicit Forbidden List, 4. Micro-Tasks (Execute Strictly in Order), 5. Worker Handoff Block, HOPE Fees & Seats — Tablet (`md`) Implementation Plan, Task 1 — Update `components/PricingCard.tsx` (`tabular-nums`, Tight `md:` Rhythm, `48px` CTA & Fix `lg:p-4.5`), Task 2 — Update Section Padding, Header & Grid Classes in `components/FeesAndSeats.tsx`, Task 3 — Full Automated & Multi-Viewport Verification
+
+### Community 58 - "1. Pre-Execution Reasoning & Calculations"
+Cohesion: 0.25
+Nodes (8): 1.1 Viewport & Height Budget Math (`390×844`, `414×896`, and `375×667`), 1.2 Card Anatomy, Illustration Scaling & CTA Fit at `375px` / `390px`, 1.3 Typography & Tabular Numerals Audit, 1.4 Layer & Stacking Contract (`z-index` Table), 1.5 Breakpoint Diff Matrix (`base` / `md` / `lg`), 1. Pre-Execution Reasoning & Calculations, Budget Table at `390×844` (`100svh = 844px`), Multi-Phone Viewport Check
+
+### Community 59 - "1. Pre-Execution Reasoning & Calculations"
+Cohesion: 0.25
+Nodes (8): 1.1 Viewport & Height Budget Math (`768×1024` and `834×1194`), 1.2 Card Anatomy, Illustration Balance & CTA Audit at `768px`, 1.3 Typography & Tabular Numerals Audit, 1.4 Layer & Stacking Contract (`z-index` Table), 1.5 Breakpoint Diff Matrix (`base` / `md` / `lg`), 1. Pre-Execution Reasoning & Calculations, Budget Check at `834×1194` (iPad Air / Pro 11" portrait), Budget Table at `768×1024` (`100svh = 1024px`)
+
+### Community 60 - "ChangePasswordForm.tsx"
+Cohesion: 0.47
+Nodes (3): ChangePasswordPage(), metadata, ChangePasswordForm()
+
+### Community 62 - "scripts"
+Cohesion: 0.40
+Nodes (5): scripts, build, dev, lint, start
 
 ## Knowledge Gaps
-- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `Dependencies & Loading Screen`, `App Layout, Navbar & API`, `Pill`, `Hero.tsx`, `about/page.tsx`, `curriculum/page.tsx`, `Button`, `batches/service.ts`, `rateLimit`, `enrollments.ts`, `enrollments/service.ts`, `react`, `Safeguarding.tsx`, `MissionAndGovernanceSection.tsx`, `types.ts`, `connectMongo`, `StaggerItem`, `LoginForm.tsx`?**
-  _High betweenness centrality (0.226) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `rateLimit()` (e.g. with `✅ Phase 3 — Batches, Class Schedules ও Notices (Admin CRUD)` and `1. Previous Findings — Confirmation`) actually correct?**
-  _`rateLimit()` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `next` connect `next` to `Dependencies & Loading Screen`, `App Layout, Navbar & API`, `Pill`, `Hero.tsx`, `about/page.tsx`, `curriculum/page.tsx`, `next`, `Button.tsx`, `connectMongo`, `batches/service.ts`, `enrollments.ts`, `types.ts`, `react`, `Safeguarding.tsx`, `MissionAndGovernanceSection.tsx`, `EnrollmentForm.tsx`, `dependencies`, `Button`, `1. Findings — Confirmation (After Slice A–C & N1–N4 Fixes)`, `StaggerItem`, `LoginForm.tsx`, `ChangePasswordForm.tsx`, `next.config.ts`?**
+  _High betweenness centrality (0.217) - this node is a cross-community bridge._
+- **Are the 3 inferred relationships involving `rateLimit()` (e.g. with `✅ Phase 3 — Batches, Class Schedules ও Notices (Admin CRUD)` and `1. Previous Findings — Confirmation`) actually correct?**
+  _`rateLimit()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Dependencies & Loading Screen` be split into smaller, more focused modules?**
-  _Cohesion score 0.07394957983193277 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `Dependencies & Loading Screen`, `App Layout, Navbar & API`, `schedules/service.ts`, `Curriculum`, `Pill`, `Hero.tsx`, `about/page.tsx`, `curriculum/page.tsx`, `AdminEnrollmentsClient.tsx`, `Button`, `StaggerItem.tsx`, `CurriculumCard`, `app/page.tsx`, `app/page.tsx`, `EnrollmentForm.tsx`, `Safeguarding.tsx`, `MissionAndGovernanceSection.tsx`, `StudentFormSections.tsx`, `types.ts`, `StaggerItem`, `LoginForm.tsx`?**
-  _High betweenness centrality (0.154) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `Button()` (e.g. with `Task 3: Create `app/about/page.tsx`` and `Task 1: PricingCard Component`) actually correct?**
-  _`Button()` has 2 INFERRED edges - model-reasoned connections that need verification._
+  _Cohesion score 0.14619883040935672 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `StaggerItem.tsx` to `Dependencies & Loading Screen`, `App Layout, Navbar & API`, `schedules/service.ts`, `Curriculum`, `Pill`, `Hero.tsx`, `about/page.tsx`, `curriculum/page.tsx`, `AdminEnrollmentsClient.tsx`, `Button.tsx`, `batches/service.ts`, `StaggerItem.tsx`, `notices/service.ts`, `app/page.tsx`, `react`, `Safeguarding.tsx`, `MissionAndGovernanceSection.tsx`, `StudentFormSections.tsx`, `EnrollmentForm.tsx`, `4. Micro-Tasks (Execute Strictly in Order)`, `dependencies`, `Button`, `StaggerItem`, `LoginForm.tsx`, `ChangePasswordForm.tsx`?**
+  _High betweenness centrality (0.152) - this node is a cross-community bridge._
+- **Are the 6 inferred relationships involving `requireAdmin()` (e.g. with `✅ Phase 2 — Admin Enrollment Queue, Atomic Approval ও Student Provisioning` and `✅ Phase 3 — Batches, Class Schedules ও Notices (Admin CRUD)`) actually correct?**
+  _`requireAdmin()` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **Should `App Layout, Navbar & API` be split into smaller, more focused modules?**
   _Cohesion score 0.11857707509881422 - nodes in this community are weakly interconnected._
-- **Why does `Button()` connect `Button` to `App Layout, Navbar & API`, `schedules/service.ts`, `Curriculum`, `Pill`, `Hero.tsx`, `about/page.tsx`, `curriculum/page.tsx`, `1. Required Reasoning & Calculations (Show Your Work First)`, `AdminEnrollmentsClient.tsx`, `PricingCard`, `EnrollmentForm.tsx`, `types.ts`, `LoginForm.tsx`?**
+- **Why does `Button()` connect `Button` to `batches/service.ts`, `App Layout, Navbar & API`, `schedules/service.ts`, `notices/service.ts`, `Curriculum`, `Pill`, `Hero.tsx`, `PricingCard`, `about/page.tsx`, `curriculum/page.tsx`, `1. Required Reasoning & Calculations (Show Your Work First)`, `EnrollmentForm.tsx`, `AdminEnrollmentsClient.tsx`, `Button.tsx`, `LoginForm.tsx`, `ChangePasswordForm.tsx`, `AdminSchedulesClient`?**
   _High betweenness centrality (0.140) - this node is a cross-community bridge._

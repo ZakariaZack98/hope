@@ -8,6 +8,9 @@ import React, { useCallback, useEffect, useState } from "react";
 import Button from "@/components/ui/Button";
 import type { BatchStatus } from "@/lib/batches/model";
 import type { BatchDetailDto, BatchDto, StudentSummaryDto } from "@/lib/batches/service";
+import { formatApiError } from "./formatApiError";
+import { DatePickerInput } from "@/components/enroll/StudentFormSections";
+import { dmyToIsoDate, formatDateDDMMYYYY } from "./dateFormat";
 
 const STATUS_BADGE: Record<BatchStatus, string> = {
   UPCOMING: "bg-sky-50 text-sky-800 border-sky-200",
@@ -45,7 +48,7 @@ export default function AdminBatchesClient() {
       const res = await fetch(`/api/admin/batches?${qs.toString()}`, { cache: "no-store" });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.message || data.error || "Failed to load batches.");
+        setError(formatApiError(data, "Failed to load batches."));
         return;
       }
       setBatches(data.items ?? []);
@@ -65,7 +68,7 @@ export default function AdminBatchesClient() {
       const detail = await detailRes.json();
       const picker = await pickerRes.json();
       if (!detailRes.ok) {
-        setError(detail.message || detail.error || "Failed to load batch detail.");
+        setError(formatApiError(detail, "Failed to load batch detail."));
         return;
       }
       setSelected(detail);
@@ -85,6 +88,14 @@ export default function AdminBatchesClient() {
     setBusy(true);
     setError(null);
     setActionMsg(null);
+    const startIso = dmyToIsoDate(startDate);
+    const endIso = dmyToIsoDate(endDate);
+    if (!startIso || !endIso) {
+      setError("Please enter valid Start Date and End Date in DD/MM/YYYY format.");
+      setBusy(false);
+      return;
+    }
+
     try {
       const res = await fetch("/api/admin/batches", {
         method: "POST",
@@ -93,14 +104,14 @@ export default function AdminBatchesClient() {
           code: code.trim().toUpperCase(),
           name: name.trim(),
           maxCapacity: Number(maxCapacity),
-          startDate,
-          endDate,
+          startDate: startIso,
+          endDate: endIso,
           status: newStatus,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.message || data.error || "Failed to create batch.");
+        setError(formatApiError(data, "Failed to create batch."));
         return;
       }
       setCode("");
@@ -129,7 +140,7 @@ export default function AdminBatchesClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.message || data.error || "Failed to update batch.");
+        setError(formatApiError(data, "Failed to update batch."));
         return;
       }
       setActionMsg(`Batch ${data.code} updated to ${data.status}.`);
@@ -157,7 +168,7 @@ export default function AdminBatchesClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.message || data.error || "Could not assign student.");
+        setError(formatApiError(data, "Could not assign student."));
         return;
       }
       setActionMsg(
@@ -184,7 +195,7 @@ export default function AdminBatchesClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.message || data.error || "Could not remove student.");
+        setError(formatApiError(data, "Could not remove student."));
         return;
       }
       setActionMsg("Student removed from batch and seat released.");
@@ -244,22 +255,20 @@ export default function AdminBatchesClient() {
             aria-label="Max capacity (1-15)"
             className="px-3 py-2 rounded-[10px] border border-[#E6D6DD] text-sm"
           />
-          <input
-            type="date"
-            required
-            value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
-            aria-label="Start date"
-            className="px-3 py-2 rounded-[10px] border border-[#E6D6DD] text-sm"
-          />
-          <input
-            type="date"
-            required
-            value={endDate}
-            onChange={(e) => setEndDate(e.target.value)}
-            aria-label="End date"
-            className="px-3 py-2 rounded-[10px] border border-[#E6D6DD] text-sm"
-          />
+          <div>
+            <DatePickerInput
+              value={startDate}
+              onChange={setStartDate}
+              placeholder="Start: DD/MM/YYYY"
+            />
+          </div>
+          <div>
+            <DatePickerInput
+              value={endDate}
+              onChange={setEndDate}
+              placeholder="End: DD/MM/YYYY"
+            />
+          </div>
           <select
             value={newStatus}
             onChange={(e) => setNewStatus(e.target.value as "UPCOMING" | "ACTIVE")}
@@ -320,7 +329,7 @@ export default function AdminBatchesClient() {
                         <p className="text-xs text-slate-600">{b.name}</p>
                       </td>
                       <td className="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">
-                        {b.startDate} → {b.endDate}
+                        {formatDateDDMMYYYY(b.startDate)} → {formatDateDDMMYYYY(b.endDate)}
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <span
