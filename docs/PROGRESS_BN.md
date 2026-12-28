@@ -13,10 +13,10 @@
 | **Phase 2** | Admin Enrollment Queue, Atomic Approval ও Student Account Provisioning | ✅ সম্পন্ন |
 | **Phase 3** | Batches, Class Schedules ও Notices (Admin CRUD) | ✅ সম্পন্ন |
 | **Phase 4** | Manual Attendance ও Progress Tracking Engine | ✅ সম্পন্ন |
-| **Phase 5** | Student Dashboard ও Profile (batch-scoped) | ⏳ বাকি |
+| **Phase 5** | Student Dashboard ও Profile (batch-scoped) | ✅ সম্পন্ন |
 | **Phase 6** | Certificate Issuance ও Public Verification | ⏳ বাকি |
 
-> **মোট প্রগ্রেস:** ৫ / ৭ ফেজ সম্পন্ন (**~৭১%**)
+> **মোট প্রগ্রেস:** ৬ / ৭ ফেজ সম্পন্ন (**~৮৬%**)
 
 ---
 
@@ -116,5 +116,25 @@
   - `app/admin/progress/page.tsx` + `components/admin/AdminProgressClient.tsx` (সামারি কার্ড, পার-স্টুডেন্ট টেবিল, সেশনভিত্তিক ইতিহাস মডাল)।
   - সব তারিখ `DD/MM/YYYY` ফরম্যাটে এবং API এরর `formatApiError()` দিয়ে দেখানো হচ্ছে।
 
-### পরবর্তী করণীয় (Phase 5)
-- Student Dashboard ও Profile (batch-scoped read APIs ও UI)।
+### ✅ Phase 5 — Student Dashboard ও Profile (Batch-Scoped, Zero-IDOR)
+- **অথ গার্ড ও সিকিউরিটি হেডার:**
+  - `lib/student/auth.ts`: `requireStudent()` গার্ড (`401 UNAUTHORIZED`, `403 PASSWORD_CHANGE_REQUIRED`, `403 FORBIDDEN`) — প্রতিটি কুয়েরি কেবল DB-যাচাইকৃত সেশন `user.id` ও `user.batchId` ব্যবহার করে।
+  - `next.config.ts`: `/dashboard/:path*` ও `/api/student/:path*`-এ `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, এবং `Cache-Control: no-store` যুক্ত করা হয়েছে।
+- **সার্ভিস লেয়ার (`lib/student/service.ts`):**
+  - `getStudentProfile()`: রিড-অনলি অ্যাকাউন্ট তথ্য, ব্যাচ সারাংশ (`studentCount` বা সহপাঠীর তালিকা ছাড়া) এবং সংবেদনশীল ডেটা বাদে এনরলমেন্ট স্ট্যাটাস।
+  - `getStudentSchedules()`: ব্যাচ-স্কোপড শিডিউল, `isAllowedMeetingUrl()` পুনঃযাচাই এবং `CANCELLED` সেশনে `meetingUrl` ও `meetingPasscode` স্ট্রিপ (`null`)।
+  - `getStudentNotices()`: `isPublished: true`, `isArchived: false`, আন-অ্যাসাইনড স্টুডেন্টের জন্য কেবল `ALL_STUDENTS`, এবং অ্যাসাইনড স্টুডেন্টের জন্য `ALL_STUDENTS` অথবা নিজস্ব `batchId` (বাউন্ডেড পেজিনেশন ও `IMPORTANT` ফার্স্ট)।
+  - `getStudentProgress()`: `calculateStudentProgress()` পুনর্ব্যবহার করে কেবল নিজস্ব উপস্থিতি ও `0%` সেফ ফলব্যাক।
+  - `getStudentDashboardOverview()`: `Promise.all` দিয়ে একসাথে ওভারভিউ ডেটা ফেচ।
+- **স্টুডেন্ট API রুটসমূহ (`requireStudent()` → `rateLimit()` → `AUTH_SECURITY_HEADERS`):**
+  - `GET /api/student/dashboard`, `/api/student/schedules`, `/api/student/notices`, `/api/student/progress`, `/api/student/profile`।
+- **মোবাইল-ফার্স্ট স্টুডেন্ট UI (`/dashboard/**`):**
+  - `components/student/StudentNav.tsx` (Overview, Schedules, Progress, Notices, Profile ও Logout বাটন)।
+  - `app/dashboard/page.tsx` + `StudentDashboardClient.tsx`
+  - `app/dashboard/schedules/page.tsx` + `StudentSchedulesClient.tsx` (Upcoming বনাম Past/Cancelled, allowlist চেক, masked passcode Show/Hide ও Copy)
+  - `app/dashboard/progress/page.tsx` + `StudentProgressClient.tsx`
+  - `app/dashboard/notices/page.tsx` + `StudentNoticesClient.tsx`
+  - `app/dashboard/profile/page.tsx` + `StudentProfileClient.tsx` (রিড-অনলি + `/change-password` লিংক)
+
+### পরবর্তী করণীয় (Phase 6)
+- Certificate Issuance (`certificates` কালেকশন, Final Quiz/Eligibility সমন্বয়) ও Public Verification (`/verify/[certificateNumber]`)।
