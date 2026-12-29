@@ -16,7 +16,6 @@ import {
 } from "./model";
 import {
   calculateStudentProgress,
-  safePercent,
   type AttendanceLite,
   type ScheduleLite,
   type StudentProgressBreakdown,
@@ -536,7 +535,9 @@ export async function getBatchProgressOverview(
         onlineSessions,
         practicalSessions,
         campSessions,
-        averageAttendancePercent: safePercent(sumPercent, students.length),
+        // প্রতিটি শিক্ষার্থীর attendancePercent ইতিমধ্যেই ০..১০০ স্কেলে, তাই আবার ১০০ দিয়ে গুণ করা যাবে না
+        averageAttendancePercent:
+          students.length > 0 ? Math.round(sumPercent / students.length) : 0,
         attendanceEligibleCount: eligibleCount,
       },
       students,
