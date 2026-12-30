@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { href: "/dashboard/schedules", label: "Schedules", exact: false },
   { href: "/dashboard/progress", label: "Progress", exact: false },
   { href: "/dashboard/notices", label: "Notices", exact: false },
+  { href: "/dashboard/certificates", label: "Certificates", exact: false },
   { href: "/dashboard/profile", label: "Profile", exact: false },
 ] as const;
 
