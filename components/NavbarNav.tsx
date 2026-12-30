@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "motion/react";
 
 interface NavItem {
   id: string;
@@ -66,6 +65,16 @@ export default function NavbarNav() {
 
     updateActive();
 
+    let rafId: number | null = null;
+    // স্ক্রল ইভেন্টে অতিরিক্ত layout read এড়াতে requestAnimationFrame থ্রটলিং
+    const scheduleUpdate = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        updateActive();
+      });
+    };
+
     const handleStageChange = (e: Event) => {
       const detail = (e as CustomEvent).detail;
       if (detail === "hero") {
@@ -75,24 +84,27 @@ export default function NavbarNav() {
       if (detail && NAV_ITEMS.some((item) => item.id === detail)) {
         setActiveId(detail);
       } else {
-        updateActive();
+        scheduleUpdate();
       }
     };
 
-    window.addEventListener("hashchange", updateActive);
-    window.addEventListener("popstate", updateActive);
+    window.addEventListener("hashchange", scheduleUpdate);
+    window.addEventListener("popstate", scheduleUpdate);
     window.addEventListener("stagechange", handleStageChange);
     // ক্যাপচার ফেজে স্ক্রলযোগ্য SnapSection-এর ভেতরের স্ক্রল ইভেন্ট ধরা হয়
-    document.addEventListener("scroll", updateActive, {
+    document.addEventListener("scroll", scheduleUpdate, {
       passive: true,
       capture: true,
     });
 
     return () => {
-      window.removeEventListener("hashchange", updateActive);
-      window.removeEventListener("popstate", updateActive);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener("hashchange", scheduleUpdate);
+      window.removeEventListener("popstate", scheduleUpdate);
       window.removeEventListener("stagechange", handleStageChange);
-      document.removeEventListener("scroll", updateActive, { capture: true });
+      document.removeEventListener("scroll", scheduleUpdate, { capture: true });
     };
   }, [isHome]);
 
@@ -118,17 +130,12 @@ export default function NavbarNav() {
             }`}
           >
             <span>{item.label}</span>
-            {isActive && (
-              <motion.div
-                layoutId="navbar-active-indicator"
-                className="navbar-nav-indicator absolute -bottom-[3px] left-0 w-full h-[2.5px] bg-[#8E1245] rounded-full transition-colors duration-300"
-                transition={{
-                  type: "spring" as const,
-                  stiffness: 380,
-                  damping: 30,
-                }}
-              />
-            )}
+            <span
+              aria-hidden="true"
+              className={`navbar-nav-indicator absolute -bottom-[3px] left-0 w-full h-[2.5px] bg-[#8E1245] rounded-full origin-left transition-[transform,opacity,background-color] duration-200 ease-out motion-reduce:transition-none ${
+                isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+              }`}
+            />
           </Link>
         );
       })}

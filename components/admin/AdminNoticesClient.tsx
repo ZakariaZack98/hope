@@ -29,33 +29,39 @@ export default function AdminNoticesClient() {
   const [priority, setPriority] = useState<NoticePriority>("NORMAL");
   const [isPublished, setIsPublished] = useState(false);
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(async (signal?: AbortSignal) => {
     setLoading(true);
     setError(null);
     try {
       const [noticesRes, batchesRes] = await Promise.all([
         fetch(`/api/admin/notices?includeArchived=${includeArchived ? "true" : "false"}`, {
           cache: "no-store",
+          signal,
         }),
-        fetch("/api/admin/batches?limit=100", { cache: "no-store" }),
+        fetch("/api/admin/batches?limit=100", { cache: "no-store", signal }),
       ]);
       const noticesData = await noticesRes.json();
       const batchesData = await batchesRes.json();
+      if (signal?.aborted) return;
       if (!noticesRes.ok) {
         setError(formatApiError(noticesData, "Failed to load notices."));
         return;
       }
       setNotices(noticesData.items ?? []);
       setBatches(batchesRes.ok ? batchesData.items ?? [] : []);
-    } catch {
+    } catch (err) {
+      if ((err as { name?: string })?.name === "AbortError") return;
       setError("Network error while loading notices.");
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
   }, [includeArchived]);
 
+  // ফিল্টার টগলে পুরোনো নোটিশ রিকোয়েস্ট বাতিল করতে AbortController
   useEffect(() => {
-    loadData();
+    const controller = new AbortController();
+    loadData(controller.signal);
+    return () => controller.abort();
   }, [loadData]);
 
   const handleCreate = async (e: React.FormEvent) => {

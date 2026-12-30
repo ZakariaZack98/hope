@@ -468,34 +468,173 @@ export async function getStudentProgress(
 }
 
 /**
- * স্টুডেন্ট ড্যাশবোর্ড ওভারভিউ: Promise.all দিয়ে একসাথে প্রোফাইল,
- * পরবর্তী ক্লাস, প্রগ্রেস সামারি ও সর্বশেষ ৫টি নোটিশ আনে।
+ * স্টুডেন্ট ড্যাশবোর্ড ওভারভিউ: ডুপ্লিকেট কুয়েরি ছাড়া একক Promise.all দিয়ে
+ * প্রোফাইল, পরবর্তী ক্লাস, প্রগ্রেস সামারি ও সর্বশেষ ৫টি নোটিশ আনে।
+ * (আগের ৭টি কুয়েরির বদলে সর্বোচ্চ ৫টি, অপ্রয়োজনীয় countDocuments বাদ দেওয়া হয়েছে)
  */
 export async function getStudentDashboardOverview(
   user: PublicUserDto
 ): Promise<StudentDashboardOverviewDto> {
-  const [profile, scheduleData, progressData, noticeData] = await Promise.all([
-    getStudentProfile(user),
-    getStudentSchedules(user),
-    getStudentProgress(user),
-    getStudentNotices(user, { page: 1, limit: 5 }),
+  await connectMongo();
+
+  const batchOid = toObjectId(user.batchId);
+  const enrollmentOid = toObjectId(user.enrollmentId);
+  const studentOid = toObjectId(user.id);
+  const noticeFilter = buildStudentNoticeFilter(batchOid);
+
+  // প্রতিটি কালেকশনে একবার করে প্যারালাল রিড (কোনো ডুপ্লিকেট Batch বা ClassSchedule কুয়েরি নেই)
+  const [batchRaw, enrollmentRaw, scheduleRows, marksRaw, noticeRows] = await Promise.all([
+    batchOid
+      ? BatchModel.findById(batchOid)
+          .select("code name startDate endDate status")
+          .lean()
+      : Promise.resolve(null),
+    enrollmentOid && mongoose.connection.db
+      ? mongoose.connection.db
+          .collection("enrollments")
+          .findOne(
+            { _id: enrollmentOid },
+            { projection: { status: 1, createdAt: 1 } }
+          )
+      : Promise.resolve(null),
+    batchOid
+      ? ClassScheduleModel.find({ batchId: batchOid })
+          .select(
+            "classNumber type title scheduledAt durationMinutes meetingPlatform meetingUrl meetingPasscode venue instructorName status"
+          )
+          .sort({ scheduledAt: 1 })
+          .limit(200)
+          .lean()
+      : Promise.resolve([]),
+    batchOid && studentOid
+      ? AttendanceModel.find({
+          batchId: batchOid,
+          studentUserId: studentOid,
+        })
+          .select("scheduleId studentUserId status remarks markedAt")
+          .lean()
+      : Promise.resolve([]),
+    NoticeModel.find(noticeFilter)
+      .select("title body scope priority publishedAt createdAt")
+      .sort({ priority: 1, publishedAt: -1, createdAt: -1 })
+      .limit(5)
+      .lean(),
   ]);
 
-  const nowMs = Date.now();
+  const b = batchRaw as {
+    code: string;
+    name: string;
+    startDate: string;
+    endDate: string;
+    status: BatchStatus;
+  } | null;
+
+  const e = enrollmentRaw as {
+    status?: string;
+    createdAt?: string | Date;
+  } | null;
+
+  const profile: StudentProfileDto = {
+    account: {
+      id: user.id,
+      fullName: user.fullName,
+      email: user.email,
+      lastLoginAt: user.lastLoginAt ? new Date(user.lastLoginAt).toISOString() : null,
+    },
+    batch: b
+      ? {
+          code: b.code,
+          name: b.name,
+          startDate: b.startDate,
+          endDate: b.endDate,
+          status: b.status,
+        }
+      : null,
+    enrollment: e?.status
+      ? {
+          status: e.status,
+          enrolledAt: e.createdAt ? new Date(e.createdAt).toISOString() : null,
+        }
+      : null,
+  };
+
   const batchActive =
-    scheduleData.batch !== null &&
-    scheduleData.batch.status !== "ARCHIVED" &&
-    scheduleData.batch.status !== "COMPLETED";
-  const nextSession = batchActive
-    ? (scheduleData.items.find(
-        (s) => s.status === "SCHEDULED" && Date.parse(s.scheduledAt) >= nowMs - 60 * 60 * 1000
+    b !== null && b.status !== "ARCHIVED" && b.status !== "COMPLETED";
+
+  const rawSchedules = scheduleRows as Array<{
+    _id: mongoose.Types.ObjectId;
+    classNumber: number;
+    type: ScheduleType;
+    title: string;
+    scheduledAt: Date;
+    durationMinutes: number;
+    meetingPlatform: MeetingPlatform;
+    meetingUrl?: string | null;
+    meetingPasscode?: string | null;
+    venue?: string | null;
+    instructorName: string;
+    status: ScheduleStatus;
+  }>;
+
+  const nowMs = Date.now();
+  const nextRaw = batchActive
+    ? (rawSchedules.find(
+        (s) => s.status === "SCHEDULED" && new Date(s.scheduledAt).getTime() >= nowMs - 60 * 60 * 1000
       ) ?? null)
     : null;
+  const nextSession = nextRaw ? sanitizeStudentSchedule(nextRaw, batchActive) : null;
+
+  const activeSchedules: ScheduleLite[] = rawSchedules
+    .filter((s) => s.status !== "CANCELLED")
+    .map((s) => ({
+      id: String(s._id),
+      type: s.type,
+      classNumber: s.classNumber,
+      title: s.title,
+      scheduledAt: new Date(s.scheduledAt).toISOString(),
+      status: s.status,
+    }));
+
+  const marks: AttendanceLite[] = (
+    marksRaw as Array<{
+      scheduleId: mongoose.Types.ObjectId;
+      studentUserId: mongoose.Types.ObjectId;
+      status: AttendanceStatus;
+      remarks: string | null;
+      markedAt: Date;
+    }>
+  ).map((m) => ({
+    scheduleId: String(m.scheduleId),
+    studentUserId: String(m.studentUserId),
+    status: m.status,
+    remarks: m.remarks ?? null,
+    markedAt: new Date(m.markedAt).toISOString(),
+  }));
+
+  const latestNotices: StudentNoticeDto[] = (
+    noticeRows as Array<{
+      _id: mongoose.Types.ObjectId;
+      title: string;
+      body: string;
+      scope: NoticeScope;
+      priority: NoticePriority;
+      publishedAt?: Date | null;
+      createdAt: Date;
+    }>
+  ).map((n) => ({
+    id: String(n._id),
+    title: n.title,
+    body: n.body,
+    scope: n.scope,
+    priority: n.priority,
+    publishedAt: n.publishedAt ? new Date(n.publishedAt).toISOString() : null,
+    createdAt: new Date(n.createdAt).toISOString(),
+  }));
 
   return {
     profile,
     nextSession,
-    progress: progressData.progress,
-    latestNotices: noticeData.items,
+    progress: calculateStudentProgress(activeSchedules, marks),
+    latestNotices,
   };
 }

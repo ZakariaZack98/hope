@@ -1,80 +1,16 @@
 import { z } from "zod"
+import {
+  normalizeBangladeshiPhone,
+  parseDateInput,
+  calculateAgeFromDob,
+} from "./formatters"
+
+export { normalizeBangladeshiPhone, parseDateInput, calculateAgeFromDob }
 
 /**
  * ObjectId schema matching 24-char hex strings (case-insensitive)
  */
 export const objectIdSchema = z.string().regex(/^[a-f0-9]{24}$/i, "Invalid ObjectId format")
-
-/**
- * Normalizes a Bangladeshi phone number to canonical +8801XXXXXXXXX format,
- * or returns null if it is not a valid Bangladeshi mobile number.
- * Accepts: 01[3-9]XXXXXXXX, 8801[3-9]XXXXXXXX, +8801[3-9]XXXXXXXX
- */
-export function normalizeBangladeshiPhone(raw: string): string | null {
-  const digits = raw.replace(/\D/g, "")
-  if (/^01[3-9]\d{8}$/.test(digits)) {
-    return `+88${digits}`
-  }
-  if (/^8801[3-9]\d{8}$/.test(digits)) {
-    return `+${digits}`
-  }
-  return null
-}
-
-/**
- * Parses a date string in DDMMYYYY, DD/MM/YYYY, DD-MM-YYYY, or YYYY-MM-DD format.
- * Returns normalized ISO date (YYYY-MM-DD) and UTC Date object, or null if invalid.
- */
-export function parseDateInput(raw: string): { iso: string; date: Date } | null {
-  const trimmed = raw.trim()
-  let day: number
-  let month: number
-  let year: number
-
-  const dmyMatch = trimmed.match(/^(\d{2})[\/\-]?(\d{2})[\/\-]?(\d{4})$/)
-  const isoMatch = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/)
-
-  if (dmyMatch) {
-    day = Number(dmyMatch[1])
-    month = Number(dmyMatch[2])
-    year = Number(dmyMatch[3])
-  } else if (isoMatch) {
-    year = Number(isoMatch[1])
-    month = Number(isoMatch[2])
-    day = Number(isoMatch[3])
-  } else {
-    return null
-  }
-
-  if (month < 1 || month > 12 || day < 1 || day > 31 || year < 1900) {
-    return null
-  }
-
-  const date = new Date(Date.UTC(year, month - 1, day))
-  if (
-    date.getUTCFullYear() !== year ||
-    date.getUTCMonth() !== month - 1 ||
-    date.getUTCDate() !== day
-  ) {
-    return null
-  }
-
-  const iso = `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`
-  return { iso, date }
-}
-
-/**
- * Calculates age in completed years from a Date object (UTC).
- */
-export function calculateAgeFromDob(birthDate: Date): number {
-  const today = new Date()
-  let age = today.getUTCFullYear() - birthDate.getUTCFullYear()
-  const monthDiff = today.getUTCMonth() - birthDate.getUTCMonth()
-  if (monthDiff < 0 || (monthDiff === 0 && today.getUTCDate() < birthDate.getUTCDate())) {
-    age--
-  }
-  return age
-}
 
 const BD_PHONE_ERROR =
   "Enter a valid Bangladeshi mobile number (e.g. 01712345678 or +8801712345678)"

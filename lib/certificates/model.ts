@@ -136,6 +136,8 @@ CertificateSchema.index(
 );
 
 CertificateSchema.index({ batchId: 1, status: 1 });
+// স্টুডেন্ট পোর্টালের সার্টিফিকেট লিস্ট (ISSUED ও REVOKED উভয়ই) issuedAt ক্রমে আনার ইনডেক্স
+CertificateSchema.index({ studentUserId: 1, issuedAt: -1 });
 
 export const CertificateModel =
   mongoose.models.Certificate ||

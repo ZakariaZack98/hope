@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
+import type { CreateEnrollmentInput } from "@/lib/enrollments/schemas";
 import {
-  CreateEnrollmentInput,
   parseDateInput,
   calculateAgeFromDob,
   normalizeBangladeshiPhone,
-} from "@/lib/enrollments/schemas";
+} from "@/lib/enrollments/formatters";
 
 function formatTodayDDMMYYYY(): string {
   const now = new Date();

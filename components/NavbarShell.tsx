@@ -22,6 +22,15 @@ export default function NavbarShell({ children }: NavbarShellProps) {
   }>({ isScrolled: false, isDark: false });
 
   useEffect(() => {
+    // অবস্থা অপরিবর্তিত থাকলে অপ্রয়োজনীয় রি-রেন্ডার এড়ানোর হেল্পার
+    const updateScrollState = (isScrolled: boolean, isDark: boolean) => {
+      setScrollState((prev) =>
+        prev.isScrolled === isScrolled && prev.isDark === isDark
+          ? prev
+          : { isScrolled, isDark }
+      );
+    };
+
     const checkScroll = () => {
       if (isHome) {
         // বর্তমানে দৃশ্যমান স্ক্রলযোগ্য SnapSection খুঁজে বের করে তার scrollTop যাচাই করা
@@ -34,19 +43,16 @@ export default function NavbarShell({ children }: NavbarShellProps) {
 
         if (activeScrollable) {
           const scrolled = activeScrollable.scrollTop > 2;
-          setScrollState({
-            isScrolled: scrolled,
-            isDark: scrolled && activeScrollable.id === "orientation",
-          });
+          updateScrollState(
+            scrolled,
+            scrolled && activeScrollable.id === "orientation"
+          );
           return;
         }
 
-        setScrollState({ isScrolled: false, isDark: false });
+        updateScrollState(false, false);
       } else {
-        setScrollState({
-          isScrolled: window.scrollY > 2,
-          isDark: false,
-        });
+        updateScrollState(window.scrollY > 2, false);
       }
     };
 

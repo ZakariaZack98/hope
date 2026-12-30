@@ -4,6 +4,7 @@
  */
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
+import { getStudentDashboardOverview } from "@/lib/student/service";
 import Pill from "@/components/ui/Pill";
 import StudentNav from "@/components/student/StudentNav";
 import StudentDashboardClient from "@/components/student/StudentDashboardClient";
@@ -15,6 +16,9 @@ export default async function StudentDashboardPage() {
   if (user.role !== "STUDENT") {
     redirect(user.role === "ADMIN" ? "/admin" : "/");
   }
+
+  // সার্ভার কম্পোনেন্টেই প্রাথমিক ড্যাশবোর্ড ডেটা ফেচ করে ডাবল-হপ ওয়াটারফল বাদ দেওয়া হলো
+  const initialData = await getStudentDashboardOverview(user);
 
   return (
     <main className="min-h-screen bg-[#FFF9FB] pt-24 pb-16 px-4 sm:px-6 lg:px-8">
@@ -33,7 +37,7 @@ export default async function StudentDashboardPage() {
 
         <StudentNav />
 
-        <StudentDashboardClient />
+        <StudentDashboardClient initialData={initialData} />
       </div>
     </main>
   );

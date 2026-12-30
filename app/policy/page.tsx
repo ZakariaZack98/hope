@@ -124,7 +124,7 @@ export default function PolicyPage() {
                 <div className="flex justify-center sm:justify-start">
                   <div className="relative shrink-0 overflow-hidden rounded-xl border border-[#F0DCE4] bg-[#FFFBFC] p-2">
                     <Image
-                      src="/policy-illustration-2.png"
+                      src="/policy-illustration-2.avif"
                       alt="Mother and daughter signing the HOPE consent form together"
                       width={393}
                       height={381}

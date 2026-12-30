@@ -43,20 +43,33 @@ function base64UrlDecode(str: string): string {
   return Buffer.from(str, "base64").toString("utf8");
 }
 
-/** Web Crypto API ব্যবহার করে HMAC-SHA256 সাইনিং কি তৈরি করে */
+// SESSION_SECRET অনুযায়ী CryptoKey প্রমিস মেমোইজ করা হয় যাতে প্রতি রিকোয়েস্টে importKey না লাগে
+let cachedSigningKey: { secret: string; promise: Promise<CryptoKey> } | null = null;
+
+/** Web Crypto API ব্যবহার করে HMAC-SHA256 সাইনিং কি তৈরি ও ক্যাশ করে */
 async function getSigningKey(): Promise<CryptoKey> {
   const secret = process.env.SESSION_SECRET;
   if (!secret) {
     throw new Error("SESSION_SECRET environment variable is missing");
   }
+  if (cachedSigningKey && cachedSigningKey.secret === secret) {
+    return await cachedSigningKey.promise;
+  }
   const encoder = new TextEncoder();
-  return await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign", "verify"]
-  );
+  const promise = crypto.subtle
+    .importKey(
+      "raw",
+      encoder.encode(secret),
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["sign", "verify"]
+    )
+    .catch((err) => {
+      cachedSigningKey = null;
+      throw err;
+    });
+  cachedSigningKey = { secret, promise };
+  return await promise;
 }
 
 /** সেশন টোকেন (JWT স্টাইল) সাইন করে */

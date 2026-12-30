@@ -21,14 +21,20 @@ function isSafeMeetingHref(raw: string): boolean {
   }
 }
 
-export default function StudentDashboardClient() {
-  const [data, setData] = useState<StudentDashboardOverviewDto | null>(null);
-  const [loading, setLoading] = useState(true);
+export default function StudentDashboardClient({
+  initialData,
+}: {
+  initialData?: StudentDashboardOverviewDto;
+}) {
+  const [data, setData] = useState<StudentDashboardOverviewDto | null>(initialData ?? null);
+  const [loading, setLoading] = useState(!initialData);
   const [error, setError] = useState<string | null>(null);
   const [showPasscode, setShowPasscode] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   useEffect(() => {
+    // সার্ভার থেকে initialData পাওয়া গেলে মাউন্টে অতিরিক্ত API কল এড়ানো হয়
+    if (initialData) return;
     const controller = new AbortController();
     (async () => {
       setLoading(true);
@@ -52,7 +58,7 @@ export default function StudentDashboardClient() {
       }
     })();
     return () => controller.abort();
-  }, []);
+  }, [initialData]);
 
   const handleCopy = async (key: string, value: string) => {
     try {

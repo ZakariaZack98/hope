@@ -32,10 +32,15 @@ export default function AdminProgressClient() {
   const [detailLoading, setDetailLoading] = useState(false);
 
   useEffect(() => {
+    const controller = new AbortController();
     (async () => {
       try {
-        const res = await fetch("/api/admin/batches?limit=100", { cache: "no-store" });
+        const res = await fetch("/api/admin/batches?limit=100", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
         const data = await res.json();
+        if (controller.signal.aborted) return;
         if (!res.ok) {
           setError(formatApiError(data, "Failed to load batches."));
           return;
@@ -43,13 +48,15 @@ export default function AdminProgressClient() {
         const items: BatchDto[] = data.items ?? [];
         setBatches(items);
         if (items[0]?.id) setBatchId(items[0].id);
-      } catch {
+      } catch (err) {
+        if ((err as { name?: string })?.name === "AbortError") return;
         setError("Network error while loading batches.");
       }
     })();
+    return () => controller.abort();
   }, []);
 
-  const loadOverview = useCallback(async () => {
+  const loadOverview = useCallback(async (signal?: AbortSignal) => {
     if (!batchId) {
       setOverview(null);
       return;
@@ -59,22 +66,28 @@ export default function AdminProgressClient() {
     try {
       const res = await fetch(`/api/admin/progress?batchId=${encodeURIComponent(batchId)}`, {
         cache: "no-store",
+        signal,
       });
       const data = await res.json();
+      if (signal?.aborted) return;
       if (!res.ok) {
         setError(formatApiError(data, "Failed to load batch progress."));
         return;
       }
       setOverview(data);
-    } catch {
+    } catch (err) {
+      if ((err as { name?: string })?.name === "AbortError") return;
       setError("Network error while loading batch progress.");
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
   }, [batchId]);
 
+  // ব্যাচ পরিবর্তনে পুরোনো প্রগ্রেস রিকোয়েস্ট বাতিল করতে AbortController
   useEffect(() => {
-    loadOverview();
+    const controller = new AbortController();
+    loadOverview(controller.signal);
+    return () => controller.abort();
   }, [loadOverview]);
 
   const openStudentDetail = async (studentId: string) => {

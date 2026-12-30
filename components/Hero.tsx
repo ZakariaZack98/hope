@@ -205,8 +205,10 @@ export default function Hero({ children }: HeroProps) {
                       src="/hero-image.avif"
                       alt="HOPE female health ambassadors illustration"
                       fill
+                      sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) 496px, clamp(400px, 39vw, 580px)"
                       className="object-cover"
                       priority
+                      fetchPriority="high"
                     />
                   </div>
                 </div>

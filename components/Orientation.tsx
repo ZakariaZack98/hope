@@ -56,7 +56,7 @@ const DOCTORS: DoctorProfile[] = [
     role: "Senior Consultant & Safeguarding Lead",
     experience: "10+ years experience •",
     almaMater: "Dhaka Medical College Alumna",
-    imageSrc: "/doctors/Gemini_Generated_Image_d5a3b5e1c45afb82 (1).png",
+    imageSrc: "/doctors/doctor-1.avif",
     imageAlt: "Portrait of Dr. Nusrat Rahman, MBBS",
   },
   {
@@ -65,7 +65,7 @@ const DOCTORS: DoctorProfile[] = [
     role: "Adolescent Health Specialist",
     experience: "10+ years experience •",
     almaMater: "Dhaka Medical College Alumna",
-    imageSrc: "/doctors/Gemini_Generated_Image_931d0d81bf56bbbe (1).png",
+    imageSrc: "/doctors/doctor-3.avif",
     imageAlt: "Portrait of Dr. Farhana Yasmin, MBBS, MPH",
   },
   {
@@ -74,7 +74,7 @@ const DOCTORS: DoctorProfile[] = [
     role: "Community Medicine Facilitator",
     experience: "3+ years experience •",
     almaMater: "Dhaka Medical College Alumna",
-    imageSrc: "/doctors/Gemini_Generated_Image_45b205d5f87de021 (1).png",
+    imageSrc: "/doctors/doctor-2.avif",
     imageAlt: "Portrait of Dr. Samina Chowdhury, MBBS",
   },
 ];

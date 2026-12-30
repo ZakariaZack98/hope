@@ -65,7 +65,7 @@ export default function AdminEnrollmentsClient() {
   const [credentialsModal, setCredentialsModal] = useState<OneTimeCredentialsPayload | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const fetchList = useCallback(async () => {
+  const fetchList = useCallback(async (signal?: AbortSignal) => {
     setLoading(true);
     setError(null);
     try {
@@ -75,8 +75,10 @@ export default function AdminEnrollmentsClient() {
 
       const res = await fetch(`/api/admin/enrollments?${params.toString()}`, {
         cache: "no-store",
+        signal,
       });
       const data = await res.json();
+      if (signal?.aborted) return;
       if (!res.ok) {
         setError(formatApiError(data, "Failed to load enrollments."));
         return;
@@ -84,15 +86,19 @@ export default function AdminEnrollmentsClient() {
       setItems(data.items);
       setTotal(data.total);
       setTotalPages(data.totalPages);
-    } catch {
+    } catch (err) {
+      if ((err as { name?: string })?.name === "AbortError") return;
       setError("Network error while loading enrollments.");
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
   }, [page, statusFilter, searchQuery]);
 
+  // ফিল্টার/পেজ পরিবর্তনের সময় পুরোনো রিকোয়েস্ট বাতিল করতে AbortController
   useEffect(() => {
-    fetchList();
+    const controller = new AbortController();
+    fetchList(controller.signal);
+    return () => controller.abort();
   }, [fetchList]);
 
   const openDetail = async (id: string) => {

@@ -31,22 +31,25 @@ class MongoEnrollmentRepository implements EnrollmentRepository {
     if (!db) {
       throw new Error("MongoDB database instance is not available")
     }
-    const col = db.collection<MongoEnrollmentDoc>("enrollments")
+    return db.collection<MongoEnrollmentDoc>("enrollments")
+  }
 
-    if (!this.indexesEnsured) {
-      this.indexesEnsured = true
-      // Ensure core lookup indexes without blocking if they already exist
-      await Promise.all([
-        col.createIndex({ "whatsappConsentWorkflow.consentTokenHash": 1 }, { unique: true, sparse: true }),
-        col.createIndex({ status: 1, createdAt: -1 }),
-        col.createIndex({ "student.classGrade": 1, status: 1 }),
-        col.createIndex({ "guardian.contactNumberNormalized": 1 }),
-      ]).catch(() => {
-        this.indexesEnsured = false
-      })
-    }
-
-    return col
+  /**
+   * কোল্ড-স্টার্ট রিকোয়েস্ট পাথে অতিরিক্ত লেটেন্সি এড়াতে ইনডেক্স তৈরি আলাদা হেল্পারে রাখা হলো।
+   * প্রয়োজন হলে সিড/মাইগ্রেশন স্ক্রিপ্ট থেকে কল করা যাবে।
+   */
+  async ensureIndexes(): Promise<void> {
+    if (this.indexesEnsured) return
+    const col = await this.getCollection()
+    this.indexesEnsured = true
+    await Promise.all([
+      col.createIndex({ "whatsappConsentWorkflow.consentTokenHash": 1 }, { unique: true, sparse: true }),
+      col.createIndex({ status: 1, createdAt: -1 }),
+      col.createIndex({ "student.classGrade": 1, status: 1 }),
+      col.createIndex({ "guardian.contactNumberNormalized": 1 }),
+    ]).catch(() => {
+      this.indexesEnsured = false
+    })
   }
 
   async create(doc: EnrollmentDocument): Promise<EnrollmentDocument> {
@@ -103,9 +106,22 @@ class MongoEnrollmentRepository implements EnrollmentRepository {
     return { ...updated, updatedAt: now }
   }
 
+  // আনবাউন্ডেড ফুল-কালেকশন স্ক্যান ও টোকেন হ্যাশ লিক রোধে স্ট্রিক্ট প্রজেকশন ও লিমিট
   async getAll(): Promise<Array<EnrollmentDocument>> {
     const col = await this.getCollection()
-    const docs = await col.find({}).sort({ createdAt: -1 }).toArray()
+    const docs = await col
+      .find(
+        {},
+        {
+          projection: {
+            "whatsappConsentWorkflow.consentTokenHash": 0,
+            "guardian.contactNumberNormalized": 0,
+          },
+        }
+      )
+      .sort({ createdAt: -1 })
+      .limit(100)
+      .toArray()
     return docs.map(toDomainDoc)
   }
 }

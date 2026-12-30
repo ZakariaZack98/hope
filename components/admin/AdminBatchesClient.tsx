@@ -39,23 +39,28 @@ export default function AdminBatchesClient() {
   const [endDate, setEndDate] = useState("");
   const [newStatus, setNewStatus] = useState<"UPCOMING" | "ACTIVE">("UPCOMING");
 
-  const loadBatches = useCallback(async () => {
+  const loadBatches = useCallback(async (signal?: AbortSignal) => {
     setLoading(true);
     setError(null);
     try {
       const qs = new URLSearchParams({ limit: "100" });
       if (statusFilter) qs.set("status", statusFilter);
-      const res = await fetch(`/api/admin/batches?${qs.toString()}`, { cache: "no-store" });
+      const res = await fetch(`/api/admin/batches?${qs.toString()}`, {
+        cache: "no-store",
+        signal,
+      });
       const data = await res.json();
+      if (signal?.aborted) return;
       if (!res.ok) {
         setError(formatApiError(data, "Failed to load batches."));
         return;
       }
       setBatches(data.items ?? []);
-    } catch {
+    } catch (err) {
+      if ((err as { name?: string })?.name === "AbortError") return;
       setError("Network error while loading batches.");
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
   }, [statusFilter]);
 
@@ -79,8 +84,11 @@ export default function AdminBatchesClient() {
     }
   }, []);
 
+  // স্ট্যাটাস ফিল্টার পরিবর্তনে রেস কন্ডিশন এড়াতে AbortController
   useEffect(() => {
-    loadBatches();
+    const controller = new AbortController();
+    loadBatches(controller.signal);
+    return () => controller.abort();
   }, [loadBatches]);
 
   const handleCreate = async (e: React.FormEvent) => {

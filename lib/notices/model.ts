@@ -85,6 +85,16 @@ const NoticeSchema = new Schema<INotice>(
 // ইনডেক্স: অ্যাডমিন লিস্ট ও Phase 5 স্টুডেন্ট নোটিশ বোর্ড উভয় কুয়েরির জন্য
 NoticeSchema.index({ scope: 1, batchId: 1, isPublished: 1, createdAt: -1 });
 NoticeSchema.index({ isArchived: 1, createdAt: -1 });
+// ESR কম্পাউন্ড ইনডেক্স: স্টুডেন্ট ফিডের ফিল্টার ও priority/publishedAt/createdAt সর্ট কভার করে
+NoticeSchema.index({
+  isPublished: 1,
+  isArchived: 1,
+  scope: 1,
+  batchId: 1,
+  priority: 1,
+  publishedAt: -1,
+  createdAt: -1,
+});
 
 export const NoticeModel =
   mongoose.models.Notice || mongoose.model<INotice>("Notice", NoticeSchema);

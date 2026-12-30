@@ -44,6 +44,8 @@ export async function connectMongo(): Promise<typeof mongoose> {
       minPoolSize: 0, // অলস কানেকশন এড়ানো
       maxIdleTimeMS: 30000, // অলস সকেট প্রুন করা
       serverSelectionTimeoutMS: 5000, // দ্রুত ফেইল করা
+      connectTimeoutMS: 5000, // TCP/TLS কানেকশন হ্যাং প্রতিরোধ
+      socketTimeoutMS: 30000, // দীর্ঘস্থায়ী ঝুলে থাকা কুয়েরি টাইমআউট
       bufferCommands: false, // ডিসকানেক্টেড অবস্থায় সাইলেন্টলি কিউ না করা
     };
 
