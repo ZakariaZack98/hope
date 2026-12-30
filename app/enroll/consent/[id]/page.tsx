@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import { objectIdSchema } from "@/lib/enrollments/schemas";
@@ -5,6 +6,11 @@ import { getConsentStatus } from "@/lib/enrollments/service";
 import GuardianConsentForm from "@/components/enroll/GuardianConsentForm";
 import Pill from "@/components/ui/Pill";
 import Button from "@/components/ui/Button";
+
+export const metadata: Metadata = {
+  title: "Guardian Consent — HOPE by AFF",
+  robots: { index: false, follow: false },
+};
 
 interface ConsentPageProps {
   params: Promise<{

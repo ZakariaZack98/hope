@@ -15,6 +15,7 @@ import {
   AUTH_SECURITY_HEADERS,
 } from "@/lib/auth/session";
 import { rateLimit } from "@/lib/enrollments/ratelimit";
+import { hasValidOrigin } from "@/lib/admin/enrollments";
 
 export async function POST(request: NextRequest) {
   // রেট লিমিট চেক
@@ -32,6 +33,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { error: "UNAUTHORIZED" },
         { status: 401, headers: AUTH_SECURITY_HEADERS }
+      );
+    }
+
+    if (!hasValidOrigin(request)) {
+      return NextResponse.json(
+        { error: "INVALID_ORIGIN" },
+        { status: 403, headers: AUTH_SECURITY_HEADERS }
       );
     }
 

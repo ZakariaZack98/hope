@@ -8,6 +8,7 @@ import ChangePasswordForm from "@/components/auth/ChangePasswordForm";
 export const metadata = {
   title: "Change Password — HOPE Program",
   description: "Rotate your initial password for security",
+  robots: { index: false, follow: false },
 };
 
 export default function ChangePasswordPage() {
