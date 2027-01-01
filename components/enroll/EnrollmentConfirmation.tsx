@@ -11,13 +11,14 @@ export interface EnrollmentConfirmationProps {
 }
 
 /**
- * Displays enrollment confirmation and WhatsApp consent queue status after successful submission.
+ * Displays enrollment confirmation and guardian consent email status after successful submission.
  */
 export default function EnrollmentConfirmation({ response }: EnrollmentConfirmationProps) {
-  const expiresFormatted = new Date(response.whatsappConsentWorkflow.linkExpiresAt).toLocaleString("en-US", {
+  const expiresFormatted = new Date(response.whatsappConsentWorkflow.linkExpiresAt).toLocaleString("en-GB", {
     dateStyle: "medium",
     timeStyle: "short",
   });
+  const emailSent = response.consentDeliveryStatus === "SENT";
 
   return (
     <div className="bg-white border border-[#E6D6DD] rounded-2xl p-8 sm:p-10 shadow-[0_10px_30px_rgba(42,27,36,0.06)] text-center space-y-6 max-w-2xl mx-auto">
@@ -43,10 +44,10 @@ export default function EnrollmentConfirmation({ response }: EnrollmentConfirmat
           <span className="font-mono text-[#2B1B24] font-semibold">{response._id}</span>
         </div>
         <div className="flex justify-between items-center border-b border-[#E6D6DD]/60 pb-2">
-          <span className="text-slate-500 font-medium">WhatsApp Dispatch:</span>
-          <span className="inline-flex items-center gap-1.5 text-emerald-700 font-medium">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            {response.whatsappConsentWorkflow.deliveryStatus} (Queued)
+          <span className="text-slate-500 font-medium">Consent Email:</span>
+          <span className={`inline-flex items-center gap-1.5 font-medium ${emailSent ? "text-emerald-700" : "text-amber-700"}`}>
+            <span className={`w-2 h-2 rounded-full ${emailSent ? "bg-emerald-500" : "bg-amber-500"}`} />
+            {emailSent ? "Sent to guardian email" : "Delivery pending — admin can resend"}
           </span>
         </div>
         <div className="flex justify-between items-center">
@@ -56,7 +57,7 @@ export default function EnrollmentConfirmation({ response }: EnrollmentConfirmat
       </div>
 
       <div className="bg-rose-50/60 border border-rose-100 rounded-xl p-4 text-xs text-rose-900 text-left leading-relaxed">
-        <strong>Next Step:</strong> A secure consent link has been dispatched to your parent or guardian&apos;s WhatsApp number. The parent/guardian must review the programme scope and tap approve before the enrolment is fully confirmed.
+        <strong>Next Step:</strong> A secure consent link has been emailed to the parent or guardian&apos;s email address. The parent/guardian must open that link, review the programme scope, and submit Part 6 consent before enrolment can be approved.
       </div>
 
       {response.guardianConsentPagePath && (

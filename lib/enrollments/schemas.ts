@@ -159,7 +159,7 @@ export const createEnrollmentSchema = z
       } else if (emergencyNorm && studentNorm && emergencyNorm === studentNorm) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Emergency contact number cannot be the same as the student WhatsApp number",
+          message: "Emergency contact number cannot be the same as the student contact phone number",
           path: ["emergencyContact", "contactNumber"],
         })
       }

@@ -11,6 +11,8 @@ export default function robots(): MetadataRoute.Robots {
         "/enroll/consent",
         "/login",
         "/change-password",
+        "/forgot-password",
+        "/reset-password",
         "/verify",
         "/api/",
       ],
