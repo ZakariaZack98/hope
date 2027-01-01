@@ -178,6 +178,28 @@ export default function AdminEnrollmentsClient() {
     }
   };
 
+  const handleResendConsent = async () => {
+    if (!selectedDetail) return;
+    setActionBusy(true);
+    setActionError(null);
+    try {
+      const res = await fetch(`/api/admin/enrollments/${selectedDetail.id}/resend-consent`, {
+        method: "POST",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setActionError(formatApiError(data, "Failed to resend consent email."));
+        return;
+      }
+      await fetchList();
+      await openDetail(selectedDetail.id);
+    } catch {
+      setActionError("Network error while resending consent email.");
+    } finally {
+      setActionBusy(false);
+    }
+  };
+
   const handleDeactivate = async () => {
     if (!selectedDetail) return;
     setActionBusy(true);
@@ -488,13 +510,43 @@ export default function AdminEnrollmentsClient() {
 
                 {/* 5 Guardian Consents */}
                 <section className="border border-[#E6D6DD] rounded-xl p-4 space-y-2.5">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-semibold text-[#2B1B24] text-sm">Guardian Consent (Part 6)</h3>
-                    <span className="text-xs text-slate-500">
-                      {selectedDetail.guardianConsent.completed
-                        ? `Signed by ${selectedDetail.guardianConsent.guardianName} · ${fmtDate(selectedDetail.guardianConsent.consentedAt)}`
-                        : "Not completed yet"}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {!selectedDetail.guardianConsent.completed && selectedDetail.consentDeliveryStatus && (
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
+                            selectedDetail.consentDeliveryStatus === "SENT"
+                              ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                              : "bg-rose-50 text-rose-800 border-rose-200"
+                          }`}
+                        >
+                          Email: {selectedDetail.consentDeliveryStatus}
+                          {selectedDetail.consentLastSentAt
+                            ? ` · ${fmtDate(selectedDetail.consentLastSentAt)}`
+                            : ""}
+                        </span>
+                      )}
+                      {!selectedDetail.guardianConsent.completed &&
+                        (selectedDetail.status === "PENDING_GUARDIAN_CONSENT" ||
+                          selectedDetail.status === "LINK_EXPIRED") && (
+                          <Button
+                            type="button"
+                            variant="outline-burgundy"
+                            size="sm"
+                            shape="rounded"
+                            disabled={actionBusy}
+                            onClick={handleResendConsent}
+                          >
+                            {actionBusy ? "Sending..." : "Resend Consent Email"}
+                          </Button>
+                        )}
+                      <span className="text-xs text-slate-500">
+                        {selectedDetail.guardianConsent.completed
+                          ? `Signed by ${selectedDetail.guardianConsent.guardianName} · ${fmtDate(selectedDetail.guardianConsent.consentedAt)}`
+                          : "Not completed yet"}
+                      </span>
+                    </div>
                   </div>
                   <ul className="space-y-1.5 text-xs">
                     {CONSENT_LABELS.map((c) => {
@@ -636,7 +688,7 @@ export default function AdminEnrollmentsClient() {
                 Student Account Created
               </h2>
               <p className="text-xs text-slate-600">
-                Copy and share these credentials securely via WhatsApp or email. The temporary password is not stored and cannot be viewed again.
+                Copy and share these credentials securely via email. The temporary password is not stored and cannot be viewed again.
               </p>
             </div>
 
@@ -667,7 +719,7 @@ export default function AdminEnrollmentsClient() {
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-[#2B1B24]">WhatsApp / Email Handoff Template</span>
+                <span className="font-semibold text-[#2B1B24]">Email Handoff Template</span>
                 <button
                   type="button"
                   onClick={() => copyText("tpl", credentialsModal.whatsappHandoffMessage)}

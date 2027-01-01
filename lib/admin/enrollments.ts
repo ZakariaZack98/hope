@@ -10,6 +10,8 @@ import { BatchModel } from "@/lib/batches/model";
 import { releaseStudentBatchSeat } from "@/lib/batches/service";
 import type { PublicUserDto } from "@/lib/auth/schemas";
 import type { EnrollmentDocument, EnrollmentStatus } from "@/lib/enrollments/types";
+import { generateConsentToken, hashConsentToken } from "@/lib/enrollments/redaction";
+import { sendGuardianConsentEmail } from "@/lib/notifications/email";
 
 type MongoEnrollmentDoc = Omit<EnrollmentDocument, "_id" | "linkedUserId"> & {
   _id: mongoose.Types.ObjectId;
@@ -55,6 +57,8 @@ export interface AdminEnrollmentListItem {
   schoolName: string;
   guardianFullName: string;
   guardianConsentCompleted: boolean;
+  consentDeliveryStatus: "SENT" | "FAILED" | null;
+  consentLastSentAt: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -83,6 +87,8 @@ export interface AdminEnrollmentDetail {
   whatsappConsentWorkflow: Omit<EnrollmentDocument["whatsappConsentWorkflow"], "consentTokenHash">;
   auditTrail: EnrollmentDocument["auditTrail"];
   linkedUser: AdminLinkedUserSummary | null;
+  consentDeliveryStatus: "SENT" | "FAILED" | null;
+  consentLastSentAt: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -121,19 +127,22 @@ export function hasValidOrigin(request: NextRequest): boolean {
   }
 
   const configuredBase = process.env.APP_BASE_URL;
-  let expectedOrigin: string | null = null;
+  let configuredOrigin: string | null = null;
   if (configuredBase) {
     try {
-      expectedOrigin = new URL(configuredBase).origin;
+      configuredOrigin = new URL(configuredBase).origin;
     } catch {
-      expectedOrigin = null;
+      configuredOrigin = null;
     }
-  } else if (process.env.NODE_ENV !== "production") {
-    expectedOrigin = request.nextUrl.origin;
   }
 
   // প্রোডাকশনে APP_BASE_URL অনুপস্থিত বা অবৈধ হলে fail-closed
-  return expectedOrigin !== null && origin === expectedOrigin;
+  if (process.env.NODE_ENV === "production") {
+    return configuredOrigin !== null && origin === configuredOrigin;
+  }
+
+  // ডেভেলপমেন্টে APP_BASE_URL অথবা বর্তমান রিকোয়েস্টের exact same-origin অনুমোদন করা হয়
+  return origin === request.nextUrl.origin || (configuredOrigin !== null && origin === configuredOrigin);
 }
 
 async function getEnrollmentsCollection() {
@@ -203,6 +212,8 @@ export async function listAdminEnrollments(
           "student.schoolName": 1,
           "guardian.fullName": 1,
           "guardianConsent.completed": 1,
+          consentDeliveryStatus: 1,
+          consentLastSentAt: 1,
           createdAt: 1,
           updatedAt: 1,
         },
@@ -224,6 +235,8 @@ export async function listAdminEnrollments(
     schoolName: row.student.schoolName,
     guardianFullName: row.guardian.fullName,
     guardianConsentCompleted: Boolean(row.guardianConsent?.completed),
+    consentDeliveryStatus: row.consentDeliveryStatus ?? null,
+    consentLastSentAt: row.consentLastSentAt ?? null,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   }));
@@ -306,6 +319,8 @@ export async function getAdminEnrollmentDetail(
     },
     auditTrail: doc.auditTrail ?? [],
     linkedUser,
+    consentDeliveryStatus: doc.consentDeliveryStatus ?? null,
+    consentLastSentAt: doc.consentLastSentAt ?? null,
     createdAt: doc.createdAt,
     updatedAt: doc.updatedAt,
   };
@@ -677,4 +692,117 @@ export async function deactivateLinkedStudentUser(
   );
 
   return { ok: true, linkedUserId: linkedUserObjectId.toString(), isActive: false };
+}
+
+/**
+ * পেন্ডিং/এক্সপায়ার্ড এনরলমেন্টের জন্য নতুন কনসেন্ট টোকেন তৈরি করে
+ * গার্ডিয়ানের ইমেইলে আবার কনসেন্ট লিংক পাঠায়। কখনো raw token রিটার্ন বা লগ করে না।
+ */
+export async function resendGuardianConsentEmail(
+  id: string,
+  adminUser: PublicUserDto,
+  baseUrl: string
+): Promise<
+  | {
+      ok: true;
+      consentDeliveryStatus: "SENT" | "FAILED";
+      consentLastSentAt: string | null;
+      linkExpiresAt: string;
+    }
+  | {
+      ok: false;
+      code: "INVALID_ID" | "NOT_FOUND" | "NOT_PENDING_CONSENT";
+      message: string;
+    }
+> {
+  const objectId = toObjectId(id);
+  if (!objectId) {
+    return { ok: false, code: "INVALID_ID", message: "Invalid enrollment ID." };
+  }
+
+  const col = await getEnrollmentsCollection();
+  const doc = await col.findOne(
+    { _id: objectId },
+    {
+      projection: {
+        status: 1,
+        "student.fullName": 1,
+        "guardian.email": 1,
+        "guardianConsent.completed": 1,
+      },
+    }
+  );
+
+  if (!doc) {
+    return { ok: false, code: "NOT_FOUND", message: "Enrollment not found." };
+  }
+
+  if (
+    doc.guardianConsent?.completed ||
+    (doc.status !== "PENDING_GUARDIAN_CONSENT" && doc.status !== "LINK_EXPIRED")
+  ) {
+    return {
+      ok: false,
+      code: "NOT_PENDING_CONSENT",
+      message: "Consent email can only be resent while guardian consent is pending or expired.",
+    };
+  }
+
+  const rawToken = generateConsentToken();
+  const consentTokenHash = hashConsentToken(rawToken);
+  const nowIso = new Date().toISOString();
+  const linkExpiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+  const consentUrl = `${baseUrl.replace(/\/$/, "")}/enroll/consent/${id}?token=${rawToken}`;
+
+  let consentDeliveryStatus: "SENT" | "FAILED" = "FAILED";
+  let consentLastSentAt: string | null = null;
+
+  try {
+    const emailRes = await sendGuardianConsentEmail({
+      to: doc.guardian.email,
+      studentName: doc.student.fullName,
+      consentUrl,
+    });
+    if (emailRes.ok) {
+      consentDeliveryStatus = "SENT";
+      consentLastSentAt = new Date().toISOString();
+    }
+  } catch {
+    consentDeliveryStatus = "FAILED";
+  }
+
+  await col.updateOne(
+    { _id: objectId },
+    {
+      $set: {
+        status: "PENDING_GUARDIAN_CONSENT",
+        "whatsappConsentWorkflow.consentTokenHash": consentTokenHash,
+        "whatsappConsentWorkflow.linkExpiresAt": linkExpiresAt,
+        consentDeliveryStatus,
+        consentLastSentAt,
+        updatedAt: nowIso,
+      },
+      $push: {
+        auditTrail: {
+          event:
+            consentDeliveryStatus === "SENT"
+              ? "CONSENT_EMAIL_RESENT"
+              : "CONSENT_EMAIL_RESEND_FAILED",
+          actor: `ADMIN:${adminUser.id}`,
+          at: nowIso,
+          summary:
+            consentDeliveryStatus === "SENT"
+              ? "Fresh consent link generated and emailed to guardian."
+              : "Fresh consent link generated, but email delivery failed.",
+        },
+      },
+    }
+  );
+
+  return {
+    ok: true,
+    consentDeliveryStatus,
+    consentLastSentAt,
+    linkExpiresAt,
+  };
 }

@@ -15,6 +15,7 @@ import {
 } from "./redaction"
 import { getEnrollmentRepository } from "./repository"
 import { getConsentLinkNotifier } from "./notifier"
+import { sendGuardianConsentEmail } from "@/lib/notifications/email"
 
 /**
  * Creates a new HOPE by AFF enrollment, generates a secure consent token,
@@ -121,6 +122,23 @@ export async function createEnrollment(
     expiresAt: linkExpiresAt,
   })
 
+  // Send guardian consent link via SMTP email (never block enrollment if SMTP hiccups)
+  let consentDeliveryStatus: "SENT" | "FAILED" = "FAILED"
+  let consentLastSentAt: string | null = null
+  try {
+    const emailResult = await sendGuardianConsentEmail({
+      to: input.guardian.email,
+      studentName: input.student.fullName,
+      consentUrl,
+    })
+    if (emailResult.ok) {
+      consentDeliveryStatus = "SENT"
+      consentLastSentAt = new Date().toISOString()
+    }
+  } catch {
+    consentDeliveryStatus = "FAILED"
+  }
+
   // Update delivery status and audit trail
   await repo.update(_id, (current) => {
     current.whatsappConsentWorkflow.deliveryStatus = notifyResult.deliveryStatus
@@ -130,11 +148,16 @@ export async function createEnrollment(
     if (notifyResult.error) {
       current.whatsappConsentWorkflow.lastError = notifyResult.error
     }
+    current.consentDeliveryStatus = consentDeliveryStatus
+    current.consentLastSentAt = consentLastSentAt
     current.auditTrail.push({
-      event: "CONSENT_LINK_DISPATCHED",
+      event: consentDeliveryStatus === "SENT" ? "CONSENT_EMAIL_SENT" : "CONSENT_EMAIL_FAILED",
       actor: "SYSTEM",
       at: new Date().toISOString(),
-      summary: `Consent link dispatched via WhatsApp (${notifyResult.deliveryStatus})`,
+      summary:
+        consentDeliveryStatus === "SENT"
+          ? "Guardian consent link email dispatched."
+          : "Guardian consent link email could not be delivered.",
     })
     return current
   })
@@ -149,6 +172,8 @@ export async function createEnrollment(
     programme: savedDoc.programme,
     status: savedDoc.status,
     applyForSponsoredSeat: savedDoc.applyForSponsoredSeat,
+    consentDeliveryStatus: savedDoc.consentDeliveryStatus,
+    consentLastSentAt: savedDoc.consentLastSentAt ?? null,
     student: {
       fullName: savedDoc.student.fullName,
       schoolName: savedDoc.student.schoolName,

@@ -5,6 +5,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import Button from "@/components/ui/Button";
 
@@ -135,6 +136,15 @@ export default function LoginForm() {
           placeholder="••••••••"
           className="w-full px-4 py-3 rounded-[10px] border border-[#E6D6DD] bg-white text-[#2B1B24] placeholder-[#2B1B24]/40 focus:outline-none focus:ring-2 focus:ring-[#8E1245]/20 focus:border-[#8E1245] text-sm transition-all"
         />
+      </div>
+
+      <div className="flex justify-end -mt-2">
+        <Link
+          href="/forgot-password"
+          className="text-xs font-semibold text-[#8E1245] hover:underline"
+        >
+          Forgot password?
+        </Link>
       </div>
 
       <Button

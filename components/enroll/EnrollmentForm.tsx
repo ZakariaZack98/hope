@@ -136,7 +136,7 @@ export default function EnrollmentForm({
         ];
       } else if (emergencyNorm && studentNorm && emergencyNorm === studentNorm) {
         localErrors["emergencyContact.contactNumber"] = [
-          "Emergency contact number cannot be the same as the student WhatsApp number",
+          "Emergency contact number cannot be the same as the student contact phone number",
         ];
       }
     }
@@ -351,9 +351,9 @@ export default function EnrollmentForm({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormField
-            label="WhatsApp / Contact Number"
+            label="Guardian Contact Number"
             required
-            hint="Used for consent dispatch and official communications"
+            hint="Used for official programme communications"
             error={fieldErrors["guardian.contactNumber"]?.[0]}
           >
             <input
@@ -525,11 +525,11 @@ export default function EnrollmentForm({
         </FormField>
       </FormSection>
 
-      {/* Part 5: Student Agreement & Verification */}
+      {/* Part 5: Student Agreement & Contact */}
       <FormSection
         stepNumber={5}
-        title="Student Agreement & Verification"
-        description="Confirm student commitment and WhatsApp OTP verification contact."
+        title="Student Agreement & Contact"
+        description="Confirm student commitment and contact details."
       >
         <div className="space-y-3 pt-1">
           <label className="flex items-start gap-3 cursor-pointer">
@@ -559,9 +559,8 @@ export default function EnrollmentForm({
 
         <div className="pt-2">
           <FormField
-            label="Student WhatsApp Phone Number (for OTP verification)"
+            label="Student Contact Phone Number"
             required
-            hint="WhatsApp verification by OTP instead of signature"
             error={fieldErrors["studentAgreement.whatsappOtp.phoneE164"]?.[0]}
           >
             <input
@@ -603,7 +602,7 @@ export default function EnrollmentForm({
         </FormField>
 
         <div className="bg-[#FFF9FB] border border-[#E6D6DD] rounded-xl p-4 text-xs text-[#2B1B24] leading-relaxed">
-          <strong>Notice:</strong> After completing registration, a consent link will be sent to the parent/guardian WhatsApp number for Part 6 consent.
+          <strong>Notice:</strong> After completing registration, a consent link will be sent to the parent/guardian email address for Part 6 consent.
         </div>
       </FormSection>
 

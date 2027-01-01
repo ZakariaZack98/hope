@@ -71,7 +71,7 @@ export default async function ConsentPage({ params, searchParams }: ConsentPageP
           <Pill variant="meta" size="md">Unauthorized / Invalid Link</Pill>
           <h1 className="text-2xl font-serif text-[#2B1B24]">Invalid Consent Token</h1>
           <p className="text-slate-600 text-sm">
-            The consent link is missing a valid security token or the token is incorrect. Please use the exact link sent via WhatsApp.
+            The consent link is missing a valid security token or the token is incorrect. Please use the exact link sent to your email address.
           </p>
           <div className="pt-4">
             <Button href="/" variant="primary" size="md">Return Home</Button>

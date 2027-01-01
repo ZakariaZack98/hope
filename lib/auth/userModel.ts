@@ -19,6 +19,9 @@ export interface IUser extends Document {
   isActive: boolean;
   lastLoginAt: Date | null;
   passwordChangedAt: Date | null;
+  resetOtpHash?: string | null;
+  resetOtpExpiresAt?: Date | null;
+  resetOtpAttempts?: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -72,6 +75,21 @@ const UserSchema = new Schema<IUser>(
     passwordChangedAt: {
       type: Date,
       default: null,
+    },
+    resetOtpHash: {
+      type: String,
+      default: null,
+      select: false, // কোনো DTO প্রজেকশনে কখনোই এক্সপোজ হবে না
+    },
+    resetOtpExpiresAt: {
+      type: Date,
+      default: null,
+      select: false,
+    },
+    resetOtpAttempts: {
+      type: Number,
+      default: 0,
+      select: false,
     },
   },
   {

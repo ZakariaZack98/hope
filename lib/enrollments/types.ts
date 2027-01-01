@@ -133,6 +133,8 @@ export interface EnrollmentDocument {
   status: EnrollmentStatus
   applyForSponsoredSeat: boolean
   linkedUserId?: string | null
+  consentDeliveryStatus?: "SENT" | "FAILED"
+  consentLastSentAt?: string | null
   student: StudentSubdocument
   guardian: GuardianSubdocument
   emergencyContact: EmergencyContactSubdocument
@@ -158,6 +160,8 @@ export interface CreateEnrollmentResponse {
   programme: EnrollmentDocument["programme"]
   status: EnrollmentStatus
   applyForSponsoredSeat: boolean
+  consentDeliveryStatus?: "SENT" | "FAILED"
+  consentLastSentAt?: string | null
   student: Omit<StudentSubdocument, "dateOfBirth" | "age">
   guardian: Omit<GuardianSubdocument, "contactNumber" | "contactNumberNormalized" | "email" | "residentialAddressArea">
   emergencyContact: Omit<EmergencyContactSubdocument, "name" | "contactNumber">
