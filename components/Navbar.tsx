@@ -18,6 +18,9 @@ export default function Navbar() {
           <Button href="/enroll" variant="primary" shape="pill" size="md">
             Register now
           </Button>
+          <Button href="/login" variant="outline" shape="pill" size="md">
+            Login
+          </Button>
         </div>
       </div>
     </NavbarShell>

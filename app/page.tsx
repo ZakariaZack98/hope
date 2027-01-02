@@ -41,7 +41,7 @@ export default function Home() {
       >
         <MissionAndGovernanceSection id="mission-governance-content" />
       </SnapSection>
-      <FeesAndSeats/>
+      <FeesAndSeats />
       <Orientation />
     </SectionStage>
   );
